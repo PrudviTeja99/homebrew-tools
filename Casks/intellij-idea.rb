@@ -31,6 +31,28 @@ cask "intellij-idea" do
     url "https://download.jetbrains.com/idea/idea-#{version.csv.first}#{arch}.tar.gz"
 
     binary "idea-IU-#{version.csv.second}/bin/idea"
+    artifact "idea-IU-#{version.csv.second}/bin/idea.svg",
+             target: "~/.local/share/icons/hicolor/scalable/apps/intellij-idea.svg"
+
+    postflight_steps do
+      mkdir_p ".local/share/applications", base: :home
+      write_file ".local/share/applications/intellij-idea.desktop", <<~EOS, base: :home
+        [Desktop Entry]
+        Version=1.0
+        Type=Application
+        Name=IntelliJ IDEA Ultimate
+        Comment=Java IDE by JetBrains
+        Exec={{HOMEBREW_PREFIX}}/bin/idea %u
+        Icon=intellij-idea
+        Terminal=false
+        Categories=Development;IDE;
+        StartupWMClass=jetbrains-idea
+      EOS
+    end
+
+    uninstall_postflight_steps do
+      remove ".local/share/applications/intellij-idea.desktop", base: :home
+    end
 
     zap trash: [
       "~/.cache/JetBrains/IntelliJIdea#{version.major_minor}",

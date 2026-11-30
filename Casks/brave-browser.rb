@@ -35,8 +35,7 @@ cask "brave-browser" do
         ]
   end
   on_linux do
-    url "https://github.com/brave/brave-browser/releases/download/v#{version.major_minor_patch}/brave-browser-#{version.major_minor_patch}-linux-#{arch}.zip",
-        verified: "github.com/brave/brave-browser/"
+    url "https://github.com/brave/brave-browser/releases/download/v#{version.major_minor_patch}/brave-browser-#{version.major_minor_patch}-linux-#{arch}.zip"
 
     livecheck do
       url "https://github.com/brave/brave-browser/releases"

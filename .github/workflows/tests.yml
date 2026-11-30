@@ -21,10 +21,8 @@ jobs:
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@main
 
-      - name: Tap local repository
-        run: |
-          brew untap PrudviTeja99/tools 2>/dev/null || true
-          brew tap PrudviTeja99/tools "$GITHUB_WORKSPACE"
+      - name: Trust tap
+        run: brew trust PrudviTeja99/tools
 
       - name: Style and audit casks
         run: |

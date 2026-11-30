@@ -1,0 +1,33 @@
+name: Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - macos-latest
+          - ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@master
+
+      - name: Tap local repository
+        run: brew tap PrudviTeja99/tools "$GITHUB_WORKSPACE"
+
+      - name: Style and audit casks
+        run: |
+          brew style PrudviTeja99/tools
+          for file in Casks/*.rb; do
+            cask="$(basename "$file" .rb)"
+            brew audit --cask --strict "PrudviTeja99/tools/$cask"
+          done

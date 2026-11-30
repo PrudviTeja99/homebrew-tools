@@ -1,0 +1,77 @@
+cask "postman" do
+  arch arm:   on_system_conditional(macos: "osx_arm64", linux: "linux_arm64"),
+       intel: on_system_conditional(macos: "osx64", linux: "linux_64")
+
+  version "12.38.6"
+  sha256 arm:          "1cdc02f00668e9d9f15e73a2489a3f665538bdebc01c1db2dbc4e40589dd2aff",
+         intel:        "5f18fd1e1289769c61722a20b4b3c74920b9232d20f186c80088d811b691fe75",
+         arm64_linux:  "ae3f53d5b3f61475f5807ab1c7f60fbf6be3741caeb2f3dfe5adc660b825bf0f",
+         x86_64_linux: "26a818fa794648c336169228df42b00f6ce6fa5cebb1cfe2adc4fcec5b3fa8e1"
+
+  on_macos do
+    depends_on macos: :monterey
+
+    app "Postman.app"
+
+    uninstall quit: "com.postmanlabs.mac"
+
+    zap trash: [
+          "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/com.postmanlabs.mac.sfl*",
+          "~/Library/Application Support/com.postmanlabs.mac.ShipIt",
+          "~/Library/Application Support/Postman",
+          "~/Library/Caches/com.postmanlabs.mac",
+          "~/Library/Caches/com.postmanlabs.mac.ShipIt",
+          "~/Library/Caches/Postman",
+          "~/Library/HTTPStorages/com.postmanlabs.mac",
+          "~/Library/Preferences/ByHost/com.postmanlabs.mac.ShipIt.*.plist",
+          "~/Library/Preferences/com.postmanlabs.mac.plist",
+          "~/Library/Saved Application State/com.postmanlabs.mac.savedState",
+        ],
+        rmdir: "~/.postman"
+  end
+  on_linux do
+    binary "Postman/Postman", target: "postman"
+    artifact "Postman/app/resources/app/assets/icon.png",
+             target: "~/.local/share/icons/hicolor/128x128/apps/postman.png"
+
+    postflight_steps do
+      mkdir_p ".local/share/applications", base: :home
+      write_file ".local/share/applications/postman.desktop", <<~EOS, base: :home
+        [Desktop Entry]
+        Version=1.0
+        Type=Application
+        Name=Postman
+        Comment=Collaboration platform for API development
+        Exec={{HOMEBREW_PREFIX}}/bin/postman %U
+        Icon=postman
+        Terminal=false
+        Categories=Development;WebDevelopment;
+        StartupWMClass=Postman
+      EOS
+    end
+
+    uninstall_postflight_steps do
+      remove ".local/share/applications/postman.desktop", base: :home
+    end
+
+    zap trash: [
+          "~/.config/Postman",
+          "~/.postman",
+        ],
+        rmdir: "~/.postman"
+  end
+
+  url "https://dl.pstmn.io/download/version/#{version}/#{arch}"
+  name "Postman"
+  desc "Collaboration platform for API development"
+  homepage "https://www.postman.com/"
+
+  livecheck do
+    url "https://dl.pstmn.io/api/version/latest?platform=#{arch}&channel=stable"
+    strategy :json do |json|
+      json["version"]
+    end
+  end
+
+  auto_updates true
+end

@@ -27,15 +27,14 @@ cask "intellij-idea" do
       "~/Library/Saved Application State/com.jetbrains.intellij.savedState",
     ]
   end
-
   on_linux do
     url "https://download.jetbrains.com/idea/idea-#{version.csv.first}#{arch}.tar.gz"
 
     binary "idea-IU-#{version.csv.second}/bin/idea"
 
     zap trash: [
-      "~/.config/JetBrains/IntelliJIdea#{version.major_minor}",
       "~/.cache/JetBrains/IntelliJIdea#{version.major_minor}",
+      "~/.config/JetBrains/IntelliJIdea#{version.major_minor}",
       "~/.local/share/JetBrains/IntelliJIdea#{version.major_minor}",
     ]
   end

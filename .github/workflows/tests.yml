@@ -22,7 +22,9 @@ jobs:
         uses: Homebrew/actions/setup-homebrew@main
 
       - name: Tap local repository
-        run: brew tap PrudviTeja99/tools "$GITHUB_WORKSPACE"
+        run: |
+          brew untap PrudviTeja99/tools 2>/dev/null || true
+          brew tap PrudviTeja99/tools "$GITHUB_WORKSPACE"
 
       - name: Style and audit casks
         run: |

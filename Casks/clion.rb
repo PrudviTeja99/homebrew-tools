@@ -2,11 +2,11 @@ cask "clion" do
   arch arm: "-aarch64"
   os macos: "dmg", linux: "tar.gz"
 
-  version "2026.3.0.2,263.7307.347"
-  sha256 arm:          "5affedbb379b512312698e42d04a01a2bd68416a319dc7daa482c4fd21614a70",
-         intel:        "faa64a02b5bede83b2ca01193a3d24578b291299dc41282e2b1ea4f72a5c51a9",
-         arm64_linux:  "6249e7f24275df95ec010916411e8845755223d1700cf41f81d80affd99730ab",
-         x86_64_linux: "a2e9a7de5c851c44df7fdfb073ae709d6c24b8e2d3769bc693381c9292adfef9"
+  version "2026.3.0.3,263.7307.368"
+  sha256 arm:          "676c5cd7c9a8adf51023926ed5185f87fd96fa1bb4e21c2fca83df41b971a3d5",
+         intel:        "36386bb335f71c85ff7cd264bd587cf5bf136e82852657948645d0d0f0bdb737",
+         arm64_linux:  "7eed7c5055125d52280550fca782781c3e926f17a73a9e538d7646c8115633c2",
+         x86_64_linux: "4696ca07cc0a833f26d4ddbce7ac8cfff023b744da7ba26b761449b85f7ff8cb"
 
   on_macos do
     depends_on macos: :monterey

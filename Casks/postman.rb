@@ -2,11 +2,11 @@ cask "postman" do
   arch arm:   on_system_conditional(macos: "osx_arm64", linux: "linux_arm64"),
        intel: on_system_conditional(macos: "osx64", linux: "linux_64")
 
-  version "12.38.6"
-  sha256 arm:          "1cdc02f00668e9d9f15e73a2489a3f665538bdebc01c1db2dbc4e40589dd2aff",
-         intel:        "5f18fd1e1289769c61722a20b4b3c74920b9232d20f186c80088d811b691fe75",
-         arm64_linux:  "ae3f53d5b3f61475f5807ab1c7f60fbf6be3741caeb2f3dfe5adc660b825bf0f",
-         x86_64_linux: "26a818fa794648c336169228df42b00f6ce6fa5cebb1cfe2adc4fcec5b3fa8e1"
+  version "12.39.1"
+  sha256 arm:          "15da7c22c48b528f71ccae41fc58521f6ae026d486533d153d0030016b66ca6f",
+         intel:        "819cce5bbd621f1f9aca68f0bba3d955c259dae8b125cec7a53388113947583c",
+         arm64_linux:  "5f5251ada6d4d3c5e4bd712b9bd270c89cfe16e5fc31ab7ef10b1a72a3eff4f5",
+         x86_64_linux: "a6fb64cd581e26a5fa91f6d47092e8c56ad5b2d501d078fe62e57accd3e10765"
 
   on_macos do
     depends_on macos: :monterey

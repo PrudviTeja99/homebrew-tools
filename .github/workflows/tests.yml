@@ -6,8 +6,45 @@ on:
       - main
   pull_request:
 
+permissions:
+  contents: write
+
 jobs:
+  fix:
+    if: >
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Link and trust tap
+        run: |
+          TAP_DIR="$(brew --repository)/Library/Taps/prudviteja99/homebrew-tools"
+          rm -rf "$TAP_DIR"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+          brew trust PrudviTeja99/tools
+
+      - name: Run style autofix
+        run: |
+          brew style --fix PrudviTeja99/tools
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "style: autofix"
+            git push origin "HEAD:${{ github.head_ref }}"
+          fi
+
   audit:
+    needs: fix
+    if: always() && (needs.fix.result == 'success' || needs.fix.result == 'skipped')
     strategy:
       fail-fast: false
       matrix:
@@ -17,12 +54,19 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref }}
 
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@main
 
-      - name: Trust tap
-        run: brew trust PrudviTeja99/tools
+      - name: Link and trust tap
+        run: |
+          TAP_DIR="$(brew --repository)/Library/Taps/prudviteja99/homebrew-tools"
+          rm -rf "$TAP_DIR"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+          brew trust PrudviTeja99/tools
 
       - name: Style and audit casks
         run: |

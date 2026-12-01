@@ -1,6 +1,4 @@
 cask "brave-origin" do
-  arch arm: "arm64", intel: on_system_conditional(macos: "x64", linux: "amd64")
-
   version "1.100.59.0,200.59"
   sha256 arm:          "0087e265246147a8d8fd46dc880cf07912b58ffcbf375090acda404276f15779",
          intel:        "5de4cdfcf3c31afc43575ad977eff8ac6ee086784a3135d854a82a499ccb214c",
@@ -8,14 +6,10 @@ cask "brave-origin" do
          x86_64_linux: "1b07d2dca20d8bc49dc00c9f22e8b9138feb71ca12b450cf8607f7d6497e9ad7"
 
   on_macos do
+    arch arm: "arm64", intel: "x64"
     folder_arch = on_arch_conditional arm: "-arm64"
 
     url "https://updates-cdn.bravesoftware.com/sparkle/Brave-Origin/stable#{folder_arch}/#{version.csv.second}/Brave-Origin-#{arch}.dmg"
-
-    livecheck do
-      url "https://updates.bravesoftware.com/sparkle/Brave-Origin/stable#{folder_arch}/appcast.xml"
-      strategy :sparkle
-    end
 
     depends_on macos: :ventura
 
@@ -35,13 +29,9 @@ cask "brave-origin" do
         ]
   end
   on_linux do
-    url "https://github.com/brave/brave-browser/releases/download/v#{version.major_minor_patch}/brave-origin-#{version.major_minor_patch}-linux-#{arch}.zip"
+    arch arm: "arm64", intel: "amd64"
 
-    livecheck do
-      url "https://github.com/brave/brave-browser/releases"
-      regex(/^v?(\d+(?:\.\d+)+)$/i)
-      strategy :github_latest
-    end
+    url "https://github.com/brave/brave-browser/releases/download/v#{version.major_minor_patch}/brave-origin-#{version.major_minor_patch}-linux-#{arch}.zip"
 
     binary "brave-origin"
 
@@ -74,6 +64,11 @@ cask "brave-origin" do
   name "Brave Origin"
   desc "Privacy-focused web browser"
   homepage "https://brave.com/origin"
+
+  livecheck do
+    url "https://updates.bravesoftware.com/sparkle/Brave-Origin/stable-arm64/appcast.xml"
+    strategy :sparkle
+  end
 
   auto_updates true
 end

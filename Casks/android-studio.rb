@@ -11,16 +11,6 @@ cask "android-studio" do
   on_macos do
     url "https://edgedl.me.gvt1.com/android/studio/install/#{version.csv.first}/android-studio#{version_suffix}-#{arch}.dmg"
 
-    livecheck do
-      url :homepage
-      regex(%r{href=.*?/v?(\d+(?:\.\d+)+)/android[._-]studio(?:[._-]([^"' >]+))?[._-]#{arch}\.dmg}i)
-      strategy :page_match do |page, regex|
-        page.scan(regex).map do |match|
-          match.values_at(0, 1).compact_blank.join(",")
-        end
-      end
-    end
-
     app "Android Studio.app"
     binary "#{appdir}/Android Studio.app/Contents/MacOS/studio"
 
@@ -43,16 +33,6 @@ cask "android-studio" do
   end
   on_linux do
     url "https://edgedl.me.gvt1.com/android/studio/ide-zips/#{version.csv.first}/android-studio#{version_suffix}-linux.tar.gz"
-
-    livecheck do
-      url :homepage
-      regex(%r{href=.*?/v?(\d+(?:\.\d+)+)/android[._-]studio(?:[._-]([^"' >]+))?[._-]linux\.tar\.gz}i)
-      strategy :page_match do |page, regex|
-        page.scan(regex).map do |match|
-          match.values_at(0, 1).compact_blank.join(",")
-        end
-      end
-    end
 
     depends_on arch: :x86_64
 
@@ -91,6 +71,16 @@ cask "android-studio" do
   name "Android Studio"
   desc "Tools for building Android applications"
   homepage "https://developer.android.com/studio/"
+
+  livecheck do
+    url :homepage
+    regex(%r{href=.*?/v?(\d+(?:\.\d+)+)/android[._-]studio(?:[._-]([^"' >]+))?[._-]#{arch}\.dmg}i)
+    strategy :page_match do |page, regex|
+      page.scan(regex).map do |match|
+        match.values_at(0, 1).compact_blank.join(",")
+      end
+    end
+  end
 
   auto_updates true
 end

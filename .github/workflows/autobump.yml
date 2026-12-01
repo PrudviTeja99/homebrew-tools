@@ -33,7 +33,7 @@ jobs:
       - name: Bump outdated casks
         run: |
           if [ -n "${{ github.event.inputs.casks }}" ]; then
-            brew bump --casks --open-pr --no-browse ${{ github.event.inputs.casks }}
+            brew bump --casks --open-pr --no-fork ${{ github.event.inputs.casks }}
           else
-            brew bump --casks --tap=PrudviTeja99/tools --open-pr --no-browse
+            brew bump --casks --tap=PrudviTeja99/tools --open-pr --no-fork
           fi

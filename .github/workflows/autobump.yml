@@ -14,7 +14,7 @@ permissions:
   pull-requests: write
 
 jobs:
-  autobump-macos:
+  autobump:
     runs-on: macos-latest
     env:
       HOMEBREW_DEVELOPER: 1
@@ -37,51 +37,20 @@ jobs:
         run: |
           git remote set-head origin -a
           TAP_DIR="$(brew --repository)/Library/Taps/prudviteja99/homebrew-tools"
+          rm -rf "$TAP_DIR"
           mkdir -p "$(dirname "$TAP_DIR")"
           ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
           brew trust prudviteja99/tools
 
-      - name: Bump casks (macOS & shared versions)
+      - name: Bump outdated casks
+        env:
+          INPUT_CASKS: ${{ github.event.inputs.casks }}
+        continue-on-error: true
         run: |
-          if [ -n "${{ github.event.inputs.casks }}" ]; then
-            for cask in ${{ github.event.inputs.casks }}; do
+          if [ -n "$INPUT_CASKS" ]; then
+            for cask in $INPUT_CASKS; do
               brew bump --casks --open-pr --no-fork "PrudviTeja99/tools/${cask#PrudviTeja99/tools/}"
             done
           else
             brew bump --casks --tap=PrudviTeja99/tools --open-pr --no-fork
           fi
-
-  autobump-linux:
-    needs: autobump-macos
-    if: always()
-    runs-on: ubuntu-latest
-    env:
-      HOMEBREW_DEVELOPER: 1
-      HOMEBREW_NO_INSTALL_FROM_API: 1
-      HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-    steps:
-      - name: Set up Homebrew
-        uses: Homebrew/actions/setup-homebrew@main
-        with:
-          core: false
-          cask: true
-
-      - name: Configure Git user
-        uses: Homebrew/actions/git-user-config@main
-
-      - name: Checkout tap
-        uses: actions/checkout@v4
-
-      - name: Link and trust tap
-        run: |
-          git remote set-head origin -a
-          TAP_DIR="$(brew --repository)/Library/Taps/prudviteja99/homebrew-tools"
-          mkdir -p "$(dirname "$TAP_DIR")"
-          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
-          brew trust prudviteja99/tools
-
-      - name: Bump split-OS casks (Linux versions)
-        run: |
-          for cask in discord; do
-            brew bump --casks --open-pr --no-fork "PrudviTeja99/tools/$cask"
-          done

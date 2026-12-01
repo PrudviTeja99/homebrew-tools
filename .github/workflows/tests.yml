@@ -33,13 +33,15 @@ jobs:
           brew trust PrudviTeja99/tools
 
       - name: Run style autofix
+        env:
+          HEAD_REF: ${{ github.head_ref }}
         run: |
           brew style --fix PrudviTeja99/tools
           if ! git diff --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -am "style: autofix"
-            git push origin "HEAD:${{ github.head_ref }}"
+            git push origin "HEAD:$HEAD_REF"
           fi
 
   audit:

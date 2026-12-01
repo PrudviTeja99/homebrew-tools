@@ -1,29 +1,17 @@
 cask "discord" do
   on_macos do
-    on_big_sur :or_older do
-      version "0.0.402"
-      sha256 "568293a1f65fab2244b5acdac282b88b6f00efd87defd76cc77185d1b9caba64"
+    version "0.0.424"
+    sha256 "38617824808249eecce6377d6e467936bf695f62662dbcf372e95c930a7b7e4d"
 
-      url "https://dl.discordapp.net/apps/osx/0.0.402/Discord.dmg"
+    url "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/#{version}/Discord.dmg"
 
-      livecheck do
-        skip "Legacy version"
+    livecheck do
+      url "https://updates.discord.com/distributions/app/manifests/latest?channel=stable&platform=osx&arch=x64"
+      strategy :json do |json|
+        json.dig("full", "host_version")&.join(".")
       end
     end
 
-    on_monterey :or_newer do
-      version "0.0.424"
-      sha256 "38617824808249eecce6377d6e467936bf695f62662dbcf372e95c930a7b7e4d"
-
-      url "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/#{version}/Discord.dmg"
-
-      livecheck do
-        url "https://updates.discord.com/distributions/app/manifests/latest?channel=stable&platform=osx&arch=x64"
-        strategy :json do |json|
-          json.dig("full", "host_version")&.join(".")
-        end
-      end
-    end
     depends_on macos: :ventura
 
     app "Discord.app"
@@ -49,6 +37,7 @@ cask "discord" do
       "~/Library/Saved Application State/com.hnc.Discord.savedState",
     ]
   end
+
   on_linux do
     version "1.0.171"
     sha256 "efc517cf1551d93bdcb6f5c03fec52c2f05eb82805bd0ab2beed671bce56fdc8"

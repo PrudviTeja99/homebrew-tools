@@ -1,7 +1,7 @@
 cask "discord" do
   on_macos do
-    version "0.0.424"
-    sha256 "38617824808249eecce6377d6e467936bf695f62662dbcf372e95c930a7b7e4d"
+    version "0.0.425"
+    sha256 "771f23f0f5e9c79560e61c991b75f313c05ecf3f7c923518acf0d4c0775f3e6e"
 
     url "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/#{version}/Discord.dmg"
 
@@ -37,10 +37,9 @@ cask "discord" do
       "~/Library/Saved Application State/com.hnc.Discord.savedState",
     ]
   end
-
   on_linux do
-    version "1.0.171"
-    sha256 "efc517cf1551d93bdcb6f5c03fec52c2f05eb82805bd0ab2beed671bce56fdc8"
+    version "1.0.172"
+    sha256 "e789b06e66d46fff60157a780f696cf3335fb08729fba78c3357506cd36889c8"
 
     url "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/#{version}/Discord.tar.gz"
 

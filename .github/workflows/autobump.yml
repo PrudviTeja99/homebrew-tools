@@ -29,11 +29,14 @@ jobs:
           TAP_DIR="$(brew --repository)/Library/Taps/prudviteja99/homebrew-tools"
           mkdir -p "$(dirname "$TAP_DIR")"
           ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+          brew trust prudviteja99/tools
 
       - name: Bump outdated casks
         run: |
           if [ -n "${{ github.event.inputs.casks }}" ]; then
-            brew bump --casks --open-pr --no-fork ${{ github.event.inputs.casks }}
+            for cask in ${{ github.event.inputs.casks }}; do
+              brew bump --casks --open-pr --no-fork "PrudviTeja99/tools/${cask#PrudviTeja99/tools/}"
+            done
           else
             brew bump --casks --tap=PrudviTeja99/tools --open-pr --no-fork
           fi

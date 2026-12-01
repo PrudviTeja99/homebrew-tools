@@ -18,6 +18,7 @@ cask "calibre" do
         skip "Legacy version"
       end
     end
+
     on_sonoma :or_newer do
       version "9.19.0"
       sha256 "207c80d80ace59cb21a4c52fa1c40843a8e860de100304e590da664db3abfb3f"

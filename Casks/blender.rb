@@ -38,6 +38,7 @@ cask "blender" do
 
       deprecate! date: "2027-07-01", because: :discontinued
     end
+
     url "https://download.blender.org/release/Blender#{version.major_minor}/blender-#{version}-macos-#{arch}.dmg"
 
     depends_on macos: :ventura
@@ -91,7 +92,7 @@ cask "blender" do
              target: "~/.local/share/icons/hicolor/scalable/apps/blender.svg"
 
     preflight_steps do
-      inreplace "blender-{{version}}-linux-x64/blender.desktop", "Exec=blender",
+      inreplace "blender-#{version}-linux-x64/blender.desktop", "Exec=blender",
                 "Exec={{HOMEBREW_PREFIX}}/bin/blender"
     end
 

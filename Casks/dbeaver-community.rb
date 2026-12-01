@@ -34,21 +34,19 @@ cask "dbeaver-community" do
     artifact "dbeaver/dbeaver-ce.desktop",
              target: "~/.local/share/applications/dbeaver-ce.desktop"
 
-    preflight_steps do
-      inreplace "~/.local/share/applications/dbeaver-ce.desktop",
+    postflight_steps do
+      inreplace ".local/share/applications/dbeaver-ce.desktop",
                 "Exec=env NO_AT_BRIDGE=1 /usr/share/dbeaver-ce/dbeaver %U",
-                "Exec={{HOMEBREW_PREFIX}}/bin/dbeaver %U"
-      inreplace "~/.local/share/applications/dbeaver-ce.desktop",
+                "Exec={{HOMEBREW_PREFIX}}/bin/dbeaver %U",
+                base: :home
+      inreplace ".local/share/applications/dbeaver-ce.desktop",
                 "Icon=/usr/share/dbeaver-ce/dbeaver.png",
-                "Icon=dbeaver"
-      inreplace "~/.local/share/applications/dbeaver-ce.desktop",
+                "Icon=dbeaver",
+                base: :home
+      inreplace ".local/share/applications/dbeaver-ce.desktop",
                 "Path=/usr/share/dbeaver-ce/",
-                ""
-    end
-
-    uninstall_postflight_steps do
-      remove ".local/share/applications/dbeaver-ce.desktop", base: :home
-      remove ".local/share/icons/hicolor/256x256/apps/dbeaver.png", base: :home
+                "",
+                base: :home
     end
 
     zap trash: "~/.local/share/DBeaverData"

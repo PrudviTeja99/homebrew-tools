@@ -62,9 +62,10 @@ cask "1password" do
              target: "~/.local/share/applications/com.onepassword.OnePassword.desktop"
 
     postflight_steps do
-      inreplace "~/.local/share/applications/com.onepassword.OnePassword.desktop",
+      inreplace ".local/share/applications/com.onepassword.OnePassword.desktop",
                 "Exec=/opt/1Password/1password %U",
-                "Exec={{HOMEBREW_PREFIX}}/bin/1password %U"
+                "Exec={{HOMEBREW_PREFIX}}/bin/1password %U",
+                base: :home
     end
 
     zap trash: [

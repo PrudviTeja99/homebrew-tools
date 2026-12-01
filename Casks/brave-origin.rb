@@ -7,6 +7,7 @@ cask "brave-origin" do
 
   on_macos do
     arch arm: "arm64", intel: "x64"
+
     folder_arch = on_arch_conditional arm: "-arm64"
 
     url "https://updates-cdn.bravesoftware.com/sparkle/Brave-Origin/stable#{folder_arch}/#{version.csv.second}/Brave-Origin-#{arch}.dmg"

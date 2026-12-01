@@ -7,6 +7,7 @@ cask "brave-browser" do
 
   on_macos do
     arch arm: "arm64", intel: "x64"
+
     folder = on_arch_conditional arm: "stable-arm64", intel: "stable"
 
     url "https://updates-cdn.bravesoftware.com/sparkle/Brave-Browser/#{folder}/#{version.csv.second}/Brave-Browser-#{arch}.dmg"

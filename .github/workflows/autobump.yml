@@ -10,9 +10,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Bump intellij-idea
-        uses: macauley/action-homebrew-bump-cask@v1
-        with:
-          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-          tap: PrudviTeja99/tools
-          cask: intellij-idea
-          livecheck: true
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          brew tap PrudviTeja99/tools
+          brew bump-cask-pr --no-browse --livecheck PrudviTeja99/tools/intellij-idea

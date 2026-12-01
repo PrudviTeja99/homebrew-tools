@@ -2,7 +2,7 @@ name: Autobump Casks
 
 on:
   schedule:
-    - cron: "0 6 * * *" # Daily at 06:00 UTC
+    - cron: "17 */12 * * *" # 00:17 and 12:17 UTC (5:47 AM / 5:47 PM IST)
   workflow_dispatch:
     inputs:
       casks:

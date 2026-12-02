@@ -1,0 +1,79 @@
+name: Discover Linux Casks
+
+on:
+  schedule:
+    - cron: "17 3 * * 0" # Weekly on Sunday at 03:17 UTC
+  workflow_dispatch:
+    inputs:
+      casks:
+        description: Optional space-separated list of casks to check (leave empty to auto-discover)
+        required: false
+      max_prs:
+        description: Maximum number of PRs to open in this run
+        required: false
+        default: "5"
+      min_installs:
+        description: Minimum 30-day installs filter (e.g. 50)
+        required: false
+        default: "0"
+      dry_run:
+        description: Validate without pushing branches or opening PRs
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: discover-casks-${{ github.event.inputs.casks || 'scheduled' }}
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: macos-latest
+    env:
+      HOMEBREW_DEVELOPER: 1
+      HOMEBREW_NO_INSTALL_FROM_API: 1
+      GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+        with:
+          core: false
+          cask: true
+
+      - name: Configure Git user
+        uses: Homebrew/actions/git-user-config@main
+
+      - name: Checkout tap
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+
+      - name: Link and trust tap
+        run: |
+          git remote set-head origin -a
+          TAP_DIR="$(brew --repository)/Library/Taps/prudviteja99/homebrew-tools"
+          rm -rf "$TAP_DIR"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+          brew trust prudviteja99/tools
+
+      - name: Discover and open PRs for Linux AppImage casks
+        env:
+          INPUT_CASKS: ${{ github.event.inputs.casks }}
+          INPUT_MAX_PRS: ${{ github.event.inputs.max_prs || '5' }}
+          INPUT_MIN_INSTALLS: ${{ github.event.inputs.min_installs || '0' }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        run: |
+          ARGS=(--max-prs "$INPUT_MAX_PRS" --min-installs "$INPUT_MIN_INSTALLS")
+          if [ -n "$INPUT_CASKS" ]; then
+            ARGS+=(--casks "$INPUT_CASKS")
+          fi
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          python3 .github/scripts/discover_linux_casks.py "${ARGS[@]}"

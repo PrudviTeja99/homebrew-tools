@@ -1,11 +1,11 @@
 cask "1password" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "8.12.46"
-  sha256 arm:          "7f44eecae6a52409748ba5ed6b94d6b383949f628e2cccd3d1e4798fa30461fc",
-         intel:        "85eb8534b268c12968bc1aebe747fe86aba0ee07e2ac1d591166d64ec66dd745",
-         arm64_linux:  "ffbbe4f57b0875ce473c85c576a1ecf0f566e9d6405404c9863e3eafb5af5e4c",
-         x86_64_linux: "94a365a392542463056c15a0731fa8548c410e516bbe02e599b79bd37f9b1bc9"
+  version "8.12.48"
+  sha256 arm:          "c7c5f569a04873d32b741d82d010164eef5e38d0c92e20b538ddc32c96dc4ad2",
+         intel:        "7f20b2ac0ae9ad37407353cbdfd3862ab4bd7ae33f1ab64fadaab02afe841fdc",
+         arm64_linux:  "e5f637d13990a2d5f2abb755d872d425124f261988401fdd5299be3ad8716d9e",
+         x86_64_linux: "d4a132eaa1aa1dde6d8137ccbe54f3a779bf53caa73508827e34b889d036c8e2"
 
   on_macos do
     url "https://downloads.1password.com/mac/1Password-#{version}-#{arch}.zip"

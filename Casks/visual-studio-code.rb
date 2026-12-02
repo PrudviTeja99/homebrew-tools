@@ -1,7 +1,4 @@
 cask "visual-studio-code" do
-  arch arm:   on_system_conditional(macos: "darwin-arm64", linux: "linux-arm64"),
-       intel: on_system_conditional(macos: "darwin", linux: "linux-x64")
-
   version "1.148.0"
   sha256 arm:          "5a6d11ecf8bed45860f81379bc55d1551e561c37076cb4ab8e2c562b3017e183",
          intel:        "6fbb0b8ef92530b28c8eb944fc47f129e40305b1913987af2b0e1553ca14ad6b",
@@ -9,6 +6,17 @@ cask "visual-studio-code" do
          x86_64_linux: "7acdaf01a1d7a27c55828156ec3fdbe75b8e0809070fecd10de022c4982a0f16"
 
   on_macos do
+    arch arm: "darwin-arm64", intel: "darwin"
+
+    url "https://update.code.visualstudio.com/#{version}/#{arch}/stable"
+
+    livecheck do
+      url "https://update.code.visualstudio.com/api/update/#{arch}/stable/latest"
+      strategy :json do |json|
+        json["productVersion"]
+      end
+    end
+
     app "Visual Studio Code.app"
     binary "#{appdir}/Visual Studio Code.app/Contents/Resources/app/bin/code"
     binary "#{appdir}/Visual Studio Code.app/Contents/Resources/app/bin/code-tunnel"
@@ -30,6 +38,17 @@ cask "visual-studio-code" do
     ]
   end
   on_linux do
+    arch arm: "linux-arm64", intel: "linux-x64"
+
+    url "https://update.code.visualstudio.com/#{version}/#{arch}/stable"
+
+    livecheck do
+      url "https://update.code.visualstudio.com/api/update/#{arch}/stable/latest"
+      strategy :json do |json|
+        json["productVersion"]
+      end
+    end
+
     binary "VSCode-#{arch}/bin/code"
     binary "VSCode-#{arch}/bin/code-tunnel"
     artifact "VSCode-#{arch}/resources/app/resources/linux/code.png",
@@ -62,18 +81,10 @@ cask "visual-studio-code" do
     ]
   end
 
-  url "https://update.code.visualstudio.com/#{version}/#{arch}/stable"
   name "Microsoft Visual Studio Code"
   name "VS Code"
   desc "Open-source code editor"
   homepage "https://code.visualstudio.com/"
-
-  livecheck do
-    url "https://update.code.visualstudio.com/api/update/#{arch}/stable/latest"
-    strategy :json do |json|
-      json["productVersion"]
-    end
-  end
 
   auto_updates true
 end

@@ -12,6 +12,11 @@ cask "brave-origin" do
 
     url "https://updates-cdn.bravesoftware.com/sparkle/Brave-Origin/stable#{folder_arch}/#{version.csv.second}/Brave-Origin-#{arch}.dmg"
 
+    livecheck do
+      url "https://updates.bravesoftware.com/sparkle/Brave-Origin/stable#{folder_arch}/appcast.xml"
+      strategy :sparkle
+    end
+
     depends_on macos: :ventura
 
     app "Brave Origin.app"
@@ -33,6 +38,12 @@ cask "brave-origin" do
     arch arm: "arm64", intel: "amd64"
 
     url "https://github.com/brave/brave-browser/releases/download/v#{version.major_minor_patch}/brave-origin-#{version.major_minor_patch}-linux-#{arch}.zip"
+
+    livecheck do
+      url "https://github.com/brave/brave-browser/releases"
+      regex(/^v?(\d+(?:\.\d+)+)$/i)
+      strategy :github_latest
+    end
 
     binary "brave-origin"
 
@@ -65,11 +76,6 @@ cask "brave-origin" do
   name "Brave Origin"
   desc "Privacy-focused web browser"
   homepage "https://brave.com/origin"
-
-  livecheck do
-    url "https://updates.bravesoftware.com/sparkle/Brave-Origin/stable-arm64/appcast.xml"
-    strategy :sparkle
-  end
 
   auto_updates true
 end

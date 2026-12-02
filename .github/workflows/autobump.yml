@@ -13,6 +13,10 @@ permissions:
   contents: write
   pull-requests: write
 
+concurrency:
+  group: autobump-${{ github.event.inputs.casks || 'scheduled' }}
+  cancel-in-progress: false
+
 jobs:
   autobump:
     runs-on: macos-latest
@@ -54,3 +58,4 @@ jobs:
           else
             brew bump --casks --tap=PrudviTeja99/tools --open-pr --no-fork
           fi
+

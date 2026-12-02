@@ -12,6 +12,11 @@ cask "brave-browser" do
 
     url "https://updates-cdn.bravesoftware.com/sparkle/Brave-Browser/#{folder}/#{version.csv.second}/Brave-Browser-#{arch}.dmg"
 
+    livecheck do
+      url "https://updates.bravesoftware.com/sparkle/Brave-Browser/#{folder}/appcast.xml"
+      strategy :sparkle
+    end
+
     depends_on macos: :ventura
 
     app "Brave Browser.app"
@@ -33,6 +38,12 @@ cask "brave-browser" do
     arch arm: "arm64", intel: "amd64"
 
     url "https://github.com/brave/brave-browser/releases/download/v#{version.major_minor_patch}/brave-browser-#{version.major_minor_patch}-linux-#{arch}.zip"
+
+    livecheck do
+      url "https://github.com/brave/brave-browser/releases"
+      regex(/^v?(\d+(?:\.\d+)+)$/i)
+      strategy :github_latest
+    end
 
     binary "brave", target: "brave-browser"
     artifact "product_logo_128.png",
@@ -67,13 +78,6 @@ cask "brave-browser" do
   name "Brave"
   desc "Web browser focusing on privacy"
   homepage "https://brave.com/"
-
-  livecheck do
-    url "https://updates.bravesoftware.com/sparkle/Brave-Browser/stable-arm64/appcast.xml"
-    strategy :sparkle do |item|
-      "#{item.short_version},#{item.version}"
-    end
-  end
 
   auto_updates true
 end

@@ -70,7 +70,9 @@ cask "brave-browser" do
 
   livecheck do
     url "https://updates.bravesoftware.com/sparkle/Brave-Browser/stable-arm64/appcast.xml"
-    strategy :sparkle
+    strategy :sparkle do |item|
+      "#{item.short_version},#{item.version}"
+    end
   end
 
   auto_updates true

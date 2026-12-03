@@ -1,5 +1,5 @@
 cask "faugus" do
-    arch intel: "x86_64"
+  arch intel: "x86_64"
 
   version "2.6.1-1"
   sha256 x86_64_linux: "fafcb498f1d5559a82a0352f97e726f8d8ed1b1f396e2bb4f5788e881c9b788a"

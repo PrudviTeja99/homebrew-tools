@@ -20,6 +20,14 @@ cask "uefitool" do
 
     postflight_steps do
       mkdir_p ".local/share/applications", base: :home
+      mkdir_p ".local/share/icons/hicolor/256x256/apps", base: :home
+      if_path_exists(
+        "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/uefitool.png",
+      ) do
+        copy "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/uefitool.png",
+             ".local/share/icons/hicolor/256x256/apps/uefitool.png",
+             target_base: :home
+      end
       write_file ".local/share/applications/uefitool.desktop", <<~EOS, base: :home
         [Desktop Entry]
         Version=1.0
@@ -27,6 +35,7 @@ cask "uefitool" do
         Name=UEFITool
         Comment=UEFI firmware image viewer
         Exec={{HOMEBREW_PREFIX}}/bin/uefitool %f
+        Icon=uefitool
         Terminal=false
         Categories=Development;Utility;
         StartupWMClass=uefitool
@@ -35,6 +44,7 @@ cask "uefitool" do
 
     uninstall_postflight_steps do
       remove ".local/share/applications/uefitool.desktop", base: :home
+      remove ".local/share/icons/hicolor/256x256/apps/uefitool.png", base: :home
     end
 
     zap trash: "~/.config/me.coderush/UEFITool.conf"

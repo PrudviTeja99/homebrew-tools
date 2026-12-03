@@ -35,6 +35,14 @@ cask "telegram-desktop" do
 
     postflight_steps do
       mkdir_p ".local/share/applications", base: :home
+      mkdir_p ".local/share/icons/hicolor/256x256/apps", base: :home
+      if_path_exists(
+        "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/telegram-desktop.png",
+      ) do
+        copy "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/telegram-desktop.png",
+             ".local/share/icons/hicolor/256x256/apps/telegram-desktop.png",
+             target_base: :home
+      end
       write_file ".local/share/applications/telegram-desktop.desktop", <<~EOS, base: :home
         [Desktop Entry]
         Version=1.0
@@ -42,6 +50,7 @@ cask "telegram-desktop" do
         Name=Telegram Desktop
         Comment=Desktop client for Telegram messenger
         Exec=env DESKTOPINTEGRATION=0 {{HOMEBREW_PREFIX}}/bin/telegram-desktop -- %u
+        Icon=telegram-desktop
         Terminal=false
         Categories=Network;InstantMessaging;
         MimeType=x-scheme-handler/tg;x-scheme-handler/tonsite;
@@ -51,6 +60,7 @@ cask "telegram-desktop" do
 
     uninstall_postflight_steps do
       remove ".local/share/applications/telegram-desktop.desktop", base: :home
+      remove ".local/share/icons/hicolor/256x256/apps/telegram-desktop.png", base: :home
     end
 
     zap trash: [

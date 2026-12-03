@@ -25,6 +25,14 @@ cask "cemu" do
 
     postflight_steps do
       mkdir_p ".local/share/applications", base: :home
+      mkdir_p ".local/share/icons/hicolor/256x256/apps", base: :home
+      if_path_exists(
+        "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/cemu.png",
+      ) do
+        copy "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/cemu.png",
+             ".local/share/icons/hicolor/256x256/apps/cemu.png",
+             target_base: :home
+      end
       write_file ".local/share/applications/cemu.desktop", <<~EOS, base: :home
         [Desktop Entry]
         Version=1.0
@@ -32,6 +40,7 @@ cask "cemu" do
         Name=CEmu
         Comment=TI-84 Plus CE and TI-83 Premium CE calculator emulator
         Exec={{HOMEBREW_PREFIX}}/bin/cemu %U
+        Icon=cemu
         Terminal=false
         Categories=Education;Emulator;
         StartupWMClass=CEmu
@@ -40,6 +49,7 @@ cask "cemu" do
 
     uninstall_postflight_steps do
       remove ".local/share/applications/cemu.desktop", base: :home
+      remove ".local/share/icons/hicolor/256x256/apps/cemu.png", base: :home
     end
 
     zap trash: "~/.config/cemu-dev"

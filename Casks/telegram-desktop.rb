@@ -36,6 +36,9 @@ cask "telegram-desktop" do
     postflight_steps do
       mkdir_p ".local/share/applications", base: :home
       mkdir_p ".local/share/icons/hicolor/256x256/apps", base: :home
+      remove ".local/share/applications/org.telegram.desktop.*.desktop", base: :home
+      remove ".local/share/icons/hicolor/256x256/apps/org.telegram.desktop.png", base: :home
+      remove ".local/share/icons/hicolor/symbolic/apps/org.telegram.desktop*.svg", base: :home
       if_path_exists(
         "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/telegram-desktop.png",
       ) do
@@ -60,14 +63,13 @@ cask "telegram-desktop" do
 
     uninstall_postflight_steps do
       remove ".local/share/applications/telegram-desktop.desktop", base: :home
+      remove ".local/share/applications/org.telegram.desktop.*.desktop", base: :home
       remove ".local/share/icons/hicolor/256x256/apps/telegram-desktop.png", base: :home
+      remove ".local/share/icons/hicolor/256x256/apps/org.telegram.desktop.png", base: :home
+      remove ".local/share/icons/hicolor/symbolic/apps/org.telegram.desktop*.svg", base: :home
     end
 
-    zap trash: [
-      "~/.local/share/applications/org.telegram.desktop.*.desktop",
-      "~/.local/share/icons/hicolor/256x256/apps/org.telegram.desktop.png",
-      "~/.local/share/TelegramDesktop",
-    ]
+    zap trash: "~/.local/share/TelegramDesktop"
   end
 
   name "Telegram Desktop"

@@ -32,6 +32,16 @@ jobs:
           ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
           brew trust PrudviTeja99/tools
 
+      - name: Diagnose token
+        env:
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          echo "length: ${#GH_TOKEN}"
+          echo "prefix: ${GH_TOKEN:0:4}"
+          curl -s -o /dev/null -w "API status: %{http_code}\n" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${{ github.repository }}"
+            
       - name: Run style autofix
         env:
           HEAD_REF: ${{ github.head_ref }}

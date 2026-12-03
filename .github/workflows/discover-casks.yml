@@ -32,7 +32,7 @@ concurrency:
 
 jobs:
   discover:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     env:
       HOMEBREW_DEVELOPER: 1
       HOMEBREW_NO_INSTALL_FROM_API: 1

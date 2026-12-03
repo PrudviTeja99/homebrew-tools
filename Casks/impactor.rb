@@ -10,7 +10,7 @@ cask "impactor" do
 
     app "Impactor.app"
 
-    zap :not_required
+    zap trash: "~/.config/PlumeImpactor"
   end
   on_linux do
     on_arm do

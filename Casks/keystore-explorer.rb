@@ -9,12 +9,24 @@ cask "keystore-explorer" do
 
     url "https://github.com/kaikramer/keystore-explorer/releases/download/v#{version}/kse-#{version.no_dots}-#{arch}.dmg"
 
+    livecheck do
+      url "https://keystore-explorer.org/version.txt"
+      regex(/(\d+(?:\.\d+)+)/i)
+    end
     app "KeyStore Explorer.app"
 
-    zap :not_required
+    zap trash: [
+      "~/Library/Preferences/org.kse.keystore-explorer.plist",
+      "~/Library/Saved Application State/org.kse.keystore-explorer.savedState",
+    ]
   end
   on_linux do
     url "https://github.com/kaikramer/keystore-explorer/releases/download/v#{version}/kse-571-x86_64.AppImage"
+
+    livecheck do
+      url "https://github.com/kaikramer/keystore-explorer"
+      strategy :github_latest
+    end
 
     depends_on arch: :x86_64
 
@@ -29,9 +41,4 @@ cask "keystore-explorer" do
   name "KeyStore Explorer"
   desc "GUI replacement for the Java command-line utilities keytool and jarsigner"
   homepage "https://keystore-explorer.org/"
-
-  livecheck do
-    url "https://github.com/kaikramer/keystore-explorer"
-    strategy :github_latest
-  end
 end

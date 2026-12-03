@@ -94,12 +94,86 @@ def ruby_quote(s: str) -> str:
     return json.dumps(s)
 
 
+def extract_top_level_stanzas(off_rb: str) -> list[str]:
+    """Split the body inside `cask ... do ... end` into complete stanza blocks."""
+    lines = off_rb.splitlines()
+    # Find opening `cask "..." do` and matching closing `end`
+    start_idx = None
+    for i, line in enumerate(lines):
+        if re.match(r'^\s*cask\s+"[^"]+"\s+do\s*$', line):
+            start_idx = i + 1
+            break
+    if start_idx is None:
+        return []
+    end_idx = len(lines) - 1
+    while end_idx > start_idx and lines[end_idx].strip() != "end":
+        end_idx -= 1
+
+    stanzas = []
+    buf = []
+    do_depth = 0
+    bracket_depth = 0
+    paren_depth = 0
+    in_heredoc = None
+
+    for raw in lines[start_idx:end_idx]:
+        stripped = raw.strip()
+        if not buf and (not stripped or stripped.startswith("#")):
+            continue
+
+        buf.append(raw)
+        if in_heredoc:
+            if stripped == in_heredoc:
+                in_heredoc = None
+            continue
+
+        m_hd = re.search(r"<<[-~]?['\"]?([A-Za-z_][A-Za-z0-9_]*)['\"]?", raw)
+        if m_hd:
+            in_heredoc = m_hd.group(1)
+
+        code = re.sub(r'#.*$', '', raw) if '"' not in raw and "'" not in raw else raw
+        if re.search(r'\bdo\b(?:\s*\|[^|]*\|)?\s*$', code):
+            do_depth += 1
+        elif re.match(r'^\s*end\s*$', code) and do_depth > 0:
+            do_depth -= 1
+
+        bracket_depth += raw.count("[") - raw.count("]")
+        paren_depth += raw.count("(") - raw.count(")")
+        cont = stripped.endswith(",") or stripped.endswith("\\")
+
+        if do_depth == 0 and bracket_depth <= 0 and paren_depth <= 0 and not cont and not in_heredoc:
+            stanzas.append("\n".join(buf))
+            buf = []
+            bracket_depth = 0
+            paren_depth = 0
+
+    if buf:
+        stanzas.append("\n".join(buf))
+    return stanzas
+
+
+def reindent_block(block: str, target_indent: int) -> str:
+    raw_lines = block.splitlines()
+    first_indent = len(raw_lines[0]) - len(raw_lines[0].lstrip())
+    out = []
+    for line in raw_lines:
+        if not line.strip():
+            out.append("")
+            continue
+        cur_indent = len(line) - len(line.lstrip())
+        rel = max(0, cur_indent - first_indent)
+        out.append((" " * (target_indent + rel)) + line.lstrip())
+    return "\n".join(out)
+
+
 def generate_cask_rb(token: str, cask_json: dict, off_rb: str, x64_info: tuple, arm64_info: tuple | None) -> str | None:
-    """Build a clean multi-OS cask .rb for simple version/url official casks."""
+    """Build a clean multi-OS cask .rb preserving official macOS stanzas."""
     m_ver = re.search(r'^\s*version\s+"([^"]+)"', off_rb, re.M)
     if not m_ver:
         return None
     version = m_ver.group(1)
+    if "," in version:
+        return None
 
     # Reject complex multi-OS/multi-version official casks we shouldn't auto-rewrite
     if re.search(r"^\s*on_(arm|intel|monterey|ventura|sonoma|sequoia|big_sur)\b", off_rb, re.M):
@@ -107,51 +181,92 @@ def generate_cask_rb(token: str, cask_json: dict, off_rb: str, x64_info: tuple, 
     if "on_system_conditional" in off_rb:
         return None
 
-    m_url = re.search(r'^\s*url\s+(".*?")', off_rb, re.M)
-    if not m_url:
+    m = GH_REPO_RE.match(cask_json.get("url") or "")
+    if not m:
         return None
-    mac_url = m_url.group(1)
+    owner, repo = m.group(1), m.group(2)
 
-    # Extract macOS sha256 block
+    stanzas = extract_top_level_stanzas(off_rb)
+    if not stanzas:
+        return None
+
+    mac_arch_block = None
+    mac_local_vars = []
+    mac_url_block = None
+    mac_depends = []
+    mac_artifacts = []
+    mac_uninstall = []
+    mac_zap = []
+    mac_livecheck = None
+    top_conflicts = []
+    auto_updates = False
     mac_sha_arm = None
     mac_sha_intel = None
     mac_sha_single = None
-    m_sha_pair = re.search(
-        r'sha256\s+arm:\s+"([0-9a-f]+|:[a-z_]+)"\s*,\s*intel:\s+"([0-9a-f]+|:[a-z_]+)"',
-        off_rb,
-        re.S,
-    )
-    if m_sha_pair:
-        mac_sha_arm, mac_sha_intel = m_sha_pair.group(1), m_sha_pair.group(2)
-    else:
-        m_sha_one = re.search(r'^\s*sha256\s+"([0-9a-f]+)"', off_rb, re.M)
-        if m_sha_one:
-            mac_sha_single = m_sha_one.group(1)
+
+    for st in stanzas:
+        head = st.lstrip()
+        if head.startswith("arch "):
+            mac_arch_block = st
+        elif re.match(r"^[a-z_][a-z0-9_]*\s*=", head):
+            mac_local_vars.append(st)
+        elif head.startswith("url "):
+            mac_url_block = st
+        elif head.startswith("sha256 "):
+            m_pair = re.search(
+                r'sha256\s+arm:\s+"([0-9a-f]+|:[a-z_]+)"\s*,\s*intel:\s+"([0-9a-f]+|:[a-z_]+)"',
+                st,
+                re.S,
+            )
+            if m_pair:
+                mac_sha_arm, mac_sha_intel = m_pair.group(1), m_pair.group(2)
+            else:
+                m_one = re.search(r'sha256\s+"([0-9a-f]+)"', st)
+                if m_one:
+                    mac_sha_single = m_one.group(1)
+                else:
+                    return None
+        elif head.startswith("depends_on "):
+            if head.strip() != "depends_on :macos":
+                mac_depends.append(st)
+        elif head.startswith(("app ", "binary ", "command_wrapper ", "preflight_steps ", "postflight_steps ", "uninstall_postflight_steps ")):
+            mac_artifacts.append(st)
+        elif head.startswith("uninstall "):
+            mac_uninstall.append(st)
+        elif head.startswith("zap "):
+            mac_zap.append(st)
+        elif head.startswith("livecheck "):
+            mac_livecheck = st
+        elif head.startswith("conflicts_with "):
+            top_conflicts.append(st)
+        elif head.strip() == "auto_updates true":
+            auto_updates = True
+        elif head.startswith(("version ", "name ", "desc ", "homepage ")):
+            continue
         else:
+            # Unknown top-level stanza (e.g. pkg, suite, caveats, no_autobump!, deprecate!, etc.)
             return None
 
-    # Extract macOS arch if present
-    m_arch = re.search(r'^\s*arch\s+(.+)$', off_rb, re.M)
-    mac_arch_line = m_arch.group(1).strip() if m_arch else None
-
-    # Extract macOS depends_on
-    mac_deps = re.findall(r'^\s*(depends_on\s+(?!:macos\b).+)$', off_rb, re.M)
-
-    # Extract app / binary / uninstall / zap from official cask
-    apps = re.findall(r'^\s*(app\s+.+)$', off_rb, re.M)
-    if not apps:
+    if not mac_url_block or not mac_artifacts or not (mac_sha_single or (mac_sha_arm and mac_sha_intel)):
         return None
+    if mac_livecheck and re.search(r'\bcask\s+"', mac_livecheck):
+        return None
+
+    # Determine whether livecheck can be shared or should be split per OS
+    is_plain_github_livecheck = bool(
+        mac_livecheck
+        and "url :url" in mac_livecheck
+        and "strategy :github_latest" in mac_livecheck
+        and "regex" not in mac_livecheck
+        and "do |" not in mac_livecheck
+    )
 
     names = cask_json.get("name") or [token]
     desc = cask_json.get("desc") or ""
     homepage = cask_json.get("homepage") or ""
-    auto_updates = "auto_updates true" in off_rb
 
     x64_name, x64_url, x64_sha = x64_info
-
-    # Parameterize version in Linux URLs where possible
-    v_first = version.split(",")[0]
-    x64_url_tpl = x64_url.replace(v_first, "#{version}") if v_first in x64_url else x64_url
+    x64_url_tpl = x64_url.replace(version, "#{version}") if version in x64_url else x64_url
 
     lines = [f'cask "{token}" do']
     lines.append(f'  version "{version}"')
@@ -171,31 +286,49 @@ def generate_cask_rb(token: str, cask_json: dict, off_rb: str, x64_info: tuple, 
 
     lines.append("")
     lines.append("  on_macos do")
-    if mac_arch_line:
-        lines.append(f"    arch {mac_arch_line}")
+    if mac_arch_block:
+        lines.append(reindent_block(mac_arch_block, 4))
         lines.append("")
-    lines.append(f"    url {mac_url}")
-    for d in mac_deps:
-        lines.append(f"    {d}")
-    for a in apps:
-        lines.append(f"    {a}")
-    lines.append("    zap :not_required")
+    for lv in mac_local_vars:
+        lines.append(reindent_block(lv, 4))
+    lines.append(reindent_block(mac_url_block, 4))
+    if mac_livecheck and not is_plain_github_livecheck:
+        lines.append("")
+        lines.append(reindent_block(mac_livecheck, 4))
+    for d in mac_depends:
+        lines.append(reindent_block(d, 4))
+    for a in mac_artifacts:
+        lines.append(reindent_block(a, 4))
+    for u in mac_uninstall:
+        lines.append(reindent_block(u, 4))
+    if mac_zap:
+        for z in mac_zap:
+            lines.append(reindent_block(z, 4))
+    else:
+        lines.append("    zap :not_required")
     lines.append("  end")
     lines.append("  on_linux do")
     if arm64_info:
         lines.append("    on_arm do")
-        arm_url_tpl = arm64_info[1].replace(v_first, "#{version}") if v_first in arm64_info[1] else arm64_info[1]
+        arm_url_tpl = arm64_info[1].replace(version, "#{version}") if version in arm64_info[1] else arm64_info[1]
         lines.append(f'      url "{arm_url_tpl}"')
-        lines.append(f'      app_image "{arm64_info[0].replace(v_first, "#{version}")}", target: "{token}.AppImage"')
+        lines.append(f'      app_image "{arm64_info[0].replace(version, "#{version}")}", target: "{token}.AppImage"')
         lines.append("    end")
         lines.append("    on_intel do")
         lines.append(f'      url "{x64_url_tpl}"')
-        lines.append(f'      app_image "{x64_name.replace(v_first, "#{version}")}", target: "{token}.AppImage"')
+        lines.append(f'      app_image "{x64_name.replace(version, "#{version}")}", target: "{token}.AppImage"')
         lines.append("    end")
     else:
         lines.append(f'    url "{x64_url_tpl}"')
         lines.append("    depends_on arch: :x86_64")
-        lines.append(f'    app_image "{x64_name.replace(v_first, "#{version}")}", target: "{token}.AppImage"')
+        lines.append(f'    app_image "{x64_name.replace(version, "#{version}")}", target: "{token}.AppImage"')
+
+    if not is_plain_github_livecheck:
+        lines.append("")
+        lines.append("    livecheck do")
+        lines.append(f'      url "https://github.com/{owner}/{repo}"')
+        lines.append("      strategy :github_latest")
+        lines.append("    end")
 
     lines.append("")
     lines.append("    zap trash: [")
@@ -210,14 +343,18 @@ def generate_cask_rb(token: str, cask_json: dict, off_rb: str, x64_info: tuple, 
         lines.append(f"  desc {ruby_quote(desc)}")
     if homepage:
         lines.append(f"  homepage {ruby_quote(homepage)}")
-    lines.append("")
-    lines.append("  livecheck do")
-    lines.append(f'    url "https://github.com/{GH_REPO_RE.match(cask_json["url"]).group(1)}/{GH_REPO_RE.match(cask_json["url"]).group(2)}"')
-    lines.append("    strategy :github_latest")
-    lines.append("  end")
-    if auto_updates:
+    if is_plain_github_livecheck:
         lines.append("")
+        lines.append("  livecheck do")
+        lines.append(f'    url "https://github.com/{owner}/{repo}"')
+        lines.append("    strategy :github_latest")
+        lines.append("  end")
+    if auto_updates or top_conflicts:
+        lines.append("")
+    if auto_updates:
         lines.append("  auto_updates true")
+    for cf in top_conflicts:
+        lines.append(reindent_block(cf, 2))
     lines.append("end")
     return "\n".join(lines) + "\n"
 
@@ -237,16 +374,16 @@ def main():
     brew_cask_dir = subprocess.check_output(["brew", "--repository", "homebrew/cask"], text=True).strip()
     gh_token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
 
-    open_prs = set()
+    seen_prs = set()
     try:
         prs_raw = subprocess.check_output(
-            ["gh", "pr", "list", "--state", "open", "--limit", "200", "--json", "headRefName"],
+            ["gh", "pr", "list", "--state", "all", "--limit", "500", "--json", "headRefName"],
             text=True,
         )
         for pr in json.loads(prs_raw):
             ref = pr.get("headRefName", "")
             if ref.startswith("add-"):
-                open_prs.add(ref[4:])
+                seen_prs.add(ref[4:])
     except Exception:
         pass
 
@@ -265,11 +402,11 @@ def main():
         tok = c["token"]
         if requested is not None and tok not in requested:
             continue
-        if requested is None and ("@" in tok or tok.startswith("font-")):
+        if requested is None and ("@" in tok or tok.startswith("font-") or tok in seen_prs):
             continue
         if c.get("deprecated") or c.get("disabled"):
             continue
-        if tok in existing or tok in open_prs or has_linux_support(c):
+        if tok in existing or has_linux_support(c):
             continue
         cnt = installs.get(tok, 0)
         if cnt < args.min_installs:

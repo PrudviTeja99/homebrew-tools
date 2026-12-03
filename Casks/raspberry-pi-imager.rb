@@ -12,7 +12,11 @@ cask "raspberry-pi-imager" do
 
     app "Raspberry Pi Imager.app"
 
-    zap :not_required
+    zap trash: [
+      "~/Library/Caches/Raspberry Pi",
+      "~/Library/Preferences/com.raspberrypi.Raspberry Pi Imager.plist",
+      "~/Library/Saved Application State/com.raspberrypi.imagingutility.savedState",
+    ]
   end
   on_linux do
     on_arm do

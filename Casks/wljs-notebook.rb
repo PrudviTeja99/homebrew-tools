@@ -8,7 +8,7 @@ cask "wljs-notebook" do
   on_macos do
     arch arm: "arm64", intel: "x64"
 
-    url "https://github.com/JerryI/wolfram-js-frontend/releases/download/v#{release_version}/wljs-notebook-#{version.csv.first}-#{arch}-macos.dmg"
+    url "https://github.com/JerryI/wolfram-js-frontend/releases/download/v#{version}/wljs-notebook-#{version}-#{arch}-macos.dmg"
 
     depends_on macos: :monterey
 

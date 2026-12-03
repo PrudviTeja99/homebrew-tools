@@ -49,7 +49,7 @@ cask "telegram-desktop" do
         Type=Application
         Name=Telegram Desktop
         Comment=Desktop client for Telegram messenger
-        Exec={{HOMEBREW_PREFIX}}/bin/telegram-desktop -- %u
+        Exec=env DESKTOPINTEGRATION=0 {{HOMEBREW_PREFIX}}/bin/telegram-desktop -- %u
         Icon=telegram-desktop
         Terminal=false
         Categories=Network;InstantMessaging;
@@ -63,7 +63,11 @@ cask "telegram-desktop" do
       remove ".local/share/icons/hicolor/256x256/apps/telegram-desktop.png", base: :home
     end
 
-    zap trash: "~/.local/share/TelegramDesktop"
+    zap trash: [
+      "~/.local/share/applications/org.telegram.desktop.*.desktop",
+      "~/.local/share/icons/hicolor/256x256/apps/org.telegram.desktop.png",
+      "~/.local/share/TelegramDesktop",
+    ]
   end
 
   name "Telegram Desktop"

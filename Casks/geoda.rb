@@ -7,7 +7,7 @@ cask "geoda" do
   on_macos do
     arch arm: "arm64", intel: "x86_64"
 
-    url "https://github.com/GeoDaCenter/geoda/releases/download/v#{version.csv.first}/GeoDa#{release_version}-#{arch}-Installer.dmg"
+    url "https://github.com/GeoDaCenter/geoda/releases/download/v#{version}/GeoDa#{version}-#{arch}-Installer.dmg"
 
     depends_on macos: :sequoia
 

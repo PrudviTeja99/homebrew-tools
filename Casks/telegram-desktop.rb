@@ -28,7 +28,6 @@ cask "telegram-desktop" do
       url "https://telegram.org/dl/desktop/linux"
       strategy :header_match
     end
-
     depends_on arch: :x86_64
 
     binary "Telegram/Telegram", target: "telegram-desktop"

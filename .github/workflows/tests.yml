@@ -35,6 +35,7 @@ jobs:
       - name: Run style autofix
         env:
           HEAD_REF: ${{ github.head_ref }}
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
         run: |
           brew style --fix PrudviTeja99/tools
           if ! git diff --quiet; then

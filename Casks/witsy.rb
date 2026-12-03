@@ -27,6 +27,14 @@ cask "witsy" do
 
     postflight_steps do
       mkdir_p ".local/share/applications", base: :home
+      mkdir_p ".local/share/icons/hicolor/256x256/apps", base: :home
+      if_path_exists(
+        "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/witsy.png",
+      ) do
+        copy "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/witsy.png",
+             ".local/share/icons/hicolor/256x256/apps/witsy.png",
+             target_base: :home
+      end
       write_file ".local/share/applications/witsy.desktop", <<~EOS, base: :home
         [Desktop Entry]
         Version=1.0
@@ -34,6 +42,7 @@ cask "witsy" do
         Name=Witsy
         Comment=BYOK (Bring Your Own Keys) AI assistant
         Exec={{HOMEBREW_PREFIX}}/bin/witsy %U
+        Icon=witsy
         Terminal=false
         Categories=Utility;Development;
         StartupWMClass=Witsy
@@ -42,6 +51,7 @@ cask "witsy" do
 
     uninstall_postflight_steps do
       remove ".local/share/applications/witsy.desktop", base: :home
+      remove ".local/share/icons/hicolor/256x256/apps/witsy.png", base: :home
     end
 
     zap trash: "~/.config/Witsy"

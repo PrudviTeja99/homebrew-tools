@@ -36,6 +36,14 @@ cask "wordpresscom" do
 
     postflight_steps do
       mkdir_p ".local/share/applications", base: :home
+      mkdir_p ".local/share/icons/hicolor/256x256/apps", base: :home
+      if_path_exists(
+        "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/wordpresscom.png",
+      ) do
+        copy "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/wordpresscom.png",
+             ".local/share/icons/hicolor/256x256/apps/wordpresscom.png",
+             target_base: :home
+      end
       write_file ".local/share/applications/wordpresscom.desktop", <<~EOS, base: :home
         [Desktop Entry]
         Version=1.0
@@ -43,6 +51,7 @@ cask "wordpresscom" do
         Name=WordPress.com
         Comment=WordPress client
         Exec={{HOMEBREW_PREFIX}}/bin/wordpresscom %U
+        Icon=wordpresscom
         Terminal=false
         Categories=Network;WebDevelopment;
         StartupWMClass=WordPress.com
@@ -51,6 +60,7 @@ cask "wordpresscom" do
 
     uninstall_postflight_steps do
       remove ".local/share/applications/wordpresscom.desktop", base: :home
+      remove ".local/share/icons/hicolor/256x256/apps/wordpresscom.png", base: :home
     end
 
     zap trash: "~/.config/Wordpress.com"

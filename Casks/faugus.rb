@@ -12,8 +12,8 @@ cask "faugus" do
     strategy :github_latest
   end
 
-  depends_on :linux
   depends_on arch: :x86_64
+  depends_on :linux
 
   app_image "Faugus-#{version}-x86_64.AppImage", target: "Faugus.AppImage"
 

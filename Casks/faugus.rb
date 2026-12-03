@@ -1,10 +1,8 @@
 cask "faugus" do
-  arch intel: "x86_64"
-
   version "2.6.1-1"
   sha256 x86_64_linux: "fafcb498f1d5559a82a0352f97e726f8d8ed1b1f396e2bb4f5788e881c9b788a"
 
-  url "https://github.com/Faugus/faugus-launcher/releases/download/2.6.1/Faugus-#{version}-#{arch}.AppImage"
+  url "https://github.com/Faugus/faugus-launcher/releases/download/2.6.1/Faugus-#{version}-x86_64.AppImage"
   name "Faugus"
   desc "Simple and lightweight app for running Windows games using UMU-Launcher"
   homepage "https://github.com/Faugus/faugus-launcher"
@@ -15,8 +13,9 @@ cask "faugus" do
   end
 
   depends_on :linux
+  depends_on arch: :x86_64
 
-  app_image "Faugus-#{version}-#{arch}.AppImage", target: "Faugus.AppImage"
+  app_image "Faugus-#{version}-x86_64.AppImage", target: "Faugus.AppImage"
 
   zap trash: [
     "~/.config/faugus-launcher",

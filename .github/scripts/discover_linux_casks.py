@@ -343,7 +343,10 @@ def main():
         if not is_same_tap:
             with open(tap_target, "w") as f:
                 f.write(open(target).read())
-        audit_rc = subprocess.call(["brew", "audit", "--cask", "--strict", f"PrudviTeja99/tools/{tok}"])
+        audit_rc = subprocess.call([
+            "brew", "audit", "--cask", "--strict", "--os=all", "--arch=all",
+            f"PrudviTeja99/tools/{tok}",
+        ])
         if style_rc != 0 or audit_rc != 0:
             print(f"Skip {tok}: failed style/audit")
             os.remove(target)

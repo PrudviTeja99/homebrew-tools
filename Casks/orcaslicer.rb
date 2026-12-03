@@ -10,7 +10,15 @@ cask "orcaslicer" do
 
     app "OrcaSlicer.app"
 
-    zap :not_required
+    zap trash: [
+      "~/Library/Application Support/OrcaSlicer",
+      "~/Library/Caches/com.softfever3d.orca-slicer",
+      "~/Library/HTTPStorages/com.softfever3d.orcaslicer.binarycookies",
+      "~/Library/Preferences/com.orcaslicer.OrcaSlicer.plist",
+      "~/Library/Preferences/com.softfever3d.orca-slicer.plist",
+      "~/Library/Saved Application State/com.softfever3d.orca-slicer.savedState",
+      "~/Library/WebKit/com.softfever3d.orca-slicer",
+    ]
   end
   on_linux do
     on_arm do
@@ -20,6 +28,11 @@ cask "orcaslicer" do
     on_intel do
       url "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v#{version}/OrcaSlicer_Linux_AppImage_Ubuntu2404_V#{version}.AppImage"
       app_image "OrcaSlicer_Linux_AppImage_Ubuntu2404_V#{version}.AppImage", target: "orcaslicer.AppImage"
+    end
+
+    livecheck do
+      url "https://github.com/OrcaSlicer/OrcaSlicer"
+      strategy :github_latest
     end
 
     zap trash: [
@@ -32,8 +45,5 @@ cask "orcaslicer" do
   desc "G-code generator for 3D printers"
   homepage "https://github.com/OrcaSlicer/OrcaSlicer"
 
-  livecheck do
-    url "https://github.com/OrcaSlicer/OrcaSlicer"
-    strategy :github_latest
-  end
+  conflicts_with cask: "orcaslicer@nightly"
 end

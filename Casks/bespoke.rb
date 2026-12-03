@@ -24,6 +24,14 @@ cask "bespoke" do
 
     postflight_steps do
       mkdir_p ".local/share/applications", base: :home
+      mkdir_p ".local/share/icons/hicolor/256x256/apps", base: :home
+      if_path_exists(
+        "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/bespoke.png",
+      ) do
+        copy "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/bespoke.png",
+             ".local/share/icons/hicolor/256x256/apps/bespoke.png",
+             target_base: :home
+      end
       write_file ".local/share/applications/bespoke.desktop", <<~EOS, base: :home
         [Desktop Entry]
         Version=1.0
@@ -31,6 +39,7 @@ cask "bespoke" do
         Name=Bespoke Synth
         Comment=Software modular synth
         Exec={{HOMEBREW_PREFIX}}/bin/bespoke %U
+        Icon=bespoke
         Terminal=false
         Categories=AudioVideo;Audio;Music;
         StartupWMClass=BespokeSynth
@@ -39,6 +48,7 @@ cask "bespoke" do
 
     uninstall_postflight_steps do
       remove ".local/share/applications/bespoke.desktop", base: :home
+      remove ".local/share/icons/hicolor/256x256/apps/bespoke.png", base: :home
     end
 
     zap trash: "~/.config/BespokeSynth"

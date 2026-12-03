@@ -32,6 +32,14 @@ cask "fs-uae-emulator" do
 
     postflight_steps do
       mkdir_p ".local/share/applications", base: :home
+      mkdir_p ".local/share/icons/hicolor/256x256/apps", base: :home
+      if_path_exists(
+        "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/fs-uae-emulator.png",
+      ) do
+        copy "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/fs-uae-emulator.png",
+             ".local/share/icons/hicolor/256x256/apps/fs-uae-emulator.png",
+             target_base: :home
+      end
       write_file ".local/share/applications/fs-uae-emulator.desktop", <<~EOS, base: :home
         [Desktop Entry]
         Version=1.0
@@ -39,6 +47,7 @@ cask "fs-uae-emulator" do
         Name=FS-UAE
         Comment=Amiga emulator
         Exec={{HOMEBREW_PREFIX}}/bin/fs-uae %U
+        Icon=fs-uae-emulator
         Terminal=false
         Categories=Game;Emulator;
         StartupWMClass=fs-uae
@@ -47,6 +56,7 @@ cask "fs-uae-emulator" do
 
     uninstall_postflight_steps do
       remove ".local/share/applications/fs-uae-emulator.desktop", base: :home
+      remove ".local/share/icons/hicolor/256x256/apps/fs-uae-emulator.png", base: :home
     end
 
     zap trash: [

@@ -42,6 +42,14 @@ cask "cardinal" do
 
     postflight_steps do
       mkdir_p ".local/share/applications", base: :home
+      mkdir_p ".local/share/icons/hicolor/256x256/apps", base: :home
+      if_path_exists(
+        "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/cardinal.png",
+      ) do
+        copy "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/cardinal.png",
+             ".local/share/icons/hicolor/256x256/apps/cardinal.png",
+             target_base: :home
+      end
       write_file ".local/share/applications/cardinal.desktop", <<~EOS, base: :home
         [Desktop Entry]
         Version=1.0
@@ -49,6 +57,7 @@ cask "cardinal" do
         Name=Cardinal
         Comment=Virtual modular synthesiser plugin
         Exec={{HOMEBREW_PREFIX}}/bin/cardinal %U
+        Icon=cardinal
         Terminal=false
         Categories=AudioVideo;Audio;Music;Synthesizer;
         StartupWMClass=Cardinal
@@ -57,6 +66,7 @@ cask "cardinal" do
 
     uninstall_postflight_steps do
       remove ".local/share/applications/cardinal.desktop", base: :home
+      remove ".local/share/icons/hicolor/256x256/apps/cardinal.png", base: :home
     end
 
     zap trash: "~/.config/Cardinal"

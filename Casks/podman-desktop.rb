@@ -29,6 +29,14 @@ cask "podman-desktop" do
 
     postflight_steps do
       mkdir_p ".local/share/applications", base: :home
+      mkdir_p ".local/share/icons/hicolor/256x256/apps", base: :home
+      if_path_exists(
+        "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/podman-desktop.png",
+      ) do
+        copy "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/podman-desktop.png",
+             ".local/share/icons/hicolor/256x256/apps/podman-desktop.png",
+             target_base: :home
+      end
       write_file ".local/share/applications/podman-desktop.desktop", <<~EOS, base: :home
         [Desktop Entry]
         Version=1.0
@@ -45,6 +53,7 @@ cask "podman-desktop" do
 
     uninstall_postflight_steps do
       remove ".local/share/applications/podman-desktop.desktop", base: :home
+      remove ".local/share/icons/hicolor/256x256/apps/podman-desktop.png", base: :home
     end
 
     zap trash: [

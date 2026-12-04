@@ -1,9 +1,9 @@
 cask "incy" do
-  version "3.9.1"
+  version "3.9.5"
   sha256 arm:          :no_check, # required as upstream package is updated in-place
          intel:        :no_check,
-         arm64_linux:  "54a4305df9eaa2b82cfae8375f96c53242734d43af22a477e2309e70d861661a",
-         x86_64_linux: "b5cb52a8559de872a499b8bd2e79bee63bd2a984f025bc73ef6fc7d8a7e88562"
+         arm64_linux:  "f6e800f3c5f3b55258430b55aa99be0c7fff1d207ab35f25b713385131824354",
+         x86_64_linux: "69fa5ea0ae9984eb4bec01fc7185e928e9c348fc6491c7f47256d5df0b3fee42"
 
   on_macos do
     arch arm: "arm64", intel: "intel"
@@ -12,7 +12,7 @@ cask "incy" do
 
     depends_on macos: :ventura
 
-    app "incy.app"
+    app "INCY.app"
 
     uninstall quit:   "llc.itdev.incy",
               delete: [

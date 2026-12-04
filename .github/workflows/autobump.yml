@@ -8,18 +8,30 @@ on:
       casks:
         description: Optional space-separated list of casks to bump (leave empty for all)
         required: false
+      runner:
+        description: Runner to use
+        type: choice
+        options:
+          - macos-latest
+          - ubuntu-latest
+        default: macos-latest
+      dry_run:
+        description: Only list outdated casks, do not open PRs
+        type: boolean
+        default: false
 
 permissions:
   contents: write
   pull-requests: write
 
 concurrency:
-  group: autobump-${{ github.event.inputs.casks || 'scheduled' }}
+  group: autobump
   cancel-in-progress: false
 
 jobs:
   autobump:
-    runs-on: macos-latest
+    runs-on: ${{ github.event.inputs.runner || 'macos-latest' }}
+    timeout-minutes: 60
     env:
       HOMEBREW_DEVELOPER: 1
       HOMEBREW_NO_INSTALL_FROM_API: 1
@@ -46,16 +58,58 @@ jobs:
           ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
           brew trust prudviteja99/tools
 
+      - name: Delete stale bump branches
+        if: github.event.inputs.dry_run != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          open="$(gh pr list --state open --limit 200 --json headRefName --jq '.[].headRefName')"
+          for branch in $(gh api "repos/$GH_REPO/git/matching-refs/heads/bump-" --paginate --jq '.[].ref | sub("refs/heads/"; "")'); do
+            if ! grep -qxF "$branch" <<< "$open"; then
+              echo "Deleting stale branch $branch"
+              gh api -X DELETE "repos/$GH_REPO/git/refs/heads/$branch" || true
+            fi
+          done
+
       - name: Bump outdated casks
         env:
           INPUT_CASKS: ${{ github.event.inputs.casks }}
-        continue-on-error: true
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
         run: |
+          flags=(--casks)
+          if [ "$DRY_RUN" != "true" ]; then
+            flags+=(--open-pr --no-fork)
+          fi
+          : > bump.log
+          rc=0
           if [ -n "$INPUT_CASKS" ]; then
             for cask in $INPUT_CASKS; do
-              brew bump --casks --open-pr --no-fork "PrudviTeja99/tools/${cask#PrudviTeja99/tools/}"
+              brew bump "${flags[@]}" "PrudviTeja99/tools/${cask#PrudviTeja99/tools/}" 2>&1 | tee -a bump.log
+              r=${PIPESTATUS[0]}
+              [ "$r" -eq 0 ] || rc=$r
             done
           else
-            brew bump --casks --tap=PrudviTeja99/tools --open-pr --no-fork
+            brew bump "${flags[@]}" --tap=PrudviTeja99/tools 2>&1 | tee -a bump.log
+            rc=${PIPESTATUS[0]}
           fi
+          echo "BUMP_RC=$rc" >> "$GITHUB_ENV"
 
+      - name: Summarize
+        if: always()
+        run: |
+          {
+            echo "### Autobump summary"
+            echo
+            echo "**PRs opened**"
+            grep -E '^https://github.com/.+/pull/[0-9]+$' bump.log | sort -u || echo "none"
+            echo
+            echo "**Problems**"
+            grep -E 'audit for .*: failed|Download failed on Cask|failed to push' bump.log || true
+            awk '/^==> [a-z0-9]/{cask=$2} /Latest livecheck version: unable to get versions/{print "livecheck failed: " cask}' bump.log
+            echo
+            echo "brew bump exit code: ${BUMP_RC:-unknown}"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "${BUMP_RC:-0}" -ne 0 ]; then
+            echo "::warning::brew bump exited with code ${BUMP_RC}, see the run summary for failed casks"
+          fi

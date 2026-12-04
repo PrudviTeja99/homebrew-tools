@@ -37,12 +37,15 @@ cask "brave-browser" do
   on_linux do
     arch arm: "arm64", intel: "amd64"
 
+    folder = on_arch_conditional arm: "stable-arm64", intel: "stable"
+
     url "https://github.com/brave/brave-browser/releases/download/v#{version.major_minor_patch}/brave-browser-#{version.major_minor_patch}-linux-#{arch}.zip"
 
     livecheck do
-      url "https://github.com/brave/brave-browser/releases"
-      regex(/^v?(\d+(?:\.\d+)+)$/i)
-      strategy :github_latest
+      url "https://updates.bravesoftware.com/sparkle/Brave-Browser/#{folder}/appcast.xml"
+      strategy :sparkle do |item|
+        "#{item.short_version},#{item.version}"
+      end
     end
 
     binary "brave", target: "brave-browser"

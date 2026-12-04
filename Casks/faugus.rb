@@ -9,7 +9,15 @@ cask "faugus" do
 
   livecheck do
     url :url
-    strategy :github_latest
+    regex(/^Faugus[._-]v?(\d+(?:\.\d+)+(?:-\d+)?)-x86_64\.AppImage$/i)
+    strategy :github_latest do |json, regex|
+      json["assets"]&.map do |asset|
+        match = asset["name"]&.match(regex)
+        next if match.blank?
+
+        match[1]
+      end
+    end
   end
 
   depends_on arch: :x86_64

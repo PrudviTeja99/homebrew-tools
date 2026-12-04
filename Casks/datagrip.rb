@@ -2,11 +2,11 @@ cask "datagrip" do
   arch arm: "-aarch64"
   os macos: "dmg", linux: "tar.gz"
 
-  version "2026.3.0.1,263.7307.336"
-  sha256 arm:          "a607bf625b54ba6846abdc3b5021a738310707bb1aca4d95e6af1857ef0d02f8",
-         intel:        "5a0dad8c158013c070abf1ee668689ff5d29e0d5d4fdb03206ecb2d2d808495c",
-         arm64_linux:  "82b8f067e96e607f90189bc06895901a41956d44fc50dc02d9994c4f284eb4a7",
-         x86_64_linux: "58b6a60b791f4e59bb27ec92ed4b09815a72c54862a456749b9633ae687957b7"
+  version "2026.3.1,263.8311.197"
+  sha256 arm:          "7daf495068c745d423df5f55da69ed8b19734d7ea9b6b32e4b4b51b8e785fc53",
+         intel:        "082f2558f831ec18af5f9eb7d9c0eb9aca04312402df5dc84fe14207e423e95d",
+         arm64_linux:  "d1166703a8b0adbf518a4244c1303f13e662e6dcb721b6c4317763d61b49552c",
+         x86_64_linux: "84ec5c6425f6e860294f278c6409b0aad3abb190d1ab563b0c5a83b999983c27"
 
   on_macos do
     app "DataGrip.app"

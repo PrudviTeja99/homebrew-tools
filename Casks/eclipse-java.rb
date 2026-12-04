@@ -57,22 +57,22 @@ cask "eclipse-java" do
   homepage "https://eclipse.org/"
 
   livecheck do
-    url "https://www.eclipse.org/downloads/packages/release"
-    regex(%r{href=.*?/release/(\d+(?:-\d+)+)/R["' >]}i)
+    url "https://www.eclipse.org/downloads/packages/"
+    regex(/eclipse-java-(\d{4}-\d{2})-R-/i)
     strategy :page_match do |page, regex|
-      # Fetch the release calendar year-month (e.g., "2026-09") and version from the download page
       release_dir = page.scan(regex).flatten.max
       next if release_dir.blank?
 
-      release_page = Homebrew::Livecheck::Strategy.page_content(
-        "https://www.eclipse.org/downloads/packages/release/#{release_dir}/r",
+      simrel_page = Homebrew::Livecheck::Strategy.page_content(
+        "https://projects.eclipse.org/releases/#{release_dir}",
       )
-      next if release_page[:content].blank?
+      next if simrel_page[:content].blank?
 
-      version = release_page[:content][/Eclipse\s+IDE\s+(\d+(?:\.\d+)+)\s+R\s+Packages/i, 1]
-      next if version.blank?
+      platform_version = simrel_page[:content][/Eclipse\s+Platform\s+(\d+(?:\.\d+)+)/i, 1] ||
+                         simrel_page[:content][/version\s+(\d+(?:\.\d+)+)/i, 1]
+      next if platform_version.blank?
 
-      "#{version},#{release_dir}"
+      "#{platform_version},#{release_dir}"
     end
   end
 end

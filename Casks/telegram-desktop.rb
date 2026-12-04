@@ -1,8 +1,8 @@
 cask "telegram-desktop" do
-  version "7.5.0"
-  sha256 arm:          "8c087adb3912b4d1afdb89b3f8dc38b48cfd8e957ad8cbc2bb67f92e617fa63c",
-         intel:        "8c087adb3912b4d1afdb89b3f8dc38b48cfd8e957ad8cbc2bb67f92e617fa63c",
-         x86_64_linux: "672d1daaa482a4f1c20027b4b5d50e51bf61ecf03c39a5640703ca91948d4e38"
+  version "7.5.1"
+  sha256 arm:          "ddfb805bf608aba7faa6a00de8fbfedd7502d25acc429a1e31d31462160b0b71",
+         intel:        "ddfb805bf608aba7faa6a00de8fbfedd7502d25acc429a1e31d31462160b0b71",
+         x86_64_linux: "63978db83de7e174674db0318db3ad89ac5d7be355cd893c8101709583513485"
 
   on_macos do
     url "https://td.telegram.org/mac/td-setup-mac-#{version}.dmg"

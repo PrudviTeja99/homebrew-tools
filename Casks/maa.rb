@@ -1,9 +1,9 @@
 cask "maa" do
-  version "6.23.2"
-  sha256 arm:          "c4d8875d7505329ba6d7d8c0f61fa6b273ac6dae1fbbebebd9b0582d9d393476",
-         intel:        "c4d8875d7505329ba6d7d8c0f61fa6b273ac6dae1fbbebebd9b0582d9d393476",
-         arm64_linux:  "77e46583100911493ad132c6b891af9f1111a7961b1b4dad964f583b13608dfe",
-         x86_64_linux: "bcc8558597316e0f46a52326e66520122791262a8c403ba172afa17a878f233f"
+  version "6.23.3"
+  sha256 arm:          "bb4236495a0a9ac3de9590b629346b83c04d66a36f56743b8c972a089c21b688",
+         intel:        "bb4236495a0a9ac3de9590b629346b83c04d66a36f56743b8c972a089c21b688",
+         arm64_linux:  "3ddc4719566e359f00096609dbdb4b2b9c882d382017734f61975b919d1e0e2f",
+         x86_64_linux: "c33012ac39a3ec3b2c9bb294f5c1d89bd11b8581a5ce4bc0556aa597716866d2"
 
   on_macos do
     url "https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/download/v#{version}/MAA-v#{version}-macos-universal.dmg"

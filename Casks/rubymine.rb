@@ -2,11 +2,11 @@ cask "rubymine" do
   arch arm: "-aarch64"
   os macos: "dmg", linux: "tar.gz"
 
-  version "2026.3.0.1,263.7307.350"
-  sha256 arm:          "b4025788dd9eb0fe227444d56590c80661456f18fb4a79047a1dffef0dca9f53",
-         intel:        "83f87ef239cce33055a69369c4d9ecb1de92137b89dd880087027cafc24ba0a2",
-         arm64_linux:  "0a39122b26c7e44bb3a73a765395223b5ca2ca198d809673b50b55ec82bcd41c",
-         x86_64_linux: "cfdb4fa09c4be6ba64b4acfa6a61a25a0b70ab986dc729dbb89eef8d7a065421"
+  version "2026.3.1,263.8311.191"
+  sha256 arm:          "4800f84fbbdc78de3371e6dda65126703906dc592c5aaaa8d54ddb88a0bc7ef6",
+         intel:        "43c05e424583e9a833f8e0f047667cb1627863f23085b07e3488cb666149e074",
+         arm64_linux:  "7565a17b67f6baa8d009f6a429c40a3087993c6bb0fff75b410d3fc77ba2f9bc",
+         x86_64_linux: "e57a9b824b7876ff80024355ff3165c535440647ca3cc25692515fd8573327a1"
 
   on_macos do
     depends_on macos: :monterey

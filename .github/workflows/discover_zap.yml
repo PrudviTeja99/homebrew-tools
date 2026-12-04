@@ -1,0 +1,244 @@
+name: Discover Linux Zap Paths
+
+on:
+  workflow_dispatch:
+    inputs:
+      cask:
+        description: Cask name to install and inspect (e.g., faugus, 86box, calibre)
+        required: true
+        type: string
+      launch_cmd:
+        description: Optional binary/command to launch if different from cask name (e.g., brave-browser)
+        required: false
+        type: string
+      wait_seconds:
+        description: Seconds to let the app run before terminating (default 12)
+        required: false
+        default: "12"
+        type: string
+      open_pr:
+        description: Open a Pull Request if new zap paths are found
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  discover-zap:
+    runs-on: ubuntu-latest
+    env:
+      HOMEBREW_DEVELOPER: 1
+      HOMEBREW_NO_INSTALL_FROM_API: 1
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+        with:
+          core: false
+          cask: true
+
+      - name: Configure Git user
+        uses: Homebrew/actions/git-user-config@main
+
+      - name: Checkout tap
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+
+      - name: Link and trust tap
+        run: |
+          git remote set-head origin -a
+          TAP_DIR="$(brew --repository)/Library/Taps/prudviteja99/homebrew-tools"
+          rm -rf "$TAP_DIR"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+          brew trust prudviteja99/tools
+
+      - name: Install Xvfb and runtime dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libfuse2 libnss3 libasound2t64 || \
+            sudo apt-get install -y -qq xvfb libfuse2 libnss3 libasound2
+
+      - name: Snapshot $HOME before install
+        run: |
+          mkdir -p /tmp/zap-scan
+          find "$HOME" -maxdepth 3 -mindepth 1 \
+            ! -path "$HOME/.cache/Homebrew*" \
+            ! -path "$HOME/.linuxbrew*" \
+            ! -path "$HOME/.bundle*" \
+            ! -path "$HOME/.gem*" \
+            | sort > /tmp/zap-scan/before.txt
+
+      - name: Install cask
+        env:
+          CASK_NAME: ${{ github.event.inputs.cask }}
+        run: |
+          SHORT_CASK="${CASK_NAME#PrudviTeja99/tools/}"
+          brew install --cask --verbose "PrudviTeja99/tools/$SHORT_CASK"
+
+      - name: Launch app briefly under Xvfb
+        env:
+          CASK_NAME: ${{ github.event.inputs.cask }}
+          LAUNCH_CMD: ${{ github.event.inputs.launch_cmd }}
+          WAIT_SECS: ${{ github.event.inputs.wait_seconds }}
+        run: |
+          SHORT_CASK="${CASK_NAME#PrudviTeja99/tools/}"
+          BIN_NAME="${LAUNCH_CMD:-$SHORT_CASK}"
+          BIN_PATH="$(brew --prefix)/bin/$BIN_NAME"
+
+          if [ ! -e "$BIN_PATH" ]; then
+            echo "Binary not found at $BIN_PATH; checking installed binaries in $(brew --prefix)/bin:"
+            ls -la "$(brew --prefix)/bin"
+            exit 0
+          fi
+
+          export APPIMAGE_EXTRACT_AND_RUN=1
+          export DISPLAY=:99
+
+          echo "Launching $BIN_PATH for ${WAIT_SECS}s..."
+          timeout -s TERM "${WAIT_SECS}s" xvfb-run -a "$BIN_PATH" --no-sandbox || true
+          sleep 2
+
+      - name: Diff $HOME and filter candidate zap paths
+        run: |
+          find "$HOME" -maxdepth 3 -mindepth 1 \
+            ! -path "$HOME/.cache/Homebrew*" \
+            ! -path "$HOME/.linuxbrew*" \
+            ! -path "$HOME/.bundle*" \
+            ! -path "$HOME/.gem*" \
+            ! -path "$HOME/.Xauthority*" \
+            ! -path "$HOME/.dbus*" \
+            ! -path "$HOME/.gvfs*" \
+            ! -path "$HOME/.local/share/applications*" \
+            ! -path "$HOME/.local/share/icons*" \
+            | sort > /tmp/zap-scan/after.txt
+
+          comm -13 /tmp/zap-scan/before.txt /tmp/zap-scan/after.txt | sed "s|^$HOME|~|" > /tmp/zap-scan/diff.txt
+
+          awk -F/ '
+            $2 ~ /^\.(config|cache|local)$/ {
+              if ($2 == ".local" && $3 == "share" && NF >= 4) {
+                print $1 "/" $2 "/" $3 "/" $4
+              } else if ($2 == ".local" && $3 == "state" && NF >= 4) {
+                print $1 "/" $2 "/" $3 "/" $4
+              } else if ($2 != ".local" && NF >= 3) {
+                print $1 "/" $2 "/" $3
+              }
+              next
+            }
+            NF == 2 && $2 ~ /^\./ {
+              print $1 "/" $2
+            }
+          ' /tmp/zap-scan/diff.txt | sort -u | grep -Ev '^~/\.(cache/(fontconfig|mesa_shader_cache|gstreamer-1\.0|thumbnails)|config/(dconf|gtk-3\.0|gtk-4\.0|pulse|ibus)|local/share/(Trash|fonts|mime|recently-used\.xbel))$' > /tmp/zap-scan/candidates.txt || true
+
+          echo "=== CANDIDATE ZAP PATHS ==="
+          cat /tmp/zap-scan/candidates.txt
+
+      - name: Update cask file and open PR
+        if: ${{ github.event.inputs.open_pr == 'true' }}
+        env:
+          CASK_NAME: ${{ github.event.inputs.cask }}
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          SHORT_CASK="${CASK_NAME#PrudviTeja99/tools/}"
+          CASK_FILE="Casks/${SHORT_CASK}.rb"
+
+          if [ ! -f "$CASK_FILE" ]; then
+            echo "Cask file $CASK_FILE not found."
+            exit 1
+          fi
+
+          if [ ! -s /tmp/zap-scan/candidates.txt ]; then
+            echo "No new candidate zap paths discovered; skipping PR."
+            exit 0
+          fi
+
+          ruby - "$CASK_FILE" /tmp/zap-scan/candidates.txt <<'RUBY'
+            cask_file = ARGV[0]
+            candidates = File.readlines(ARGV[1], chomp: true).reject(&:empty?)
+            content = File.read(cask_file)
+
+            # Determine which paths are not already referenced anywhere in the cask
+            missing = candidates.reject { |path| content.include?(%("#{path}")) }
+            if missing.empty?
+              puts "All discovered zap paths are already present in #{cask_file}."
+              exit 0
+            end
+
+            puts "Adding missing zap paths: #{missing.join(', ')}"
+
+            # Target the on_linux block if present, otherwise the whole cask
+            linux_match = content.match(/^([ \t]*on_linux do\b.*?^[ \t]*end\b)/m)
+            scope = linux_match ? linux_match[1] : content
+            updated_scope = scope.dup
+
+            if updated_scope.match?(/^[ \t]*zap\s+:not_required/)
+              formatted = missing.map { |p| %("#{p}") }
+              replacement = if formatted.size == 1
+                "zap trash: #{formatted.first}"
+              else
+                "zap trash: [\n" + formatted.map { |f| "      #{f}," }.join("\n") + "\n    ]"
+              end
+              updated_scope.sub!(/^[ \t]*zap\s+:not_required/, "    #{replacement}")
+            elsif updated_scope.match?(/^[ \t]*zap\s+trash:\s*\[(.*?)\]/m)
+              updated_scope.sub!(/^([ \t]*zap\s+trash:\s*\[)(.*?)(\n[ \t]*\])/m) do
+                head, body, tail = $1, $2, $3
+                existing = body.scan(/"([^"]+)"/).flatten
+                merged = (existing + missing).uniq.sort
+                new_body = merged.map { |p| "\n      \"#{p}\"," }.join
+                "#{head}#{new_body}#{tail}"
+              end
+            elsif updated_scope.match?(/^[ \t]*zap\s+trash:\s*"([^"]+)"/)
+              updated_scope.sub!(/^([ \t]*zap\s+trash:\s*)"([^"]+)"/) do
+                indent_prefix, existing_one = $1, $2
+                merged = ([existing_one] + missing).uniq.sort
+                new_body = merged.map { |p| "\n      \"#{p}\"," }.join
+                "#{indent_prefix}[#{new_body}\n    ]"
+              end
+            else
+              # Insert a new zap stanza right before the closing `end` of on_linux (or cask)
+              formatted = missing.sort.map { |p| %("#{p}") }
+              zap_block = if formatted.size == 1
+                "\n    zap trash: #{formatted.first}\n"
+              else
+                "\n    zap trash: [\n" + formatted.map { |f| "      #{f}," }.join("\n") + "\n    ]\n"
+              end
+              updated_scope.sub!(/(\n[ \t]*end\s*\z)/, "#{zap_block}\\1")
+            end
+
+            new_content = linux_match ? content.sub(scope, updated_scope) : updated_scope
+            File.write(cask_file, new_content)
+          RUBY
+
+          if git diff --quiet "$CASK_FILE"; then
+            echo "No changes written to $CASK_FILE."
+            exit 0
+          fi
+
+          # Auto-format with RuboCop and run strict audit before opening PR
+          brew style --fix "PrudviTeja99/tools/$SHORT_CASK"
+          brew audit --cask --strict "PrudviTeja99/tools/$SHORT_CASK"
+
+          BRANCH="zap-${SHORT_CASK}"
+          git checkout -B "$BRANCH"
+          git add "$CASK_FILE"
+          git commit -m "zap(${SHORT_CASK}): add Linux zap paths"
+          git push -f -u origin "$BRANCH"
+
+          EXISTING_PR=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url')
+          if [ -n "$EXISTING_PR" ]; then
+            echo "Updated existing PR: $EXISTING_PR"
+          else
+            BODY=$(printf "Discovered Linux user data/config paths for \`%s\` during headless Xvfb launch:\n\n\`\`\`ruby\n" "$SHORT_CASK"
+              sed 's/.*/"&",/' /tmp/zap-scan/candidates.txt
+              printf "\`\`\`\n\nPlease review the paths before merging to ensure no shared system/cache directories were included.")
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "zap(${SHORT_CASK}): add missing Linux zap paths" \
+              --body "$BODY"
+          fi

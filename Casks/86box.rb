@@ -14,12 +14,12 @@ cask "86box" do
   end
   on_linux do
     on_arm do
-      url "https://github.com/86Box/86Box/releases/download/v#{version}/86Box-NDR-Linux-arm64-b9001.AppImage"
-      app_image "86Box-NDR-Linux-arm64-b9001.AppImage", target: "86box.AppImage"
+      url "https://github.com/86Box/86Box/releases/download/v#{version.csv.first}/86Box-NDR-Linux-arm64-b#{version.csv.second}.AppImage"
+      app_image "86Box-NDR-Linux-arm64-b#{version.csv.second}.AppImage", target: "86box.AppImage"
     end
     on_intel do
-      url "https://github.com/86Box/86Box/releases/download/v#{version}/86Box-Linux-x86_64-b9001.AppImage"
-      app_image "86Box-Linux-x86_64-b9001.AppImage", target: "86box.AppImage"
+      url "https://github.com/86Box/86Box/releases/download/v#{version.csv.first}/86Box-Linux-x86_64-b#{version.csv.second}.AppImage"
+      app_image "86Box-Linux-x86_64-b#{version.csv.second}.AppImage", target: "86box.AppImage"
     end
 
     zap trash: [
@@ -34,6 +34,17 @@ cask "86box" do
 
   livecheck do
     url "https://github.com/86Box/86Box"
-    strategy :github_latest
+    regex(/^86Box[._-]macOS[._-]x86_64\+arm64[._-]b(\d+)\.zip$/i)
+    strategy :github_latest do |json, regex|
+      version = json["tag_name"]&.sub(/^v/i, "")
+      next if version.blank?
+
+      json["assets"]&.map do |asset|
+        match = asset["name"]&.match(regex)
+        next if match.blank?
+
+        "#{version},#{match[1]}"
+      end
+    end
   end
 end

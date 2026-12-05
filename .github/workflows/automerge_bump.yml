@@ -1,43 +1,39 @@
 name: Automerge bumps
 
 on:
-  pull_request:
-    types: [opened, reopened, synchronize, ready_for_review]
+  workflow_run:
+    workflows:
+      - Tests
+    types:
+      - completed
 
 permissions:
   contents: write
   pull-requests: write
 
-concurrency:
-  group: automerge-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
 jobs:
   automerge:
     if: >
-      startsWith(github.event.pull_request.head.ref, 'bump-') &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      !github.event.pull_request.draft
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      startsWith(github.event.workflow_run.head_branch, 'bump-') &&
+      github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
-      - name: Enable auto-merge
-        env:
-          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
+      - name: Merge PR after Tests pass
         run: |
-          for attempt in 1 2 3; do
-            if gh pr merge "$PR" --auto --squash; then
-              echo "Auto-merge enabled"
-              exit 0
-            fi
-            state="$(gh pr view "$PR" --json state,autoMergeRequest \
-              --jq '.state + " " + (if .autoMergeRequest then "auto" else "none" end)')"
-            echo "Attempt $attempt failed (state: $state)"
-            case "$state" in
-              "MERGED"*|"CLOSED"*|*" auto") exit 0 ;;
-            esac
-            sleep $((attempt * 10))
-          done
-          exit 1
+          PR=$(gh pr list --head "$HEAD_BRANCH" --state open --json number,isDraft,headRefOid \
+            --jq '.[] | select(.isDraft == false and .headRefOid == env.HEAD_SHA) | .number' | head -n 1)
+
+          if [ -z "$PR" ]; then
+            echo "No matching non-draft open PR found for $HEAD_BRANCH at $HEAD_SHA"
+            exit 0
+          fi
+
+          gh pr merge "$PR" --squash

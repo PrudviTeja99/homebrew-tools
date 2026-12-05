@@ -1,8 +1,8 @@
 cask "mcreator" do
-  version "2026.3.48716"
-  sha256 arm:          "fb3aded2537384d033708d09675d0a0c349c5dccfb002ba20ffac94799243c9d",
-         intel:        "fdc84b626b088372439ff4c7eb95e72050b2202f1b6bbf4a44c4cfbdd8e1d39e",
-         x86_64_linux: "2cc9a710c30a39771b7854c0a99ebed62c0136a3a44ccb0640afa2dc96b744cc"
+  version "2026.3.49611"
+  sha256 arm:          "3f8e915eb7d5e1a138e0841358fedba8078193d67b8f17164a7d2da52cbaef1f",
+         intel:        "2bcf3039af21356d818ddf699f932577e6a9764e82da0f233c0f7ed9c86763ac",
+         x86_64_linux: "1e8132c1c4a0958fb1c3482e926adb73b6ad576e728a3956b6baf4448339db4f"
 
   on_macos do
     arch arm: "aarch64", intel: "64bit"

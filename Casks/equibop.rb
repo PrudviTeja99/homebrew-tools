@@ -1,9 +1,9 @@
 cask "equibop" do
-  version "3.3.5"
-  sha256 arm:          "2eb6f60d5a1039d54b57c085ac078cd7ae5e2dfc8ef52b1a3a57b93bc5c64137",
-         intel:        "2eb6f60d5a1039d54b57c085ac078cd7ae5e2dfc8ef52b1a3a57b93bc5c64137",
-         arm64_linux:  "881779df57082186dfee566671dfb541fd41bd741a1f04707dd6cca9922556c8",
-         x86_64_linux: "91e966db03800a5dee1555330d0936d64084dfa7e95e36e2030958f54623e137"
+  version "3.3.6"
+  sha256 arm:          "9686f0d6c6c03190585408526b7f69cf9efaf8d2f81ae2ef6c4e7fff6808a2b3",
+         intel:        "9686f0d6c6c03190585408526b7f69cf9efaf8d2f81ae2ef6c4e7fff6808a2b3",
+         arm64_linux:  "caa6980a3a938b8632f4f128cf7365d82346988fc651394d96f8bbb5e4a1c00a",
+         x86_64_linux: "6fb064589116093dfaba8b2c941fa4093dbbca9cc29fa68be2105f87d824373f"
 
   on_macos do
     url "https://github.com/Equicord/Equibop/releases/download/v#{version}/Equibop-#{version}-universal.dmg"

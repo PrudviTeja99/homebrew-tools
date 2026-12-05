@@ -1,9 +1,9 @@
 cask "picgo" do
-  version "3.0.4"
-  sha256 arm:          "11c06eb99255279238f794a89c63ef9d57f7051c1ffdb31f2b7e6b903902da74",
-         intel:        "30893c9a1d76de348baf149ca2fe15136e33f18a4d304e6129218c3ac4206f46",
-         arm64_linux:  "8c70a7d9b52af27f3ccbc70828bd592410252e112c501462873d6f7589bf5daa",
-         x86_64_linux: "57cd8f183c596dee01e6489d089771ef93b521b0c84cc038c13c9348a4dd8b9b"
+  version "3.0.5"
+  sha256 arm:          "a98a87a9fb2a6d52c981ab9c70e0dedf87d711289d2fa040676231e13b2bdf6e",
+         intel:        "8d25999fa88e73c750800d2e2926b16e45e5f4a07e39e55b3996518b8dfc981d",
+         arm64_linux:  "6ab87843446b2025b7b6a4ac69e23e17e08baebe719642c2bfc12e438b6ba604",
+         x86_64_linux: "296d44b326ab986064afb611f381465e06542860ec606ff654c3e423c0daa39b"
 
   on_macos do
     arch arm: "arm64", intel: "x64"

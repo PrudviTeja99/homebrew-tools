@@ -4,11 +4,102 @@ on:
   workflow_dispatch:
     inputs:
       cask:
-        description: Cask name to install and inspect (e.g., faugus, 86box, calibre)
+        description: Select a cask to inspect
         required: true
-        type: string
+        type: choice
+        options:
+          - 1password
+          - 86box
+          - acreom
+          - aks-desktop
+          - amiberry
+          - android-studio
+          - ardia
+          - bespoke
+          - blender
+          - brave-browser
+          - brave-origin
+          - calibre
+          - cardinal
+          - cemu
+          - clion
+          - cursor
+          - datagrip
+          - dbeaver-community
+          - discord
+          - drawpen
+          - eclipse-java
+          - elegoo-slicer
+          - equibop
+          - faugus
+          - firefox
+          - floorp
+          - freeshow
+          - fs-uae-emulator
+          - fs-uae-launcher
+          - gdevelop
+          - geoda
+          - goland
+          - greenery
+          - hdfview
+          - icedbrew
+          - icon-shelf
+          - iconscout
+          - impactor
+          - incy
+          - intellij-idea
+          - jabref
+          - jbrowse
+          - karing
+          - keystore-explorer
+          - kotlin-native
+          - landrop
+          - localsr
+          - ltx-desktop
+          - maa
+          - mcreator
+          - minizincide
+          - mixin
+          - moonfin
+          - nethlink
+          - nimbalyst
+          - orcaslicer
+          - pdl
+          - phpstorm
+          - pia
+          - picgo
+          - piclist
+          - podman-desktop
+          - postman
+          - proxybridge
+          - pycharm
+          - raspberry-pi-imager
+          - rider
+          - rubymine
+          - rustrover
+          - scatter
+          - sdrmm-app
+          - seamly2d
+          - shattered-pixel-dungeon
+          - simplenote
+          - stability-matrix
+          - sublime-merge
+          - sublime-text
+          - tauritavern
+          - telegram-desktop
+          - textus
+          - thunderbird
+          - token-monitor
+          - tor-browser
+          - uefitool
+          - vapor-app
+          - visual-studio-code
+          - webstorm
+          - witsy
+          - wljs-notebook
+          - wordpresscom
       launch_cmd:
-        description: Optional binary/command to launch if different from cask name (e.g., brave-browser)
+        description: Optional binary/command to launch if different from cask name
         required: false
         type: string
       wait_seconds:
@@ -63,8 +154,11 @@ jobs:
           sudo apt-get install -y -qq xvfb libfuse2 libnss3 libasound2t64 || \
             sudo apt-get install -y -qq xvfb libfuse2 libnss3 libasound2
 
-      - name: Snapshot $HOME before install
+      - name: Prepare $HOME directories and snapshot before install
         run: |
+          mkdir -p "$HOME/.local/share/applications" "$HOME/.local/share/icons/hicolor" "$HOME/.config" "$HOME/.cache"
+          sudo chown -R "$(id -u):$(id -g)" "$HOME/.local" "$HOME/.config" "$HOME/.cache"
+
           mkdir -p /tmp/zap-scan
           find "$HOME" -maxdepth 3 -mindepth 1 \
             ! -path "$HOME/.cache/Homebrew*" \
@@ -76,6 +170,7 @@ jobs:
       - name: Install cask
         env:
           CASK_NAME: ${{ github.event.inputs.cask }}
+          HOMEBREW_NO_SANDBOX: 1
         run: |
           SHORT_CASK="${CASK_NAME#PrudviTeja99/tools/}"
           brew install --cask --verbose "PrudviTeja99/tools/$SHORT_CASK"
@@ -162,7 +257,6 @@ jobs:
             candidates = File.readlines(ARGV[1], chomp: true).reject(&:empty?)
             content = File.read(cask_file)
 
-            # Determine which paths are not already referenced anywhere in the cask
             missing = candidates.reject { |path| content.include?(%("#{path}")) }
             if missing.empty?
               puts "All discovered zap paths are already present in #{cask_file}."
@@ -171,7 +265,6 @@ jobs:
 
             puts "Adding missing zap paths: #{missing.join(', ')}"
 
-            # Target the on_linux block if present, otherwise the whole cask
             linux_match = content.match(/^([ \t]*on_linux do\b.*?^[ \t]*end\b)/m)
             scope = linux_match ? linux_match[1] : content
             updated_scope = scope.dup
@@ -200,7 +293,6 @@ jobs:
                 "#{indent_prefix}[#{new_body}\n    ]"
               end
             else
-              # Insert a new zap stanza right before the closing `end` of on_linux (or cask)
               formatted = missing.sort.map { |p| %("#{p}") }
               zap_block = if formatted.size == 1
                 "\n    zap trash: #{formatted.first}\n"
@@ -219,7 +311,6 @@ jobs:
             exit 0
           fi
 
-          # Auto-format with RuboCop and run strict audit before opening PR
           brew style --fix "PrudviTeja99/tools/$SHORT_CASK"
           brew audit --cask --strict "PrudviTeja99/tools/$SHORT_CASK"
 

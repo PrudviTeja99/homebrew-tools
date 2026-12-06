@@ -17,11 +17,11 @@ cask "textus" do
   on_linux do
     on_arm do
       url "https://github.com/CatVinci-Studio/Textus/releases/download/v#{version}/Textus_#{version}_aarch64.AppImage"
-      app_image "Textus_1.4.10_aarch64.AppImage", target: "textus.AppImage"
+      app_image "Textus_#{version}_aarch64.AppImage", target: "textus.AppImage"
     end
     on_intel do
       url "https://github.com/CatVinci-Studio/Textus/releases/download/v#{version}/Textus_#{version}_amd64.AppImage"
-      app_image "Textus_1.4.10_amd64.AppImage", target: "textus.AppImage"
+      app_image "Textus_#{version}_amd64.AppImage", target: "textus.AppImage"
     end
 
     zap trash: [

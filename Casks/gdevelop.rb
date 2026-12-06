@@ -15,11 +15,11 @@ cask "gdevelop" do
   on_linux do
     on_arm do
       url "https://github.com/4ian/GDevelop/releases/download/v#{version}/GDevelop-5-#{version}-arm64.AppImage"
-      app_image "GDevelop-5-5.6.288-arm64.AppImage", target: "gdevelop.AppImage"
+      app_image "GDevelop-5-#{version}-arm64.AppImage", target: "gdevelop.AppImage"
     end
     on_intel do
       url "https://github.com/4ian/GDevelop/releases/download/v#{version}/GDevelop-5-#{version}.AppImage"
-      app_image "GDevelop-5-5.6.288.AppImage", target: "gdevelop.AppImage"
+      app_image "GDevelop-5-#{version}.AppImage", target: "gdevelop.AppImage"
     end
 
     zap trash: [

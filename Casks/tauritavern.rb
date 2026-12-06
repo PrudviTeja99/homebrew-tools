@@ -18,7 +18,7 @@ cask "tauritavern" do
 
     depends_on arch: :x86_64
 
-    app_image "TauriTavern-2.5.1-linux-x64.AppImage", target: "tauritavern.AppImage"
+    app_image "TauriTavern-#{version}-linux-x64.AppImage", target: "tauritavern.AppImage"
 
     zap trash: [
       "~/.cache/tauritavern",

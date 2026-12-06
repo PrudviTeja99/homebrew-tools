@@ -15,11 +15,11 @@ cask "simplenote" do
   on_linux do
     on_arm do
       url "https://github.com/Automattic/simplenote-electron/releases/download/v#{version}/Simplenote-linux-#{version}-arm64.AppImage"
-      app_image "Simplenote-linux-2.27.2-arm64.AppImage", target: "simplenote.AppImage"
+      app_image "Simplenote-linux-#{version}-arm64.AppImage", target: "simplenote.AppImage"
     end
     on_intel do
       url "https://github.com/Automattic/simplenote-electron/releases/download/v#{version}/Simplenote-linux-#{version}-x86_64.AppImage"
-      app_image "Simplenote-linux-2.27.2-x86_64.AppImage", target: "simplenote.AppImage"
+      app_image "Simplenote-linux-#{version}-x86_64.AppImage", target: "simplenote.AppImage"
     end
 
     zap trash: [

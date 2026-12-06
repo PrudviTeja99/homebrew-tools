@@ -61,11 +61,10 @@ cask "1password" do
     artifact "1password-#{version}.#{linux_arch}/resources/com.onepassword.OnePassword.desktop",
              target: "~/.local/share/applications/com.onepassword.OnePassword.desktop"
 
-    postflight_steps do
-      inreplace ".local/share/applications/com.onepassword.OnePassword.desktop",
+    preflight_steps do
+      inreplace "1password-#{version}.#{linux_arch}/resources/com.onepassword.OnePassword.desktop",
                 "Exec=/opt/1Password/1password %U",
-                "Exec={{HOMEBREW_PREFIX}}/bin/1password %U",
-                base: :home
+                "Exec={{HOMEBREW_PREFIX}}/bin/1password %U"
     end
 
     zap trash: [

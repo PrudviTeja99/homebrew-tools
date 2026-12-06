@@ -62,9 +62,16 @@ cask "1password" do
              target: "~/.local/share/applications/com.onepassword.OnePassword.desktop"
 
     preflight_steps do
-      inreplace "1password-#{version}.#{linux_arch}/resources/com.onepassword.OnePassword.desktop",
-                "Exec=/opt/1Password/1password %U",
-                "Exec={{HOMEBREW_PREFIX}}/bin/1password %U"
+      if_path_exists "1password-#{version}.arm64/resources/com.onepassword.OnePassword.desktop" do
+        inreplace "1password-#{version}.arm64/resources/com.onepassword.OnePassword.desktop",
+                  "Exec=/opt/1Password/1password %U",
+                  "Exec={{HOMEBREW_PREFIX}}/bin/1password %U"
+      end
+      if_path_exists "1password-#{version}.x64/resources/com.onepassword.OnePassword.desktop" do
+        inreplace "1password-#{version}.x64/resources/com.onepassword.OnePassword.desktop",
+                  "Exec=/opt/1Password/1password %U",
+                  "Exec={{HOMEBREW_PREFIX}}/bin/1password %U"
+      end
     end
 
     zap trash: [

@@ -228,7 +228,7 @@ jobs:
             NF == 2 && $2 ~ /^\./ {
               print $1 "/" $2
             }
-          ' /tmp/zap-scan/diff.txt | sort -u | grep -Ev '^~/\.(cache/(fontconfig|mesa_shader_cache|gstreamer-1\.0|thumbnails)|config/(dconf|gtk-3\.0|gtk-4\.0|pulse|ibus)|local/share/(Trash|fonts|mime|recently-used\.xbel))$' > /tmp/zap-scan/candidates.txt || true
+          ' /tmp/zap-scan/diff.txt | sort -u | grep -Ev '^~/\.(cache/(fontconfig|mesa_shader_cache|gstreamer-1\.0|thumbnails)|config/(dconf|gtk-3\.0|gtk-4\.0|pulse|ibus)|local/share/(Trash|fonts|mime|recently-used\.xbel|pki))$' > /tmp/zap-scan/candidates.txt || true
 
           echo "=== CANDIDATE ZAP PATHS ==="
           cat /tmp/zap-scan/candidates.txt
@@ -265,7 +265,7 @@ jobs:
 
             puts "Adding missing zap paths: #{missing.join(', ')}"
 
-            linux_match = content.match(/^([ \t]*on_linux do\b.*?^[ \t]*end\b)/m)
+            linux_match = content.match(/^(([ \t]*)on_linux\s+do\b.*?^\2end\b)/m)
             scope = linux_match ? linux_match[1] : content
             updated_scope = scope.dup
 

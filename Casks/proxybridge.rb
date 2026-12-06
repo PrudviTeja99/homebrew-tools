@@ -66,11 +66,10 @@ cask "proxybridge" do
     artifact "proxybridge.desktop",
              target: "~/.local/share/applications/proxybridge.desktop"
 
-    postflight_steps do
-      inreplace ".local/share/applications/proxybridge.desktop",
+    preflight_steps do
+      inreplace "proxybridge.desktop",
                 "Exec=/usr/local/bin/ProxyBridgeGUI",
-                "Exec={{HOMEBREW_PREFIX}}/bin/ProxyBridgeGUI",
-                base: :home
+                "Exec={{HOMEBREW_PREFIX}}/bin/ProxyBridgeGUI"
     end
 
     zap trash: "~/.config/ProxyBridge"

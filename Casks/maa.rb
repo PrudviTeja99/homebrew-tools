@@ -17,11 +17,11 @@ cask "maa" do
   on_linux do
     on_arm do
       url "https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/download/v#{version}/MAA-v#{version}-linux-aarch64.AppImage"
-      app_image "MAA-v6.23.3-linux-aarch64.AppImage", target: "maa.AppImage"
+      app_image "MAA-v#{version}-linux-aarch64.AppImage", target: "maa.AppImage"
     end
     on_intel do
       url "https://github.com/MaaAssistantArknights/MaaAssistantArknights/releases/download/v#{version}/MAA-v#{version}-linux-x86_64.AppImage"
-      app_image "MAA-v6.23.3-linux-x86_64.AppImage", target: "maa.AppImage"
+      app_image "MAA-v#{version}-linux-x86_64.AppImage", target: "maa.AppImage"
     end
 
     zap trash: [

@@ -19,11 +19,11 @@ cask "sdrmm-app" do
   on_linux do
     on_arm do
       url "https://github.com/Newspicel/sdrmm/releases/download/v#{version}/sdrmm-app_#{version}_aarch64.AppImage"
-      app_image "sdrmm-app_2.5.2_aarch64.AppImage", target: "sdrmm-app.AppImage"
+      app_image "sdrmm-app_#{version}_aarch64.AppImage", target: "sdrmm-app.AppImage"
     end
     on_intel do
       url "https://github.com/Newspicel/sdrmm/releases/download/v#{version}/sdrmm-app_#{version}_x86_64.AppImage"
-      app_image "sdrmm-app_2.5.2_x86_64.AppImage", target: "sdrmm-app.AppImage"
+      app_image "sdrmm-app_#{version}_x86_64.AppImage", target: "sdrmm-app.AppImage"
     end
 
     zap trash: [

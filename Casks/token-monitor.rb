@@ -20,7 +20,7 @@ cask "token-monitor" do
 
     depends_on arch: :x86_64
 
-    app_image "Token-Monitor-0.103.0.AppImage", target: "token-monitor.AppImage"
+    app_image "Token-Monitor-#{version}.AppImage", target: "token-monitor.AppImage"
 
     zap trash: [
       "~/.cache/token-monitor",

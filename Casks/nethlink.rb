@@ -18,7 +18,7 @@ cask "nethlink" do
 
     depends_on arch: :x86_64
 
-    app_image "nethlink-1.7.0.AppImage", target: "nethlink.AppImage"
+    app_image "nethlink-#{version}.AppImage", target: "nethlink.AppImage"
 
     zap trash: [
       "~/.cache/nethlink",

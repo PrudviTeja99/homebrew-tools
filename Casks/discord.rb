@@ -59,8 +59,10 @@ cask "discord" do
              target: "~/.local/share/icons/hicolor/256x256/apps/discord.png"
 
     preflight_steps do
-      inreplace "Discord/discord.desktop", "/usr/share/discord/Discord",
+      inreplace "Discord/discord.desktop", "/usr/bin/discord",
                 "{{HOMEBREW_PREFIX}}/bin/discord"
+      inreplace "Discord/discord.desktop", "Path=/usr/bin",
+                "Path={{HOMEBREW_PREFIX}}/bin"
     end
 
     zap trash: "~/.config/discord"

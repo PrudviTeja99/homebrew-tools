@@ -1,8 +1,8 @@
 cask "uefitool" do
-  version "A76"
-  sha256 arm:          "7f0290137e45e0df25f7cc9fbb8656524b3fb36cf7ee95c9a0879801eb596c94",
-         intel:        "7f0290137e45e0df25f7cc9fbb8656524b3fb36cf7ee95c9a0879801eb596c94",
-         x86_64_linux: "6c0d6f5056f43125bfa567b2e3c26cbfde9ee0df8c1b42f9addf1373bcabd0b9"
+  version "A77"
+  sha256 arm:          "9e737e49d9851611ce627b7781c35e7251285d6646c811d6bf472f87317727ac",
+         intel:        "9e737e49d9851611ce627b7781c35e7251285d6646c811d6bf472f87317727ac",
+         x86_64_linux: "1bf9dc8dc66f613780ebacfb053c69fcc59699f06e102c7dcdd15dea43c61089"
 
   on_macos do
     url "https://github.com/LongSoft/UEFITool/releases/download/#{version}/UEFITool_NE_#{version}_universal_mac.dmg"

@@ -69,7 +69,13 @@ cask "cardinal" do
       remove ".local/share/icons/hicolor/256x256/apps/cardinal.png", base: :home
     end
 
-    zap trash: "~/.config/Cardinal"
+    zap trash: [
+      "~/.clap",
+      "~/.config/Cardinal",
+      "~/.lv2",
+      "~/.vst",
+      "~/.vst3",
+    ]
   end
 
   name "Cardinal"

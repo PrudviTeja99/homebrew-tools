@@ -46,6 +46,7 @@ cask "eclipse-java" do
     end
 
     zap trash: [
+      "~/.cache/glycin",
       "~/.eclipse",
       "~/eclipse-workspace",
     ]

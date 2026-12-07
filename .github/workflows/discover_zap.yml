@@ -4,100 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       cask:
-        description: Select a cask to inspect
-        required: true
-        type: choice
-        options:
-          - 1password
-          - 86box
-          - acreom
-          - aks-desktop
-          - amiberry
-          - android-studio
-          - ardia
-          - bespoke
-          - blender
-          - brave-browser
-          - brave-origin
-          - calibre
-          - cardinal
-          - cemu
-          - clion
-          - cursor
-          - datagrip
-          - dbeaver-community
-          - discord
-          - drawpen
-          - eclipse-java
-          - elegoo-slicer
-          - equibop
-          - faugus
-          - firefox
-          - floorp
-          - freeshow
-          - fs-uae-emulator
-          - fs-uae-launcher
-          - gdevelop
-          - geoda
-          - goland
-          - greenery
-          - hdfview
-          - icedbrew
-          - icon-shelf
-          - iconscout
-          - impactor
-          - incy
-          - intellij-idea
-          - jabref
-          - jbrowse
-          - karing
-          - keystore-explorer
-          - kotlin-native
-          - landrop
-          - localsr
-          - ltx-desktop
-          - maa
-          - mcreator
-          - minizincide
-          - mixin
-          - moonfin
-          - nethlink
-          - nimbalyst
-          - orcaslicer
-          - pdl
-          - phpstorm
-          - pia
-          - picgo
-          - piclist
-          - podman-desktop
-          - postman
-          - proxybridge
-          - pycharm
-          - raspberry-pi-imager
-          - rider
-          - rubymine
-          - rustrover
-          - scatter
-          - sdrmm-app
-          - seamly2d
-          - shattered-pixel-dungeon
-          - simplenote
-          - stability-matrix
-          - sublime-merge
-          - sublime-text
-          - tauritavern
-          - telegram-desktop
-          - textus
-          - thunderbird
-          - token-monitor
-          - tor-browser
-          - uefitool
-          - vapor-app
-          - visual-studio-code
-          - webstorm
-          - witsy
-          - wljs-notebook
-          - wordpresscom
+        description: Optional cask name(s) (space-separated); leave empty for all casks
+        required: false
+        default: ""
+        type: string
       launch_cmd:
         description: Optional binary/command to launch if different from cask name
         required: false
@@ -118,8 +28,51 @@ permissions:
   pull-requests: write
 
 jobs:
-  discover-zap:
+  prepare:
     runs-on: ubuntu-latest
+    outputs:
+      casks: ${{ steps.list.outputs.casks }}
+    steps:
+      - name: Checkout tap
+        uses: actions/checkout@v4
+
+      - name: Build cask list
+        id: list
+        env:
+          INPUT_CASK: ${{ github.event.inputs.cask }}
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, sys
+
+          raw = (os.environ.get("INPUT_CASK") or "").strip()
+          if raw:
+              casks = [c.removeprefix("PrudviTeja99/tools/").removesuffix(".rb") for c in raw.split()]
+              missing = [c for c in casks if not os.path.isfile(f"Casks/{c}.rb")]
+              if missing:
+                  print(f"Cask(s) not found: {', '.join(missing)}", file=sys.stderr)
+                  sys.exit(1)
+          else:
+              casks = sorted(
+                  os.path.basename(p)[:-3]
+                  for p in glob.glob("Casks/*.rb")
+              )
+
+          print(f"Selected {len(casks)} cask(s): {', '.join(casks)}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"casks={json.dumps(casks)}\n")
+          PY
+
+  discover-zap:
+    name: Discover Zap (${{ matrix.cask }})
+    needs: prepare
+    if: ${{ needs.prepare.outputs.casks != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        cask: ${{ fromJson(needs.prepare.outputs.casks) }}
     env:
       HOMEBREW_DEVELOPER: 1
       HOMEBREW_NO_INSTALL_FROM_API: 1
@@ -169,7 +122,7 @@ jobs:
 
       - name: Install cask
         env:
-          CASK_NAME: ${{ github.event.inputs.cask }}
+          CASK_NAME: ${{ matrix.cask }}
           HOMEBREW_NO_SANDBOX: 1
         run: |
           SHORT_CASK="${CASK_NAME#PrudviTeja99/tools/}"
@@ -177,7 +130,7 @@ jobs:
 
       - name: Launch app briefly under Xvfb
         env:
-          CASK_NAME: ${{ github.event.inputs.cask }}
+          CASK_NAME: ${{ matrix.cask }}
           LAUNCH_CMD: ${{ github.event.inputs.launch_cmd }}
           WAIT_SECS: ${{ github.event.inputs.wait_seconds }}
         run: |
@@ -236,7 +189,7 @@ jobs:
       - name: Update cask file and open PR
         if: ${{ github.event.inputs.open_pr == 'true' }}
         env:
-          CASK_NAME: ${{ github.event.inputs.cask }}
+          CASK_NAME: ${{ matrix.cask }}
           GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
         run: |
           SHORT_CASK="${CASK_NAME#PrudviTeja99/tools/}"

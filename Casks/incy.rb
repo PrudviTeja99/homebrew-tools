@@ -57,7 +57,10 @@ cask "incy" do
 
     zap trash: [
       "~/.cache/incy",
+      "~/.cache/JNA",
       "~/.config/incy",
+      "~/.config/mimeapps.list",
+      "~/.local/share/incy",
     ]
   end
 

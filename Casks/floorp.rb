@@ -51,6 +51,7 @@ cask "floorp" do
 
     zap trash: [
       "~/.cache/floorp",
+      "~/.config/floorp",
       "~/.floorp",
     ]
   end

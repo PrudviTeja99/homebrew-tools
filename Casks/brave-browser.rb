@@ -70,7 +70,9 @@ cask "brave-browser" do
     end
 
     zap trash: [
+      "~/.cache/BraveSoftware",
       "~/.cache/BraveSoftware/Brave-Browser",
+      "~/.config/BraveSoftware",
       "~/.config/BraveSoftware/Brave-Browser",
     ]
   end

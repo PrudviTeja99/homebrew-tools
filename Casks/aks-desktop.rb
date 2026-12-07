@@ -53,7 +53,10 @@ cask "aks-desktop" do
 
     zap trash: [
       "~/.config/AKS desktop",
+      "~/.config/AKS-Desktop",
       "~/.config/aks-desktop",
+      "~/.config/Headlamp",
+      "~/.pki",
     ]
   end
 

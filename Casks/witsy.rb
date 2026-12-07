@@ -54,7 +54,10 @@ cask "witsy" do
       remove ".local/share/icons/hicolor/256x256/apps/witsy.png", base: :home
     end
 
-    zap trash: "~/.config/Witsy"
+    zap trash: [
+      "~/.config/Witsy",
+      "~/.pki",
+    ]
   end
 
   name "Witsy"

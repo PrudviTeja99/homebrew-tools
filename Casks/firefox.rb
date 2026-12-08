@@ -66,9 +66,8 @@ cask "firefox" do
     end
 
     zap trash: [
-      "~/.cache/mozilla",
       "~/.cache/mozilla/firefox",
-      "~/.config/mozilla",
+      "~/.config/mozilla/firefox",
       "~/.mozilla/firefox",
     ]
   end

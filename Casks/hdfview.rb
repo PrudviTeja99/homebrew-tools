@@ -47,12 +47,7 @@ cask "hdfview" do
       remove ".local/share/applications/hdfview.desktop", base: :home
     end
 
-    zap trash: [
-      "~/.cache/glycin",
-      "~/.hdfview*",
-      "~/.hdfview3.5.0",
-      "~/.swt",
-    ]
+    zap trash: "~/.hdfview*"
   end
 
   name "HDFView"

@@ -52,9 +52,7 @@ cask "iconscout" do
 
     zap trash: [
       "~/.cache/iconscout",
-      "~/.config/autostart",
       "~/.config/IconScout",
-      "~/.config/Iconscout",
     ]
   end
 

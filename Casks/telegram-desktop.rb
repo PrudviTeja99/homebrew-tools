@@ -69,11 +69,7 @@ cask "telegram-desktop" do
       remove ".local/share/icons/hicolor/symbolic/apps/org.telegram.desktop*.svg", base: :home
     end
 
-    zap trash: [
-      "~/.config/mimeapps.list",
-      "~/.local/share/dbus-1",
-      "~/.local/share/TelegramDesktop",
-    ]
+    zap trash: "~/.local/share/TelegramDesktop"
   end
 
   name "Telegram Desktop"

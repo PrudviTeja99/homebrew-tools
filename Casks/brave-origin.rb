@@ -78,9 +78,7 @@ cask "brave-origin" do
     end
 
     zap trash: [
-      "~/.cache/BraveSoftware",
       "~/.cache/BraveSoftware/Brave-Origin",
-      "~/.config/BraveSoftware",
       "~/.config/BraveSoftware/Brave-Origin",
     ]
   end

@@ -50,12 +50,9 @@ cask "jabref" do
     end
 
     zap trash: [
-      "~/.cache/JNA",
       "~/.config/jabref",
-      "~/.java",
       "~/.java/.userPrefs/org/jabref",
       "~/.local/share/jabref",
-      "~/.openjfx",
     ]
   end
 

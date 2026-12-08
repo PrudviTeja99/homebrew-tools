@@ -1,10 +1,10 @@
 cask "android-studio" do
   arch arm: "mac_arm", intel: "mac"
 
-  version "2026.2.2.11,rabbit2-patch3"
-  sha256 arm:          "6ecbca33a56c5af0916ddaf2e8cfc9aac9fd28fdae30ec7c5f5ad01944b73956",
-         intel:        "49128aeb9b122a8a3ebbb2bb10ce5072146f3df8769a7f1a02f56ef9b1d24da0",
-         x86_64_linux: "1c7ccf6dbb0ac6376e3b15e536096f1878621b4b5586d81e22510cd835f1438d"
+  version "2026.2.3.6,rabbit3"
+  sha256 arm:          "7516e96e286a2b8921f3b8626fd2737cdae74bb046f9118515988b3d071d5d14",
+         intel:        "a96517a0ac457f81e1c9959583a19222358eebed5b68b2392f4881abf2c9996e",
+         x86_64_linux: "bf835cefceb7caaa38666d89b67b6b2502cd75e33f0d7e1c39a33b5f349f0889"
 
   version_suffix = "-#{version.csv.second}" if version.csv.second
 

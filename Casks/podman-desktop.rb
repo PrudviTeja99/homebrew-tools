@@ -57,10 +57,7 @@ cask "podman-desktop" do
     end
 
     zap trash: [
-      "~/.config/containers",
-      "~/.config/mimeapps.list",
       "~/.config/Podman Desktop",
-      "~/.local/share/containers",
       "~/.local/share/containers/podman-desktop",
     ]
   end

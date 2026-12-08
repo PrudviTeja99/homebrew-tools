@@ -65,7 +65,6 @@ cask "wordpresscom" do
 
     zap trash: [
       "~/.config/WordPress.com",
-      "~/.config/Wordpress.com",
       "~/.config/WordPressDesktop",
     ]
   end

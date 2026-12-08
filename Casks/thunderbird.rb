@@ -53,10 +53,7 @@ cask "thunderbird" do
     end
 
     zap trash: [
-      "~/.cache/glycin",
       "~/.cache/thunderbird",
-      "~/.config/.thunderbird",
-      "~/.config/mozilla",
       "~/.config/thunderbird",
       "~/.thunderbird",
     ]

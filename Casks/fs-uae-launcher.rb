@@ -61,7 +61,6 @@ cask "fs-uae-launcher" do
 
     zap trash: [
       "~/.cache/fs-uae-launcher",
-      "~/.config/fs-uae",
       "~/.config/fs-uae-launcher",
     ]
   end

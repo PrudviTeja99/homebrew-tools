@@ -74,12 +74,9 @@ cask "postman" do
     end
 
     zap trash: [
-          "~/.config/mimeapps.list",
-          "~/.config/Postman",
-          "~/.pki",
-          "~/.postman",
-        ],
-        rmdir: "~/.postman"
+      "~/.config/Postman",
+      "~/.postman",
+    ]
   end
 
   name "Postman"

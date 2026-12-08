@@ -63,7 +63,11 @@ cask "wordpresscom" do
       remove ".local/share/icons/hicolor/256x256/apps/wordpresscom.png", base: :home
     end
 
-    zap trash: "~/.config/Wordpress.com"
+    zap trash: [
+      "~/.config/WordPress.com",
+      "~/.config/Wordpress.com",
+      "~/.config/WordPressDesktop",
+    ]
   end
 
   name "WordPress.com"

@@ -2,11 +2,11 @@ cask "rustrover" do
   arch arm: "-aarch64"
   os macos: "dmg", linux: "tar.gz"
 
-  version "2026.3.1.1,263.7307.349"
-  sha256 arm:          "be0dd18264f271e94f7f2c8d5ca262fb6f87c70db53eb4082852cb503fd2cea3",
-         intel:        "7a4c7916bd9db7de79c572f1b03b73539a45ac694bb7332085c6616be3074196",
-         arm64_linux:  "7ad87ac25a4ac9f41e6d2ab34e08d4096bd69ad5125d5ecd05e67229060e0fdc",
-         x86_64_linux: "fdc47941292bcda56ff6e1f165ae1f8bab70b3e34803d3a0e9ab144a15216ad6"
+  version "2026.3.2,263.8311.220"
+  sha256 arm:          "00004e44eb6e18888c75a05698a1c91bf4b67505687aaa9475634b05d6228b1c",
+         intel:        "cefac5046ddbc66c62640d7c65bd870966a12d89df74d0427ffb54dd45451235",
+         arm64_linux:  "e403338f6d9d0f4408479bd1837af7947b18a8c0e1f6a06d0db45204f6a9f13a",
+         x86_64_linux: "6ad687d620a489a6a7cded70f035811896796028e035a0559c23e730e9e1280c"
 
   on_macos do
     app "RustRover.app"

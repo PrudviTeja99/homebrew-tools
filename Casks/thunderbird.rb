@@ -1,8 +1,8 @@
 cask "thunderbird" do
-  version "161.0"
-  sha256 arm:          "bbeb4b6682efcc8164c1f5d6795e9793839e106bdfd0a8d13ab4e8d8af9f98f4",
-         intel:        "bbeb4b6682efcc8164c1f5d6795e9793839e106bdfd0a8d13ab4e8d8af9f98f4",
-         x86_64_linux: "dabba4ad768d14d3d840947ed966377a0978e3c16546fe429ac371ca2ae5c055"
+  version "162.0"
+  sha256 arm:          "99a10e67ac44332e05f3a199965e1fc05e07b9584a251bc75b55b1c2b2a38832",
+         intel:        "99a10e67ac44332e05f3a199965e1fc05e07b9584a251bc75b55b1c2b2a38832",
+         x86_64_linux: "aa0e884171621bd0ffc13d57214f41b51cf811ce412cadbc6b547dd0141872bf"
 
   on_macos do
     url "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/#{version}/mac/en-US/Thunderbird%20#{version}.dmg"

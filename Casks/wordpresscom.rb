@@ -1,8 +1,8 @@
 cask "wordpresscom" do
-  version "8.2.6"
-  sha256 arm:          "d973671babafca35e7bdf02567e3fe9bf3f99d5534f72eff6ba5d6730f36a32e",
-         intel:        "481f2f112d0857b5340684382fa5ef1119a1af3689cae21d5c4a14297d16a6e2",
-         x86_64_linux: "22d03c28335cfe7dc60a930974021564cafd0346d7563780eaca54ab7b02c4a7"
+  version "8.2.7"
+  sha256 arm:          "d6835755be1ac98847aa51370013076b23bf58b0d953e92cbe9808465d4bc39d",
+         intel:        "51d6c45bc87728b8531729bf7a01ec6a7be731c187d4e4eeeb97f8d0ddfaedad",
+         x86_64_linux: "26da4dc227b0af8fbc01004dc98134031d3991311b4a101ae7486f3c8c960389"
 
   on_macos do
     arch arm: "arm64", intel: "x64"

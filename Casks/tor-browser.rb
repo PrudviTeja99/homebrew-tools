@@ -1,9 +1,9 @@
 cask "tor-browser" do
-  version "16.0.3"
-  sha256 arm:          "9655e0a29702e60653cbcf5c547858b0fbff95535471ef8d7aa94e6013619e05",
-         intel:        "9655e0a29702e60653cbcf5c547858b0fbff95535471ef8d7aa94e6013619e05",
-         arm64_linux:  "cb2727303a94cefb831d8bf4452eef9a5b71e3ec0e4d49d8b243c809fb29b070",
-         x86_64_linux: "b039d69954c941c3e36fb8139418acad9bc19c11018a9eb6cfcabb5a62fddabe"
+  version "16.0.4"
+  sha256 arm:          "9c545d60f154ee33f84d293edb026af053a1ed4ef74a5d6a3d5f0b7e479c7ca1",
+         intel:        "9c545d60f154ee33f84d293edb026af053a1ed4ef74a5d6a3d5f0b7e479c7ca1",
+         arm64_linux:  "ab682eda5be62bc0341e05973c31a5f4b04fb6d7414b5c67482d058953b61c45",
+         x86_64_linux: "8c2a2a21b697264e5e6fdd9d0646429db14672d2c0d0b4dae3b5c93dca121855"
 
   on_macos do
     url "https://www.torproject.org/dist/torbrowser/#{version}/tor-browser-macos-#{version}.dmg"

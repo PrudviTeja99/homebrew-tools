@@ -2,9 +2,9 @@ cask "cursor" do
   arch arm: "aarch64", intel: "x86_64"
   url_arch = on_arch_conditional arm: "arm64", intel: "x64"
 
-  version "3.33.23"
-  sha256 arm64_linux:  "c20302f855157c8af5080726ed76898eacbfb1f2d0544c884b5db216b90bd42d",
-         x86_64_linux: "394c45a612378a11675b9cd9434c3191631b17342135c20f39a10c8e64ae043c"
+  version "3.33.34"
+  sha256 arm64_linux:  "e4d07366aa2883879bfde9f6792bddcc657f5a1e7a218fe58e79fbd14950a16b",
+         x86_64_linux: "e46624a2cb909b50d909ffb4b0da720ec618204875b30aed77a010b49a1fc13d"
 
   url "https://api2.cursor.sh/updates/download/golden/linux-#{url_arch}/cursor/#{version}"
   name "Cursor"

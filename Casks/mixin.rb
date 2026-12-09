@@ -1,9 +1,9 @@
 cask "mixin" do
-  version "7.1.4"
-  sha256 arm:          "d844bd70b8242aea0bf26d6b03d996a124994b46daeb6ddfbd5562674d89a06f",
-         intel:        "d844bd70b8242aea0bf26d6b03d996a124994b46daeb6ddfbd5562674d89a06f",
-         arm64_linux:  "aa5debaecab05493432a7058dc7489752eb75e0ed3b8d4e2a7660b01c60cde42",
-         x86_64_linux: "24eb7eadbd61af305691bd0fa80578e0938b178d601fbde35dfed8722aff2793"
+  version "7.1.5"
+  sha256 arm:          "2cd02d6376a503a71e178ccf45dc6cf2cf841a7900b1beaa8122f8fae9f63d49",
+         intel:        "2cd02d6376a503a71e178ccf45dc6cf2cf841a7900b1beaa8122f8fae9f63d49",
+         arm64_linux:  "99f1770e8c53bf0f603211aae8fdffe34401afd86652aaab8b4e23b35c6d8a6f",
+         x86_64_linux: "35892fcae34dd63604bdb02a17d312d4e6ad56d894fbb7e7595a306bdc28c4fc"
 
   on_macos do
     url "https://github.com/MixinNetwork/flutter-app/releases/download/v#{version}/mixin-#{version}.dmg"

@@ -1,9 +1,9 @@
 cask "floorp" do
-  version "12.21.4"
-  sha256 arm:          "9e87b7d6d00d137e489d14a4eec7150a0ae83c3dca61ad3f7ce3d61480d3a09c",
-         intel:        "9e87b7d6d00d137e489d14a4eec7150a0ae83c3dca61ad3f7ce3d61480d3a09c",
-         arm64_linux:  "43c356e7ee9c5d68d855a246e6c1a36e010e38c84895359e64c1cac3eaa13d30",
-         x86_64_linux: "e25db109d5cb43b848b6302fb1978c043288da94e02cea286fd34a92fedd74fb"
+  version "12.21.5"
+  sha256 arm:          "854ad879418d6adb5552b536317a45fec79df635e926ee9d96afa73e2866c03f",
+         intel:        "854ad879418d6adb5552b536317a45fec79df635e926ee9d96afa73e2866c03f",
+         arm64_linux:  "aa8bc8e643669694a7a21e0005ebc017493106a89e4974c20a55376f521f6fe6",
+         x86_64_linux: "b1410d7612e472402e5718f04ae4e4ac6e8b667528d5f00e54bd096b51b595d8"
 
   on_macos do
     url "https://github.com/Floorp-Projects/Floorp/releases/download/v#{version}/floorp-macOS-universal.dmg"

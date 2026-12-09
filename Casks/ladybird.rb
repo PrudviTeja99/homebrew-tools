@@ -1,8 +1,8 @@
 cask "ladybird" do
-  version "2026.49.2"
-  sha256 arm:          "fc7b749402371462d91501ba3e9d76adee6798879407b0d2b3081a909ce58f93",
-         arm64_linux:  "1f189fd337bdd78121dc29ee58636ce5b1e98c863a0504e468ac2a52c43199e7",
-         x86_64_linux: "c9217476ab286d105900f7b3da5cf18e22bd663cb43d9bfa048ba54a995d0dc7"
+  version "2026.50.0"
+  sha256 arm:          "549a1ecaa17fc826a32282a63d514415d2cf4e775c61ce6e47fb461f6ecb75fc",
+         arm64_linux:  "8dcbb6074a7c8d604f967114ffb800f7a6a98b00d4f57d4dfef9e1593d484eef",
+         x86_64_linux: "4f1fec395ec1051d0beb8d28b34299f716155f629d3728af3ab9fdc769557946"
 
   on_macos do
     url "https://download.ladybird.org/macos/#{version}/ladybird-#{version}-macOS-arm64.dmg"

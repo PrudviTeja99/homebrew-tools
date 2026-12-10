@@ -3,11 +3,11 @@ cask "eclipse-java" do
   os macos: "macosx-cocoa", linux: "linux-gtk"
   ext = on_system_conditional macos: "dmg", linux: "tar.gz"
 
-  version "2026-09"
-  sha256 arm:          "417e86d866f053d0590a55213e440bf50233a77ed2a9a40680eff37a0b883e50",
-         intel:        "35e58dee775990a44f8927e0d381bd5c03a8150a2cffc96f9a7f67688414435c",
-         arm64_linux:  "37f8bff91ce2af38bb691ab0608e1184af48cb48ad04da2bb09a9568ba905f8d",
-         x86_64_linux: "1a836dcedcc353567f164964ecb251bf0477cffb26dec1cc49bcf6ec12d82eca"
+  version "2026-12"
+  sha256 arm:          "e797246289b8a4941389dec5f29f25fb56de1462e76c24e73cd694407ccfe158",
+         intel:        "803df680a69e88fc56f6ae3be8fde7544245b3c277dc640fa727ca951c10076e",
+         arm64_linux:  "322ac0ad91334d8f681843a33142ae74edb96f007aeabfabfe32eaabb601a0cc",
+         x86_64_linux: "95c649d86a316f35ff365ee8694daa6a172fc7ac33cbbfcda16b146588168615"
 
   on_macos do
     # Renamed to avoid conflict with other Eclipse.

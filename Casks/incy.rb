@@ -1,9 +1,9 @@
 cask "incy" do
-  version "3.9.9"
+  version "3.9.10"
   sha256 arm:          :no_check, # required as upstream package is updated in-place
          intel:        :no_check,
-         arm64_linux:  "2c2f0b95604638ef08e1ba02ed1ec555f428d21b12d8e10e69a06093a805ed04",
-         x86_64_linux: "0b7dcd01685ae83bba811240fda0c2db9775ae2022747cadad4ee6f171777890"
+         arm64_linux:  "1e29cd526191503beebb8dff0b883ce7691add8a5ede11f318e0e05b60ba4798",
+         x86_64_linux: "67e88cbacf95470971234de20052d2fa332f80decbdab1462fba74d6973f4072"
 
   on_macos do
     arch arm: "arm64", intel: "intel"

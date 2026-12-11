@@ -1,7 +1,7 @@
 cask "discord" do
   on_macos do
-    version "0.0.426"
-    sha256 "0a35144e88882bf11af124679beb7a681d8b7b161880dad9613728e13509853f"
+    version "0.0.427"
+    sha256 "f1461087c93470f38c805d0c3c8af0398ab3f0320924d77b479ed3977239d706"
 
     url "https://stable.dl2.discordapp.net/distro/app/stable/osx/universal/#{version}/Discord.dmg"
 
@@ -38,8 +38,8 @@ cask "discord" do
     ]
   end
   on_linux do
-    version "1.0.173"
-    sha256 "267006b399b8dd7df8fbe97e2932ff839d0dd38371d161d0b1ee8d5b95b89d2f"
+    version "1.0.174"
+    sha256 "7cb5d32427b57c854e2206ce1659c3e93c71249ea86026700ce5e168f780a281"
 
     url "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/#{version}/Discord.tar.gz"
 

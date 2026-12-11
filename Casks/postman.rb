@@ -1,9 +1,9 @@
 cask "postman" do
-  version "12.40.3"
-  sha256 arm:          "d7202f84cd0a6b5ac99a359e297f9e310c07b39c88c27537632a862bd5a8b591",
-         intel:        "43f7cc2bcd36f783ed51a208c00223f351ef91d0c58a99f0fd0f125b304431d7",
-         arm64_linux:  "b71b1af082d06319d45f7bc747eb815ded94d93f3244dd58b178b40ceecf2c52",
-         x86_64_linux: "8a8b13c415a654adae16c4f1eb4d370ee1ab32edfdefadf6c6e2eb058ca105f2"
+  version "12.40.4"
+  sha256 arm:          "f099ac32f0803709a3f1929a19d788778446bc499b8910edbf3a8d81fb1bd305",
+         intel:        "4869fbce02d2a8b8e37de1f4ed93b3e3dfa40ebff5eeed6912f6466e53dbd602",
+         arm64_linux:  "3848b98810618a60c9fb7187c182dc47c0bd7d60d903b46b33500db9726739e2",
+         x86_64_linux: "29962061a4823dd8c81601c17030c91509951fa1be4ed4879357dfa2b4b61470"
 
   on_macos do
     arch arm: "osx_arm64", intel: "osx64"

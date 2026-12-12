@@ -1,8 +1,8 @@
 cask "drawpen" do
-  version "0.0.64"
-  sha256 arm:          "aaeb233b38ddd376144f204378c5dad806ef418b0042a6590d81b1da7140709d",
-         intel:        "eccc5423406e57df503e9be4a58423c922ac9094fb4a2b2bf18440efae26ae9d",
-         x86_64_linux: "299b2981ebb0d5f6cc3853fc6f18bbf6215ac21b61f178fceba5dc3ff5a31772"
+  version "0.0.65"
+  sha256 arm:          "619a06d882d34211f3bcee16efaddef4aae6dea82c48ac217478227fc3f13cd1",
+         intel:        "619d0bc08d8c543e002e1c0eec562be5141905d6c8aeb99d91d379ca2149130e",
+         x86_64_linux: "55ad1ed030e47024cd76fdef21f143aa5c4b1b38ee173053547f8f3751f05e0e"
 
   on_macos do
     arch arm: "arm64", intel: "x64"

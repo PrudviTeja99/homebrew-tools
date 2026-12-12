@@ -1,9 +1,9 @@
 cask "modrinth" do
-  version "0.24.1"
-  sha256 arm:          "8e1021fad8df338a9ab96487caba7112fe8b0d883ff5076561b193af4dd9be9a",
-         intel:        "8e1021fad8df338a9ab96487caba7112fe8b0d883ff5076561b193af4dd9be9a",
-         arm64_linux:  "9413d0a0e714714a755d0e4021b6accfd65b95439e1fb8e393cd8e5f36a667af",
-         x86_64_linux: "4a682573b9f9843c42fd5aa6f8c3506a5874147ceed58fc066877946c304f90e"
+  version "0.24.2"
+  sha256 arm:          "8b1f1456e49a903c2c997e28915a3a1e9f3f3d0035f41baef77cdee131e516d5",
+         intel:        "8b1f1456e49a903c2c997e28915a3a1e9f3f3d0035f41baef77cdee131e516d5",
+         arm64_linux:  "1ab833df0147891cbf59e468e3db1ad72b9e6a4aad822b08a40ff54f983dba72",
+         x86_64_linux: "0ac42e9dea085195f4e66c07e468d88a594d8e9b1421a9d03e5b7e3766225f7b"
 
   on_macos do
     url "https://launcher-files.modrinth.com/versions/#{version}/macos/Modrinth%20App_#{version}_universal.dmg"

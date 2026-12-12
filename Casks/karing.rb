@@ -1,8 +1,8 @@
 cask "karing" do
-  version "1.2.26.2934"
-  sha256 arm:          "eade8421f83695ce440709fb07a477995fa64ff0608e6180d6e4cca1bf7bc79e",
-         intel:        "eade8421f83695ce440709fb07a477995fa64ff0608e6180d6e4cca1bf7bc79e",
-         x86_64_linux: "f7202cbd77de6a8e9cda77ae194f158e8e8426262513581cb0cfef785ecc5f37"
+  version "1.2.27.3013"
+  sha256 arm:          "e764a3d409e1499d56a993b3e3adc85db11b51c741fb128a81b37866843b0df2",
+         intel:        "e764a3d409e1499d56a993b3e3adc85db11b51c741fb128a81b37866843b0df2",
+         x86_64_linux: "561e24a990e5b85af4290fd27f4c14c8762966f86ea1680e55b924e4bad7857c"
 
   on_macos do
     url "https://github.com/KaringX/karing/releases/download/v#{version}/karing_#{version}_macos_universal.dmg"

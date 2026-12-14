@@ -1,9 +1,9 @@
 cask "mangodisk" do
-  version "3.0.0"
-  sha256 arm:          "073624faf1dd5b70f9e1627358c3ca4ca999d8bae616cc6cbda4debc773ada17",
-         intel:        "073624faf1dd5b70f9e1627358c3ca4ca999d8bae616cc6cbda4debc773ada17",
-         arm64_linux:  "eef137f3b4fccbce809dab1bea33d325498c8c6e7e7ba702f2ff5e51858dd2cb",
-         x86_64_linux: "648c7a9e6d3a8b014afcf9e2b50cf8c72243947b3049ecd5ec40c7536ea903a2"
+  version "3.0.1"
+  sha256 arm:          "68667ee4e9fadda14e7bc37e91f853e78601fb9fbe94520d1fa342273165eeb5",
+         intel:        "68667ee4e9fadda14e7bc37e91f853e78601fb9fbe94520d1fa342273165eeb5",
+         arm64_linux:  "902d010e97fc324435fd929e70ab743ecb1f3af00971316a6e4dbe4c8396cac9",
+         x86_64_linux: "3446fd66558f8b6f04690dc052bf4a32185f5eaa04906b66748ebcdb484d0d6e"
 
   on_macos do
     url "https://github.com/harry0703/MangoDisk/releases/download/v#{version}/MangoDisk-#{version}-macos.dmg"

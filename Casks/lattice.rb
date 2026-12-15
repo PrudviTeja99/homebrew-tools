@@ -1,8 +1,8 @@
 cask "lattice" do
-  version "0.20.15"
-  sha256 arm:          "916f227a99592ac43ad90bd31d597181562323d2b38319e141f8a2b72090fac7",
-         intel:        "73c369d94d0f30ec07d18c0502f064b5537983406220c11c0db944b9be1d988b",
-         x86_64_linux: "b239f15077f6a72a692f6c429edf61ee86f3e78d0669a99f363a2351a3d946bd"
+  version "0.30.1"
+  sha256 arm:          "6531b32062661aa17e9ad3038a072a42a05bc4088966fdf26a8ae7dba87986ac",
+         intel:        "67717b4e93715be0c2b4e513e4472e8fc4c6c0d279b7a2fdbd210b8d32564d75",
+         x86_64_linux: "016e97b8786afd9bf006fe998e350ac704743491b3a0cb25ca7c1fd1a78e2a5c"
 
   on_macos do
     arch arm: "aarch64", intel: "x64"

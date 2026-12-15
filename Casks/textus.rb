@@ -1,9 +1,9 @@
 cask "textus" do
-  version "1.4.11"
-  sha256 arm:          "94fe942d85b1c5f4fccdf7cccccb3ef0093ec605f3537dd55deaf5840487c26d",
-         intel:        "ff3a20462176ba3533121ddcf8c7657b07431484e953a7253f187d901b54966c",
-         arm64_linux:  "e53b8b5adcb940cb0c4e4a4eebbd9a65f48e80ee9c914b823b8601da3d459f3f",
-         x86_64_linux: "9fa4441d8ef9e35f3c62c0fe896802913819445aeb62ce8eae07d5d35239601d"
+  version "1.5.0"
+  sha256 arm:          "be11a846e59c3190bb5831d7c01a001e6cd67c14e20ef634e65d7798feb99cbb",
+         intel:        "2eb340019d69420deee5cb76c167ff3b93f2fd96df47ccbed430d7510c1d0002",
+         arm64_linux:  "c991970667fa7526f70c672be662ec9d3c7776ac309002f80bea30120d37b46c",
+         x86_64_linux: "910ebb05681e85957495d5fc1bb18c502cd009fc0d098f0a570ce45e073d8ca0"
 
   on_macos do
     arch arm: "aarch64", intel: "x64"

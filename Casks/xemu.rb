@@ -1,9 +1,9 @@
 cask "xemu" do
-  version "0.8.140"
-  sha256 arm:          "7453f0af9c4d1e9dabefe2fbb2b6c25ef79b4f26231d322ab9a8335e26901985",
-         intel:        "7453f0af9c4d1e9dabefe2fbb2b6c25ef79b4f26231d322ab9a8335e26901985",
-         arm64_linux:  "0bbd10478ec5f69ebb5d1d2444f3c50777ab1da1c0af1a060773babb4d90c4d6",
-         x86_64_linux: "99f620d51e95d757348665073acdcb7c6ab41119322841a23f0379203016479f"
+  version "0.8.141"
+  sha256 arm:          "7c0b69484da52f3a11d35064fdcf91b0e4c3c8ed3e97d64542a8ae8b61027807",
+         intel:        "7c0b69484da52f3a11d35064fdcf91b0e4c3c8ed3e97d64542a8ae8b61027807",
+         arm64_linux:  "fce28ca310bc465948a5dae904e85679b50290045c0a4fe0cd33709df2f0c614",
+         x86_64_linux: "0e274471558e4a894e7d95e212a92fe33b22ae4bb283798a78b12139b10ba6e3"
 
   on_macos do
     url "https://github.com/xemu-project/xemu/releases/download/v#{version}/xemu-#{version}-macos-universal.zip"

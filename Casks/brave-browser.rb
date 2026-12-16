@@ -1,9 +1,9 @@
 cask "brave-browser" do
-  version "1.101.63.0,201.63"
-  sha256 arm:          "c883f0bc39661af4e8827a171c568a5fcb23d5343bb968e041765253a9992791",
-         intel:        "7c07daf97aea4e0a5afdaba77e98a32d9bdc7c3b18df50db40ea45f669e4cc09",
-         arm64_linux:  "e521bd103b8e64e80bec517bdd24c904fa093b98df7e4e82f15411dee4efaf0d",
-         x86_64_linux: "4c0803ed1ef38a8a15d5bf06e2cace6ef27d4eb0456968910e20266b0e6509f4"
+  version "1.101.66.0,201.66"
+  sha256 arm:          "05d11a7e9f9aca8e2dc788901dc2cc3ea9b9c9fa891ca3cfc394378f6527e762",
+         intel:        "0db52a7fd633880d80923e8ebe0ca0cf6d3baa8ba3bbf309bbd3902f52db5626",
+         arm64_linux:  "022cbe6f72bee3e4b41e0c2af7c9961bae212843b2f57c9e66f493e30e55797f",
+         x86_64_linux: "349d5d32b32e9ef711321a6774b65ff90e86a8ebc5355dc26b4997462ecaed62"
 
   on_macos do
     arch arm: "arm64", intel: "x64"

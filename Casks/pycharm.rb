@@ -1,11 +1,11 @@
 cask "pycharm" do
   arch arm: "-aarch64"
 
-  version "2026.3.1,263.8311.194"
-  sha256 arm:          "529743d6577e3a5b687f16c1251c17c955796283c1240c60a01b6cbbb4a75925",
-         intel:        "0603eb3c360830b81b9e801206799b3da25cbb0f95fadd1b75835252b76c8a1a",
-         arm64_linux:  "16ebb055a0d1bb3a93f4af187e16c04bda2d67a12a3ce5942e887b17dd42d58c",
-         x86_64_linux: "7f752e01cb46f2d62849379ba297b59254defd13ed092ba038e30696c10a6fc4"
+  version "2026.3.2,263.9005.85"
+  sha256 arm:          "8c024cd408c37b6d2921547165e92c734c961dc4938599383791e3b8d6497319",
+         intel:        "90cf3693ca141993798b729bd5dca319744654dfcda29951a2615ac35c928549",
+         arm64_linux:  "11a6e0384b382345781e6c8c8b014635e55b8f573eb3882e25516456002f9618",
+         x86_64_linux: "966ab369e6426ec9e25c05586b3e85e306ee0281bf9e3b842fecd1a261594ffb"
 
   on_macos do
     url "https://download.jetbrains.com/python/pycharm-professional-#{version.csv.first}#{arch}.dmg"

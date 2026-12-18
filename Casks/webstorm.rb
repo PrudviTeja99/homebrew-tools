@@ -2,11 +2,11 @@ cask "webstorm" do
   arch arm: "-aarch64"
   os macos: "dmg", linux: "tar.gz"
 
-  version "2026.3.1,263.8311.213"
-  sha256 arm:          "94343ebd17e301099b3d3e8f6705eb2e482da955629055194c509d12177a817a",
-         intel:        "6ef32f8b1c353006b69796340e283d04bea3e842163c742974e9e3a32f9bee26",
-         arm64_linux:  "3916f4bfc9b5491421f883ec5bf6451b1ca8da7ef563a8b812ffb70a6b667615",
-         x86_64_linux: "5e71f928b8606196569fa94388dccc5e8b8ac0b61b534473b8ce17ef775e5db1"
+  version "2026.3.2,263.9005.87"
+  sha256 arm:          "93a2fc5762bbcdac839e83ef9bd5fd7d7a21d3ee203dccea6576509c6bbdbcb2",
+         intel:        "9cab206b8eb91b68637d881dc4163db117d291e31aec3411b0ee19c48a022031",
+         arm64_linux:  "87d36b7a1af0eb32f27a2e5145ce22a5c97a9c379cffd1326ed56e55d2a25997",
+         x86_64_linux: "3ae3dd587adba8f1c40f234dec92c6014648ad5b6fda2edbbaf83b653e2c7e99"
 
   on_macos do
     app "WebStorm.app"

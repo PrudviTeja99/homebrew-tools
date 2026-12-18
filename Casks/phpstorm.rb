@@ -2,11 +2,11 @@ cask "phpstorm" do
   arch arm: "-aarch64"
   os macos: "dmg", linux: "tar.gz"
 
-  version "2026.3.1,263.8311.189"
-  sha256 arm:          "f3a57b6fc83ee85a5c8a4b81282f0b7ff530fd9b7275ecd7a583b5060e37cc4f",
-         intel:        "e038f9fd4c9943d746d9e5d4c11be6ceef6c0b724c91ecf91ae54eabd9aeb92c",
-         arm64_linux:  "54ccc28d2b4f9e0eac375a9e29ddb009cff117b49132adba8808ba1d3e10dcf0",
-         x86_64_linux: "4529210ca070c3f6c94a58a3a922b5c41aad7f0e85e4a1a5fb9c5bb580a7b570"
+  version "2026.3.2,263.9005.83"
+  sha256 arm:          "706768068baf2e13dfc75a74408a0548734c5305a402a978e08745dfb3f6133c",
+         intel:        "3d3ba5f38452d2cee1ee2f18d089591e124661e385873ef333c04d1c78e45c1b",
+         arm64_linux:  "af624201dc3a59b38e9e243bb8755c0d5f2d270fda8df72196ff22de590733db",
+         x86_64_linux: "d6ef646c13feda6291f8e10dc4fd9126951c1a661063191bc66cf18913cfa3ed"
 
   on_macos do
     depends_on macos: :monterey

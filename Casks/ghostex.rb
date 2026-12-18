@@ -1,9 +1,9 @@
 cask "ghostex" do
-  version "13.5.0"
-  sha256 arm:          "8b2489dd08973520c7058644ebc8d8382928747043769af6a804e8b742f8330d",
-         intel:        "8b2489dd08973520c7058644ebc8d8382928747043769af6a804e8b742f8330d",
-         arm64_linux:  "b6d1904446f59b147521b83b8794f8425b3349ef6c32dff09be610c69091704c",
-         x86_64_linux: "91a11c9e4301be390ad2ead4f9cfa9f696901ac80b11f449e7ff83f3712ede9c"
+  version "13.7.0"
+  sha256 arm:          "d38b1c255d9870dc288051c39779689a7aac2b65c06f1bb1275ac82e6aa1bd86",
+         intel:        "d38b1c255d9870dc288051c39779689a7aac2b65c06f1bb1275ac82e6aa1bd86",
+         arm64_linux:  "66710d0133f5e255694ae485d16fce99f78921b5be6de06c64f07f3719d5dbc6",
+         x86_64_linux: "bfab56215edefb6c171ce7f9b96ea59caff8e5a9e0301ca057b38e886e65589c"
 
   on_macos do
     url "https://github.com/maddada/Ghostex/releases/download/v#{version}/ghostex-#{version}-arm64.dmg"

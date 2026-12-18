@@ -2,11 +2,11 @@ cask "goland" do
   arch arm: "-aarch64"
   os macos: "dmg", linux: "tar.gz"
 
-  version "2026.3.1,263.8311.214"
-  sha256 arm:          "352fcc04f48ff02c555135eaab302c0c933a68a9fb7c8b5c050a29505db50262",
-         intel:        "154c4d186e7b145d10888fa59c7fbe6938877a08f9804efe8e6c617003900ef8",
-         arm64_linux:  "6dd2f3412de638536397c206257526e9a3b026344d300cce00c75b8a12adb7df",
-         x86_64_linux: "afdb9cbb37e67cf234ff54f202dde6c575590466bc75e9ecdaf16e6d72a460dd"
+  version "2026.3.2,263.9005.82"
+  sha256 arm:          "940c0a160cab3a9b8be21c1c69bb487b67949d704c168e3306307811d451d633",
+         intel:        "33e8f2cc8651d380e5a0bd7c0edf286890606982461a7f2eb51125163c45dfc7",
+         arm64_linux:  "7e301211a74f36eef6434c3d6e4a5c1cb8c3ddae3941bffde2a6d7b51a35336a",
+         x86_64_linux: "49be0de619168c00f5530cfa31f99c757e16d4344df9fbfb4c1cdc649901a3d3"
 
   on_macos do
     app "GoLand.app"

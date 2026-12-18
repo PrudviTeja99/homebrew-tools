@@ -2,11 +2,11 @@ cask "rider" do
   arch arm: "-aarch64"
   os macos: "dmg", linux: "tar.gz"
 
-  version "2026.3.1,263.8311.205"
-  sha256 arm:          "47a55d620ed21e92b98a9cabec6c1112e5b7d503a053809a58f189dd759283f3",
-         intel:        "8af81ffdb5ec225f0862ab2e039a208ffa3fcd8fd39e93f4d792da6c72ae9680",
-         arm64_linux:  "f27da3d0e3878b5e22d553f9ed1def674c7b1a8fe3b443331102acefca7497cd",
-         x86_64_linux: "2109cb6526e951fafd581f94ca5a1409f58623d52160fac77b3b86a19d8731f2"
+  version "2026.3.2,263.9005.99"
+  sha256 arm:          "a81343a8ea95f2733638ce467e794b7add667f1c8ae33886a43b718a85b496f6",
+         intel:        "560951ddb90bae9d7646a101017c2adbc700f1ec2730fc9dc1d7343dd0d3c51a",
+         arm64_linux:  "8fc3c1559f1996d54e6be5ff3ceab57d6a772bf6167c0199b0638efff838bb55",
+         x86_64_linux: "d90118f561454c6d3a581940b63c0a1df38bccc3b4f8918317f30873fda2e361"
 
   on_macos do
     app "Rider.app"

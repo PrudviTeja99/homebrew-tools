@@ -1,8 +1,8 @@
 cask "shattered-pixel-dungeon" do
-  version "4.0.3"
-  sha256 arm:          "321038ea3781b18977656ffda2ccccbda6c439d06e84a0d934202342d6f94f30",
-         intel:        "321038ea3781b18977656ffda2ccccbda6c439d06e84a0d934202342d6f94f30",
-         x86_64_linux: "58a25c0476c483293d973dbe1875d48da5c7012ad5f5240a7b6a053d41a759f4"
+  version "4.0.4"
+  sha256 arm:          "64234a9649ca697bd3040e3f73eb39f7f910fddd82b2cd3915d08cb4516a0b30",
+         intel:        "64234a9649ca697bd3040e3f73eb39f7f910fddd82b2cd3915d08cb4516a0b30",
+         x86_64_linux: "4c3e44bb89b8b9d4f6893492407df71d91ec616a2bac24c01dfe13e11491c34f"
 
   on_macos do
     url "https://github.com/00-Evan/shattered-pixel-dungeon/releases/download/v#{version}/ShatteredPD-v#{version}-macOS.zip"

@@ -1,9 +1,9 @@
 cask "amiberry" do
-  version "8.5.0"
-  sha256 arm:          "002bb71af68a86a23c2779258248af71683c6a56caf74cf716e40081b5df9e7a",
-         intel:        "002bb71af68a86a23c2779258248af71683c6a56caf74cf716e40081b5df9e7a",
-         arm64_linux:  "2b9f623293edf34721f6dc81b8607bdec8f730e024c5e4f04341bcbb081c1910",
-         x86_64_linux: "0677a18c570f837eabc1be28249f25f9ba97352598d6d50242ce9024d18dfb4f"
+  version "8.6.0"
+  sha256 arm:          "fea13dca34b3a323ea65fee3caa37ad4cd7ac040f38f95686d43aabb6392de6f",
+         intel:        "fea13dca34b3a323ea65fee3caa37ad4cd7ac040f38f95686d43aabb6392de6f",
+         arm64_linux:  "3d4761ea551704a1b1de4052c92a613f6f7226a63f8df96d133151bbe143a494",
+         x86_64_linux: "a4d991ac5163a6927ff725be8187836ed24ac4b59659453a9e0a1d2939591576"
 
   on_macos do
     url "https://github.com/BlitterStudio/amiberry/releases/download/v#{version}/Amiberry-#{version}-macOS-universal.dmg"

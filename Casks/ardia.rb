@@ -1,8 +1,8 @@
 cask "ardia" do
-  version "0.2.51"
-  sha256 arm:          "85647d9d6487763348b51ca028f3a6f64622ceaf8ca4926d095e8474b8cf7790",
-         intel:        "85647d9d6487763348b51ca028f3a6f64622ceaf8ca4926d095e8474b8cf7790",
-         x86_64_linux: "5f5b687e9dbee9feda1006fb71ed9174f683aeba9d64d5bbf8ffab3ab214c9db"
+  version "0.2.52"
+  sha256 arm:          "d1c8fdf247f2cb2b271c9e1f393707863df1bdc388365a7f9e8b259bc4287d35",
+         intel:        "d1c8fdf247f2cb2b271c9e1f393707863df1bdc388365a7f9e8b259bc4287d35",
+         x86_64_linux: "c53be816d1f4604e634c6f0679a83080480c20f97e0128550b4db4501fb4e26f"
 
   on_macos do
     url "https://github.com/ardia-browser/ardia/releases/download/v#{version}/Ardia-#{version}.dmg"

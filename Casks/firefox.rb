@@ -1,9 +1,9 @@
 cask "firefox" do
-  version "162.0.1"
-  sha256 arm:          "f992f44077efb801d011b7930d8767683281653d1b7ca8c17c0e8251c2b65835",
-         intel:        "f992f44077efb801d011b7930d8767683281653d1b7ca8c17c0e8251c2b65835",
-         arm64_linux:  "4e94ed4330ff46b6acbcd89454c65483f8403bb48cb0513d68a017ec62f3d970",
-         x86_64_linux: "0bba1f8c3c0187f1a1fff7de07ff4eb25a6524eb8ed2de8d638a2eed1e310d1a"
+  version "162.0.2"
+  sha256 arm:          "ee89a010cdb8febbc9883fa48b690f5c301971a0ea40050920242a50bacb62e6",
+         intel:        "ee89a010cdb8febbc9883fa48b690f5c301971a0ea40050920242a50bacb62e6",
+         arm64_linux:  "de62283e2f965c2e25a55d51e65842b96da354445abaa22417a1eceee81d5dac",
+         x86_64_linux: "3d49013a713e8b3d17782bfc691fc1990f8a29b95c6548b6916b9c7a15106a31"
 
   on_macos do
     url "https://download-installer.cdn.mozilla.net/pub/firefox/releases/#{version}/mac/en-US/Firefox%20#{version}.dmg"

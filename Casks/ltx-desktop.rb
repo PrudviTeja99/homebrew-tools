@@ -1,9 +1,9 @@
 cask "ltx-desktop" do
-  version "1.3.3"
-  sha256 arm:          "62f1d5f21027f93aa7a5500b0fcd8b4747a00280d9dd872c666be3fce3b1f972",
-         intel:        "62f1d5f21027f93aa7a5500b0fcd8b4747a00280d9dd872c666be3fce3b1f972",
-         arm64_linux:  "a7f8d9fda87755cc950134714df2a6b4cb5798c1b15dce3bc220c4ac43435801",
-         x86_64_linux: "57813b6e4d7332a4583fd95db2347a7abba59751a78df3811cc5408d2841243f"
+  version "1.3.4"
+  sha256 arm:          "bbe7ae91c6f9fd7ef42429f92f65052b1f369126cb00e8034f499f1963154cf0",
+         intel:        "bbe7ae91c6f9fd7ef42429f92f65052b1f369126cb00e8034f499f1963154cf0",
+         arm64_linux:  "9eb57c8db3f6479259f87d9984f1446ca0808ca4458bd8c17f45d00714c869b0",
+         x86_64_linux: "c467a4ab8718d19a4a014c9a217940f11873e7b6ae25a9e4d3e4e948925c4434"
 
   on_macos do
     url "https://github.com/Lightricks/LTX-Desktop/releases/download/v#{version}/LTX-Desktop-arm64.dmg"

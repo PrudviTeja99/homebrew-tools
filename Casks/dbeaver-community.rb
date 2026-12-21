@@ -1,11 +1,11 @@
 cask "dbeaver-community" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "26.2.5"
-  sha256 arm:          "2d739a95bbc3bb2f9fada4863a9f11904b94ebb34673999915809f788e849d73",
-         intel:        "760cbc064685536e0249fb18bb7568be624b6a2737d394c2b3b8a6aacfd9464c",
-         arm64_linux:  "75b2fc11732ccb1a6cf8666e749567774df0b922f9c08b5a28313160280c715a",
-         x86_64_linux: "0d310629cecf6619966940844c629fa99f0391673655cc3124bb6a227ba92397"
+  version "26.3.1"
+  sha256 arm:          "e05a8c547893919976edf3b0db167d7d977befbf9af9a352cdb24ba4721e5552",
+         intel:        "8f0b31d62b63ab481957ee129463b922e45e817effad256722a4a26aec0c24eb",
+         arm64_linux:  "245634213d6278d4acd2f39a46b713a82171d42393cbbc35bc9a6ebc52f612ca",
+         x86_64_linux: "3de6a4d26b847809701ba2c78bffb2691716b4ae73e8b59d9ad401462e465899"
 
   on_macos do
     url "https://dbeaver.io/files/#{version}/dbeaver-ce-#{version}-macos-#{arch}.dmg"

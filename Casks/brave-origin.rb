@@ -1,9 +1,9 @@
 cask "brave-origin" do
-  version "1.101.67.0,201.67"
-  sha256 arm:          "ad138250a2e36c92d1b2f3a25b60dcd6014c98c583d5e834381fe1b0e2636f57",
-         intel:        "e4f25ac33f5fa8aaa45213c5cb244a18b715e3f05665912f2c1614cb07cf0b0b",
-         arm64_linux:  "a8aa60f0de9c77f717411b6fc4f381070949f1c4c72f14d1ec5650e9826d8462",
-         x86_64_linux: "5bd7a0253c29dd5961969ecac4d78b67f36f96d787b6f4c11404bda9cc64dab8"
+  version "1.101.68.0,201.68"
+  sha256 arm:          "b559137b30272ce0f525c5aeb99aeeb7c58dd182bd5e9b43004c3041b84cce60",
+         intel:        "dc619fd1753740f7a4dc49f2e34a3c42d42e527734b9c664a87f73da77d6c458",
+         arm64_linux:  "6bf9123fa6b429cef6dd0b69594961c9a9e607ee23cc2372ece61305ee01e533",
+         x86_64_linux: "32ceec792f30572b810dd1d7976fa3039e01117ec94e25af6a665c211812177f"
 
   on_macos do
     arch arm: "arm64", intel: "x64"

@@ -1,9 +1,9 @@
 cask "simplenote" do
-  version "2.27.2"
-  sha256 arm:          "0080503aed133ed392533df17c2cd42bbe4709ff7500c520ed55e77b9323e179",
-         intel:        "0080503aed133ed392533df17c2cd42bbe4709ff7500c520ed55e77b9323e179",
-         arm64_linux:  "902965a06b0e4762dd1aa852b5cbefc8fa0e6f9dc44094c20343e37874d2dbe0",
-         x86_64_linux: "31a5faef11e0d51b33145a2e99b11f010a2dea1dcc9ee182f49a8ac77025640d"
+  version "2.27.3"
+  sha256 arm:          "d8d54c6a1b89eba8a7ff7c0ea2bafaff9d77c5bb49ac189b575c1d1f2337b8e0",
+         intel:        "d8d54c6a1b89eba8a7ff7c0ea2bafaff9d77c5bb49ac189b575c1d1f2337b8e0",
+         arm64_linux:  "da36a2f9620e35f0f6b2ac25c20612a0634eb290c2cda91469e8efedf5eaaf9e",
+         x86_64_linux: "798f19f365db3e051e5237112b4b7a466bf1fbccf20d01fbdc4f953d18b09ef7"
 
   on_macos do
     url "https://github.com/Automattic/simplenote-electron/releases/download/v#{version}/Simplenote-macOS-#{version}.dmg"

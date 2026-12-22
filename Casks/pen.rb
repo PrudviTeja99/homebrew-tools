@@ -1,9 +1,9 @@
 cask "pen" do
-  version "2.0.5"
-  sha256 arm:          "5b1a833b2dd3f90895f33a95a95db431252c3aaf9035ef073cc6b31614ebc090",
-         intel:        "e1f54aef0b64d86ac6313860cd80b94d62f12e46da0fb683a265e1242190c2b6",
-         arm64_linux:  "ba7296e19870612df6a8eb08d156417ed2ad3c694f1361fdcbed83b85c114d13",
-         x86_64_linux: "34777a70e400affb4e5780b02322c53379402362e0958b15a3315a2d850364f5"
+  version "2.0.6"
+  sha256 arm:          "29973fe26af2c28088cada9320420f973b8ba71df178a548d25cf97c8cb387f6",
+         intel:        "53ff836f9a70ee6aaffd8ce11d76089a68f7bf41f981b74fbcc759d532848145",
+         arm64_linux:  "5252ae92e2d740034d933ed976903da7cb873290bdcd43b9e93dd31b88c1d86e",
+         x86_64_linux: "0b16b57d7fd19f789ff20c0ba3c5fe6d21e4971939877a56874ce39d12da7fe3"
 
   on_macos do
     arch arm: "arm64", intel: "x64"

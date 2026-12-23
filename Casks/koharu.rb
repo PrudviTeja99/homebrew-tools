@@ -1,9 +1,9 @@
 cask "koharu" do
-  version "0.127.3"
-  sha256 arm:          "39f4749810b812a85d5f7f0e25b2577c620a3981a8cd560090077b538b3fc2b6",
-         intel:        "39f4749810b812a85d5f7f0e25b2577c620a3981a8cd560090077b538b3fc2b6",
-         arm64_linux:  "da3c664012f9262172ce8c9c4f01b7cdb8c699be524a0c69df29fe5fe4e9ad52",
-         x86_64_linux: "aee4440f9d4f8a69c3329f3c70727a4eaf3dcdf92d14feb8ec1c22048c919a3b"
+  version "0.128.0"
+  sha256 arm:          "c23119b15e101db358a2c6155650b738f7804127493e4fbfa6bc3521e3f24015",
+         intel:        "c23119b15e101db358a2c6155650b738f7804127493e4fbfa6bc3521e3f24015",
+         arm64_linux:  "f08c4ce966f82e30ffeac8c0d0976a1fa2c27d902446c23bae0f8b867476e8e5",
+         x86_64_linux: "deceb20bb29557579e83df9da30a9cda03a7b229c9c5786fd853480928c7e08f"
 
   on_macos do
     url "https://github.com/koharu-rs/koharu/releases/download/#{version}/Koharu_#{version}_aarch64.dmg"

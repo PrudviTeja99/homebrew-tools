@@ -38,8 +38,8 @@ cask "discord" do
     ]
   end
   on_linux do
-    version "1.0.176"
-    sha256 "f54b02eb9b7778a4d7a4524ab7729f61ed3549a856f3e86333012d4456ce4dfc"
+    version "1.0.177"
+    sha256 "25b8b59c2dfd1acd04282ae5bcebfe6ef3adb626126f06e5ac7f90ffbb5c6d74"
 
     url "https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/#{version}/Discord.tar.gz"
 

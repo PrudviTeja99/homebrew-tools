@@ -1,9 +1,9 @@
 cask "mgba-app" do
-  version "0.10.5"
-  sha256 arm:          "443b490ec728293dfcde1cb9db160f73d94c457cb1864f3ce0407e60e174b09c",
-         intel:        "443b490ec728293dfcde1cb9db160f73d94c457cb1864f3ce0407e60e174b09c",
-         arm64_linux:  "de3cbf437be1d5324c3853baba0dafea3311322a23829355d583308947e058e8",
-         x86_64_linux: "fdf0a5c1588e1606c38315735cf48a9f9dca3573f32a3947ebc956f8297e85cd"
+  version "0.11.0"
+  sha256 arm:          "0b4a94c2db46e8e2471901cde1986e684f5ed5bfcc89531d6f609f749d2208b0",
+         intel:        "0b4a94c2db46e8e2471901cde1986e684f5ed5bfcc89531d6f609f749d2208b0",
+         arm64_linux:  "09c921b2ff014aba874b7c029d933306f2d126c6ab2830a6d17c92a25c2e5686",
+         x86_64_linux: "add8e82fadc264245ac2d20c957f4cc779cf60e0603df1bfe2edb051f85b430a"
 
   on_macos do
     url "https://github.com/mgba-emu/mgba/releases/download/#{version}/mGBA-#{version}-macos.dmg"

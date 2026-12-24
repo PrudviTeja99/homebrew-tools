@@ -1,9 +1,9 @@
 cask "wljs-notebook" do
-  version "3.4.0"
-  sha256 arm:          "a15cf3c801e6ec2113eca6fb481ca141b4b4d75b650eb318593d59dced8cdbfa",
-         intel:        "73ec10f36727f0e29e56ed74126b4813be22b717b66be736f075942b5587f787",
-         arm64_linux:  "c4aeaf72c49ebe6ca1e6911d1256413e86bc9c61b1c8b92cf17e7366a16eb7e6",
-         x86_64_linux: "d73460f68a4132ac09ea0df9138e3d07c82f0a28d0ea329eb2d9e09c49ce7f3b"
+  version "3.4.1"
+  sha256 arm:          "00d0acaf1bc99af751d0234579df513386caf8ce254cc029d3cab51fa5039d95",
+         intel:        "98180669af81528ffac9dbf0164bf2dee269188c7b856a2a86df4a5ef985b1f3",
+         arm64_linux:  "6503346b7d1d583849ea7f5afd22bd5a2154157f88db39ea3fb241278e2e93e1",
+         x86_64_linux: "729b0099d6fcb69119b68037663f901dd1f39d0d482f73439a493ffe59509740"
 
   on_macos do
     arch arm: "arm64", intel: "x64"

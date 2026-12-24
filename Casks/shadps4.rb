@@ -1,8 +1,8 @@
 cask "shadps4" do
-  version "0.21.0"
-  sha256 arm:          "391b585d3131ebf69c585410349117d9436e529151e430156c02f7ffde364b8f",
-         intel:        "391b585d3131ebf69c585410349117d9436e529151e430156c02f7ffde364b8f",
-         x86_64_linux: "7c41c58254461d742b5edf564e23795697b63e9e46de11d0e1ed67bd2cbaae68"
+  version "0.22.0"
+  sha256 arm:          "7d4eeb8182b3177ce888363edce0424beee1353a083efedde0074aea77ba199b",
+         intel:        "7d4eeb8182b3177ce888363edce0424beee1353a083efedde0074aea77ba199b",
+         x86_64_linux: "728a44c433dce59dceff0c24e66fe6e786e2edf3e4243084afd40253ca666a66"
 
   on_macos do
     url "https://github.com/shadps4-emu/shadPS4/releases/download/v.#{version}/shadps4-macos-sdl-#{version}.zip"

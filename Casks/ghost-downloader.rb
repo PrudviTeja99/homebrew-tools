@@ -1,9 +1,9 @@
 cask "ghost-downloader" do
-  version "4.7.0"
-  sha256 arm:          "f0778ae7e9e3d5d4b96e71a798e41436b1d9c2b3450d284dadcfdf55eb4254d3",
-         intel:        "dead3962341c877b7a28669c0cbfddd18a1754af664688c05b90565c8ce45694",
-         arm64_linux:  "32917c6d3d04ac750b5e8057ee66abd0b8d65df622cb7374740a1ecf637e262d",
-         x86_64_linux: "b86b557ff26cabc135a402d9e0e9769c5b1c2e9387ef55df14c6600100f08b27"
+  version "4.7.1"
+  sha256 arm:          "3254bd26c3d4f352d73d94a8dc28624c1ad5d1b3f7951722bbfe84379a6f1f18",
+         intel:        "9fc98fc71c58e5fe4c9014d168b15c59edf06ac0180cbd62dc9e5e3971eeae4c",
+         arm64_linux:  "c8dad755cfa4ee48871dee59714d8451be00b7ff0ae32aafec5ab671e26ccbf6",
+         x86_64_linux: "57f061df3252c125446d98cd5d139312221dd47ebea163b8f082b34b043f3d59"
 
   on_macos do
     arch arm: "arm64", intel: "x86_64"

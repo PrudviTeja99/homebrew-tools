@@ -1,9 +1,9 @@
 cask "skills-manager" do
-  version "1.49.0"
-  sha256 arm:          "eebdc6d16a6d2367c37b9d89234b3fc72fe7b856382f0fc70cc3c4a9f3a910c7",
-         intel:        "404e1ed581a954d26d378b82f652b45e6ae11b3a0b525386ce37d16824ae53f1",
-         arm64_linux:  "0aa26b0e7d8d623f9be315d3a0f2068bf7041bba2468d79b55c8776106fb4954",
-         x86_64_linux: "e6173f52a3e35ec36e57bd059bc5fa1f7d81a813d093470f3b793ea16e85c410"
+  version "1.51.0"
+  sha256 arm:          "fecca42a3b8796e5e81eec3423a7dd6d8a2d58ad05e3b92ead2592abf768e4a3",
+         intel:        "b165a94ef791051ace60338a83304715a166d4786b9303f7230a0c7fdc46c3d0",
+         arm64_linux:  "f569f9e3fb6aa83ecea4d2b70e5130b624f5696680d815dffcc5f1fed3f7d77d",
+         x86_64_linux: "a2b3e4f3841a9387e11673ef195a5da850221b60314c96c21dcb0604a360a593"
 
   on_macos do
     arch arm: "aarch64", intel: "x64"

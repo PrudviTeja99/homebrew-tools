@@ -1,7 +1,7 @@
 cask "stability-matrix" do
-  version "2.17.0"
-  sha256 arm:          "3301b7efae60ac96ccf51600f016a03a1e6ebc0843e2aea7f66b66d70d188565",
-         x86_64_linux: "addfa2b8779c7aa4dc75dc2df82bc3eee88c90cb8a7fa4dfe13afe03fa60183b"
+  version "2.17.1"
+  sha256 arm:          "8791f16cfd30d92b51978ecf5daff5e509d010a0ea36d177409e2fb4842c1b47",
+         x86_64_linux: "0c651bcad91bfaf835cea9a25e55bbc386c84f403de280d42239ffa206ca8cd8"
 
   on_macos do
     url "https://github.com/LykosAI/StabilityMatrix/releases/download/v#{version}/StabilityMatrix-macos-arm64.dmg"

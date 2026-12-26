@@ -1,8 +1,8 @@
 cask "jbrowse" do
-  version "4.3.0"
-  sha256 arm:          "92174e68abf9bc088983c2c32f3d76921a56938436476fc46441b3b694d7b6d2",
-         intel:        "92174e68abf9bc088983c2c32f3d76921a56938436476fc46441b3b694d7b6d2",
-         x86_64_linux: "f1dfe71767bdd812d8ce5c3b31f2e89fe756667c27a081422f2fa04c6035135e"
+  version "4.3.1"
+  sha256 arm:          "602e748bf3cf8ecf40448e078183e7d8aa356888318d34d3d9fb6c6bc73b5a35",
+         intel:        "602e748bf3cf8ecf40448e078183e7d8aa356888318d34d3d9fb6c6bc73b5a35",
+         x86_64_linux: "30474f0b8f7ccc9a72eb584fc25122fb9ffe64dcc5f1d9dd72af87e659eecf3b"
 
   on_macos do
     url "https://github.com/GMOD/jbrowse-components/releases/download/v#{version}/jbrowse-desktop-v#{version}-mac.dmg"

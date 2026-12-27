@@ -1,9 +1,9 @@
 cask "orcaslicer" do
-  version "2.5.4"
-  sha256 arm:          "f66f3cc9879bdbc829a813a7e7890c62b163a28606b17742aa93426630cc7c64",
-         intel:        "f66f3cc9879bdbc829a813a7e7890c62b163a28606b17742aa93426630cc7c64",
-         arm64_linux:  "e776090e702561546c2efb37f87de89622e966005c461285238417a09b072ec1",
-         x86_64_linux: "aea86c5739040cec064a9e39b60ed3ac2eaa9e8955d2f5a72a2dc021cb91f594"
+  version "2.5.5"
+  sha256 arm:          "ff1657329ed3492f3e4f55812a50257c74f2988c6fdfcecebb7f4fd07b2ae24c",
+         intel:        "ff1657329ed3492f3e4f55812a50257c74f2988c6fdfcecebb7f4fd07b2ae24c",
+         arm64_linux:  "7ab490c9a528a418dfbc894c34e933bf6d0678f3277bfc2f313d81507b1c1367",
+         x86_64_linux: "9b54233d2d9bea7f670a5a80db4b4c27c8368e9f07950832caf476ea811586d6"
 
   on_macos do
     url "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v#{version}/OrcaSlicer_Mac_universal_V#{version}.dmg"

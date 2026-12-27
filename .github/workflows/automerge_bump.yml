@@ -36,4 +36,27 @@ jobs:
             exit 0
           fi
 
-          gh pr merge "$PR" --squash
+          for attempt in 1 2 3 4 5; do
+            if gh pr merge "$PR" --squash --match-head-commit "$HEAD_SHA"; then
+              exit 0
+            fi
+
+            state=$(gh pr view "$PR" --json state --jq .state 2>/dev/null || true)
+            if [ "$state" = "MERGED" ]; then
+              echo "PR #$PR is already merged"
+              exit 0
+            fi
+            if [ "$state" = "CLOSED" ]; then
+              echo "PR #$PR was closed before merge completed"
+              exit 0
+            fi
+
+            if [ "$attempt" -lt 5 ]; then
+              delay=$(( attempt * 3 + RANDOM % 4 ))
+              echo "Merge attempt $attempt failed for PR #$PR; retrying in ${delay}s..."
+              sleep "$delay"
+            fi
+          done
+
+          echo "Failed to merge PR #$PR after 5 attempts"
+          exit 1

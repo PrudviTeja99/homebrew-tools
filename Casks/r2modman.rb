@@ -1,6 +1,6 @@
 cask "r2modman" do
-  version "3.2.22"
-  sha256 x86_64_linux: "3bb6423be6aa19c0df4691bde27b331ebe9d68d36d14fb56110c5f3c842d58b6"
+  version "3.2.23"
+  sha256 x86_64_linux: "4eeefb2a5916303e3730088d45285cf3873b7ed65f8819f174ff1cb60ca2af44"
 
   url "https://github.com/ebkr/r2modmanPlus/releases/download/v#{version}/r2modman-#{version}.AppImage"
   name "r2modman"

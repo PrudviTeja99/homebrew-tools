@@ -1,8 +1,8 @@
 cask "yogurt" do
-  version "0.3.126"
-  sha256 arm:          "1784d6dd563884c6b56be0bbfe38990485ff52c35459abc167d9e145ffc4df85",
-         intel:        "1784d6dd563884c6b56be0bbfe38990485ff52c35459abc167d9e145ffc4df85",
-         x86_64_linux: "159758a7066e23a674535001378f3e5ba8071c94773858acb247d1f8c0c30761"
+  version "0.3.127"
+  sha256 arm:          "95ccfa50dca21e001dd0d073d81c79bd1562b6667b314b8f075b3f8aaef72070",
+         intel:        "95ccfa50dca21e001dd0d073d81c79bd1562b6667b314b8f075b3f8aaef72070",
+         x86_64_linux: "ce46a840e6f7aed9bd23de14698b0d4e4b03190e31bd84af918a5149648f80e5"
 
   on_macos do
     url "https://github.com/FrigadeHQ/yogurt/releases/download/v#{version}/Yogurt-mac-arm64.dmg"

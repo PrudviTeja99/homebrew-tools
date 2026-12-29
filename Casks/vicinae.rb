@@ -1,9 +1,9 @@
 cask "vicinae" do
-  version "0.31.2"
-  sha256 arm:          "845c0c40ca85c0c2327ee3d7eef669c8ce4e824b24c555bb21d0f1d8f1339820",
-         intel:        "845c0c40ca85c0c2327ee3d7eef669c8ce4e824b24c555bb21d0f1d8f1339820",
-         arm64_linux:  "782e306bb5c3a4606753c554e691fbefdcd1cb0c404477cb9dc6adf67a4fad9a",
-         x86_64_linux: "187de8fa655a67d989ed9076df41a99306cb644ebcbdfdd90f0eefd6d0232b51"
+  version "0.31.3"
+  sha256 arm:          "ad9f28b6be008ad76437ee7f0cbfc4969631e19825fa60a1df519028ec321a68",
+         intel:        "ad9f28b6be008ad76437ee7f0cbfc4969631e19825fa60a1df519028ec321a68",
+         arm64_linux:  "3b589412cc83535a2e886c2fec218255942652fd606f1508033f7df438630a3c",
+         x86_64_linux: "8c021a7ece7c3f0f2e17602b8cbde9a6804c2c27c7a3a65887523171a25aad13"
 
   on_macos do
     url "https://github.com/vicinaehq/vicinae/releases/download/v#{version}/Vicinae.dmg"

@@ -1,9 +1,9 @@
 cask "motty" do
-  version "0.5.15"
-  sha256 arm:          "8d32307d8df2ec077edcb7536f1e20c7c4d73f29e606e300e735067b1fb14a83",
-         intel:        "e9c5243be1ceb1db12c91681bef6cf8d2b5bee5db4a030f0a1d1998e1cc41bec",
-         arm64_linux:  "65e0b8fe9b7103aafa85fe0767f4dba7834f21663372be0b5f0f560477fee62c",
-         x86_64_linux: "951c67bfef7856f4ee86cb22ae82a84ba4be3b8dfaaaa645cc77645b6b2409ab"
+  version "0.5.19"
+  sha256 arm:          "bb1a968bdbd886ca7eed6a0b73b2998890d9608a763503a7eb8eae51b7941e9e",
+         intel:        "72212a77b96d13dcefa3a6df909511167cb6e4ee127ff4fe98256165ac997ccd",
+         arm64_linux:  "60d7b7002c5f832a01ff3bb9b4984c7c2d3284f79432b76667b86dc25c2345c6",
+         x86_64_linux: "050bdd150c49f9ae3be710a5d99034db0a2de07c0579c07989f2234f3d44391d"
 
   on_macos do
     arch arm: "arm64", intel: "amd64"

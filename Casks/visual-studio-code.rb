@@ -52,7 +52,7 @@ cask "visual-studio-code" do
     binary "VSCode-#{arch}/bin/code"
     binary "VSCode-#{arch}/bin/code-tunnel"
     artifact "VSCode-#{arch}/resources/app/resources/linux/code.png",
-             target: "~/.local/share/icons/hicolor/128x128/apps/visual-studio-code.png"
+             target: "~/.local/share/icons/hicolor/512x512/apps/visual-studio-code.png"
 
     postflight_steps do
       mkdir_p ".local/share/applications", base: :home

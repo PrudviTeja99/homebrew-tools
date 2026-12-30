@@ -29,6 +29,14 @@ cask "lapce" do
 
     postflight_steps do
       mkdir_p ".local/share/applications", base: :home
+      mkdir_p ".local/share/icons/hicolor/256x256/apps", base: :home
+      if_path_exists(
+        "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/lapce.png",
+      ) do
+        copy "{{HOMEBREW_PREFIX}}/Homebrew/Library/Taps/prudviteja99/homebrew-tools/icons/lapce.png",
+             ".local/share/icons/hicolor/256x256/apps/lapce.png",
+             target_base: :home
+      end
       write_file ".local/share/applications/lapce.desktop", <<~EOS, base: :home
         [Desktop Entry]
         Version=1.0
@@ -36,6 +44,7 @@ cask "lapce" do
         Name=Lapce
         Comment=Lightning-fast and powerful code editor written in Rust
         Exec={{HOMEBREW_PREFIX}}/bin/lapce %F
+        Icon=lapce
         Terminal=false
         Categories=TextEditor;Development;IDE;
         StartupWMClass=Lapce
@@ -44,6 +53,7 @@ cask "lapce" do
 
     uninstall_postflight_steps do
       remove ".local/share/applications/lapce.desktop", base: :home
+      remove ".local/share/icons/hicolor/256x256/apps/lapce.png", base: :home
     end
 
     zap trash: [

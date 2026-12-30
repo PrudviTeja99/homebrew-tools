@@ -32,7 +32,7 @@ cask "windsurf" do
 
     binary "Devin/bin/devin-desktop"
     artifact "Devin/resources/app/resources/linux/code.png",
-             target: "~/.local/share/icons/hicolor/128x128/apps/windsurf.png"
+             target: "~/.local/share/icons/hicolor/512x512/apps/windsurf.png"
 
     postflight_steps do
       mkdir_p ".local/share/applications", base: :home

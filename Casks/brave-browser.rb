@@ -46,8 +46,8 @@ cask "brave-browser" do
     end
 
     binary "brave", target: "brave-browser"
-    artifact "product_logo_128.png",
-             target: "~/.local/share/icons/hicolor/128x128/apps/brave-browser.png"
+    artifact "product_logo_256.png",
+             target: "~/.local/share/icons/hicolor/256x256/apps/brave-browser.png"
 
     postflight_steps do
       mkdir_p ".local/share/applications", base: :home

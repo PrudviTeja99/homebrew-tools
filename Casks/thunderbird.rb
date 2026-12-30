@@ -28,8 +28,8 @@ cask "thunderbird" do
     depends_on arch: :x86_64
 
     binary "thunderbird/thunderbird"
-    artifact "thunderbird/chrome/icons/default/default128.png",
-             target: "~/.local/share/icons/hicolor/128x128/apps/thunderbird.png"
+    artifact "thunderbird/chrome/icons/default/default256.png",
+             target: "~/.local/share/icons/hicolor/256x256/apps/thunderbird.png"
 
     postflight_steps do
       mkdir_p ".local/share/applications", base: :home

@@ -117,6 +117,7 @@ cask "calibre" do
         Terminal=false
         Categories=Office;
         MimeType=application/epub+zip;application/x-mobipocket-ebook;application/vnd.amazon.ebook;
+        StartupWMClass=calibre-gui
       EOS
     end
 

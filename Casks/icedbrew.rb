@@ -1,9 +1,9 @@
 cask "icedbrew" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.1.46"
-  sha256 arm64_linux:  "64e5690dbbf3e9695f681eb863f85d3300a8dcd8a4ed8860c7a7ff5bc2ff46f0",
-         x86_64_linux: "b172f1dcff875bd5c59e85c04a1513dc97b4af3378651b7eaeaf90b52795b630"
+  version "0.1.47"
+  sha256 arm64_linux:  "b7ea82c0c97044f3b03dc2cd6de88f11e99f399ef85225b5e4726c402b49a025",
+         x86_64_linux: "3da28ce553fa4590b916f6bbf3a79d79ffa7fbbdc10f299be26ad6ad14d20fa4"
 
   url "https://github.com/PrudviTeja99/icedbrew/releases/download/#{version}/icedbrew-#{version}-#{arch}.AppImage"
   name "IcedBrew"

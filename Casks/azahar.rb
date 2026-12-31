@@ -9,6 +9,8 @@ cask "azahar" do
 
     url "https://github.com/azahar-emu/azahar/releases/download/#{version}/azahar-macos-#{arch}-#{version}.zip"
 
+    depends_on macos: :ventura
+
     app "azahar-macos-#{arch}-#{version}/Azahar.app"
 
     zap trash: [

@@ -1,13 +1,14 @@
 cask "jabref" do
-  version "5.15"
-  sha256 arm:          "c4637b9bbfa075c9e25636203e0fda73bbf8ef0166ca35866dbdd13d9f589430",
-         intel:        "d668ef907b02dfb1941deef5b2896e6bfa343e7ef1aa776effdf248536ae4f99",
-         x86_64_linux: "ae2a365bcac73f73e8fbffc0363e125c5ff6453ad89b90ac5891445ceb37e9bb"
+  version "6.0"
+  sha256 arm:          "a8ad2f863c7b475449e8e8f446faad5ec8fea1288c0499351e3d6733c5c9ca56",
+         intel:        "4bdf57d25d0b477a99eb2985b70ba25c7d79048e45d4e64c3b09aedf4116cd79",
+         arm64_linux:  "cc4a15c85988cf6b27086e0bbae41679a48cae31c480f02a3277ecf4b94cd0b7",
+         x86_64_linux: "755cdff39a3ae058521113833341030e1cb5d60839834bef491306af996457eb"
 
   on_macos do
-    arch arm: "-arm64"
+    arch arm: "silicon", intel: "intel"
 
-    url "https://github.com/JabRef/jabref/releases/download/v#{version}/JabRef-#{version}#{arch}.dmg"
+    url "https://github.com/JabRef/jabref/releases/download/v#{version}/JabRef-#{version}_#{arch}.dmg"
 
     app "JabRef.app"
 
@@ -21,9 +22,9 @@ cask "jabref" do
     ]
   end
   on_linux do
-    url "https://github.com/JabRef/jabref/releases/download/v#{version}/JabRef-#{version}-portable_linux.tar.gz"
+    arch arm: "_arm64"
 
-    depends_on arch: :x86_64
+    url "https://github.com/JabRef/jabref/releases/download/v#{version}/JabRef-portable_linux#{arch}.tar.gz"
 
     binary "JabRef/bin/JabRef", target: "jabref"
     artifact "JabRef/lib/JabRef.png",

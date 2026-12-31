@@ -1,21 +1,20 @@
 cask "kotlin-native" do
-  version "2.4.21"
-  sha256 arm:          "bf4edb526d91e17d0862102f69250525d788e79011f86c2c64362749adf260ae",
-         intel:        "741799f163ad240f7fe54fae5334490c5a8a8fca9b9e9d39495db497b4f1763c",
-         x86_64_linux: "4935d8c8da90a2d2a8ff51da7d2c264c0d6026e1d35a8f169e218d9209965678"
+  version "2.5.0"
+  sha256 arm:          "70c5e9fd067b3f687ab9f176842b353972cbd675945cf2ed4a1f298c21112d19",
+         x86_64_linux: "1f45603592211f0bd5c23d31f9846625de4bc16a68c7c50011e2e1a82782c253"
 
   on_macos do
-    arch arm: "aarch64", intel: "x86_64"
+    url "https://github.com/JetBrains/kotlin/releases/download/v#{version}/kotlin-native-prebuilt-macos-aarch64-#{version}.tar.gz"
 
-    url "https://github.com/JetBrains/kotlin/releases/download/v#{version}/kotlin-native-prebuilt-macos-#{arch}-#{version}.tar.gz"
+    depends_on arch: :arm64
 
-    binary "kotlin-native-prebuilt-macos-#{arch}-#{version}/bin/cinterop"
-    binary "kotlin-native-prebuilt-macos-#{arch}-#{version}/bin/generate-platform"
-    binary "kotlin-native-prebuilt-macos-#{arch}-#{version}/bin/klib"
-    binary "kotlin-native-prebuilt-macos-#{arch}-#{version}/bin/konan-lldb"
-    binary "kotlin-native-prebuilt-macos-#{arch}-#{version}/bin/konanc"
-    binary "kotlin-native-prebuilt-macos-#{arch}-#{version}/bin/kotlinc-native"
-    binary "kotlin-native-prebuilt-macos-#{arch}-#{version}/bin/run_konan"
+    binary "kotlin-native-prebuilt-macos-aarch64-#{version}/bin/cinterop"
+    binary "kotlin-native-prebuilt-macos-aarch64-#{version}/bin/generate-platform"
+    binary "kotlin-native-prebuilt-macos-aarch64-#{version}/bin/klib"
+    binary "kotlin-native-prebuilt-macos-aarch64-#{version}/bin/konan-lldb"
+    binary "kotlin-native-prebuilt-macos-aarch64-#{version}/bin/konanc"
+    binary "kotlin-native-prebuilt-macos-aarch64-#{version}/bin/kotlinc-native"
+    binary "kotlin-native-prebuilt-macos-aarch64-#{version}/bin/run_konan"
   end
   on_linux do
     url "https://github.com/JetBrains/kotlin/releases/download/v#{version}/kotlin-native-prebuilt-linux-x86_64-#{version}.tar.gz"

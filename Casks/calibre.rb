@@ -20,8 +20,8 @@ cask "calibre" do
     end
 
     on_sonoma :or_newer do
-      version "9.19.0"
-      sha256 "207c80d80ace59cb21a4c52fa1c40843a8e860de100304e590da664db3abfb3f"
+      version "9.21.0"
+      sha256 "43e5f3991a8800ad390463b479c3162334d1ccb895ae9276fe92d2f2b715c59e"
 
       livecheck do
         url "https://calibre-ebook.com/dist/osx"
@@ -69,9 +69,9 @@ cask "calibre" do
   on_linux do
     arch arm: "arm64", intel: "x86_64"
 
-    version "9.19.0"
-    sha256 arm64_linux:  "8de5c5d3af3f28e0227e215a27e8d69c14c50a38cc3065b249996997df392a2f",
-           x86_64_linux: "35c1cbda1a2548aceeb89cb0a4be47a36025b5dc102ac046f7eaf98ba46a452d"
+    version "9.21.0"
+    sha256 arm64_linux:  "903d7b97ae6eadb3a052139f12aac5747a2f20a28a0cf5a4c1eb106a1a46c4ba",
+           x86_64_linux: "170e9d92f522a9fa0f9d4f66598d0431ebf5fed81c4874131117d132f2d470de"
 
     url "https://download.calibre-ebook.com/#{version}/calibre-#{version}-#{arch}.txz"
 

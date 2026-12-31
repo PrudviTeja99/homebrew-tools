@@ -10,7 +10,7 @@ cask "piclist" do
 
     url "https://github.com/Kuingsmile/PicList/releases/download/v#{version}/PicList-#{version}-#{arch}.dmg"
 
-    depends_on macos: :monterey
+    depends_on macos: :ventura
 
     app "PicList.app"
 

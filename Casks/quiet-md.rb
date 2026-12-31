@@ -1,14 +1,16 @@
 cask "quiet-md" do
-  version "0.2.17"
-  sha256 arm:          "896bfc6d0ca3c19d1ff747230ea91d08e8a80ac628f3ce57f3bbd9ddc8a548d8",
-         intel:        "76799b4d3302e494d6cf7b105d8c1fd0be049279577b8010557dbf471fb617b0",
-         x86_64_linux: "c0ffd37ebc1bd1ec5e0335636331f7cf2fb0587af3f9f7d9a1d336c22f998d2e"
-
   on_macos do
-    arch arm: "arm64", intel: "x86_64"
+    version "0.2.19"
+    sha256 "06f34c70a3ea8ec8b7e583c785357c5b469561de3735159fede821c59b3bf806"
 
-    url "https://github.com/s1dashu/quiet-md/releases/download/v#{version}/quiet-md-#{version}-macos-#{arch}.dmg"
+    url "https://github.com/s1dashu/quiet-md/releases/download/v#{version}/quiet-md-#{version}-macos-arm64.dmg"
 
+    livecheck do
+      url "https://github.com/s1dashu/quiet-md"
+      strategy :github_latest
+    end
+
+    depends_on arch: :arm64
     depends_on macos: :ventura
 
     app "Quiet.app"
@@ -24,11 +26,13 @@ cask "quiet-md" do
     ]
   end
   on_linux do
+    version "0.2.17"
+    sha256 "c0ffd37ebc1bd1ec5e0335636331f7cf2fb0587af3f9f7d9a1d336c22f998d2e"
+
     url "https://github.com/s1dashu/quiet-md/releases/download/v#{version}/quiet-md-#{version}-x86_64.AppImage"
 
     livecheck do
-      url "https://github.com/s1dashu/quiet-md"
-      strategy :github_latest
+      skip "Linux builds discontinued after 0.2.17"
     end
 
     depends_on arch: :x86_64

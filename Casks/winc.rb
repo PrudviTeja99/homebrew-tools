@@ -1,9 +1,9 @@
 cask "winc" do
-  version "0.3.798"
-  sha256 arm:          "be583a1e6e9d446d0fcfea91668197f43f55e24690306c452a1a3bf0ddfe6e09",
-         intel:        "7d550b5eb45fc83f21c521bb1cf86215b520529d9bca5b36438835d23db637f9",
-         arm64_linux:  "31d612921a189e0556bfc53c56182a049db920b4282abb429199061347d81f7e",
-         x86_64_linux: "8cbf46bf96661ffbc5896fe61aa5f5222d7b59c9944d900b58241e9f4d2dba1b"
+  version "0.4.0"
+  sha256 arm:          "2d034bec7fb9b2d186405eba2094951dbef5a4366c9d8721bf5aafadaa7d5885",
+         intel:        "f850dc4611394b562cbfa059549c512dc2bdebbf5eea2d36b28c29dd01e35271",
+         arm64_linux:  "5af3e23c426dbd44bde1bf64adc88d4b060e55a289156b5795537cd3e38d0efe",
+         x86_64_linux: "d76c073bae63500d02591909922ad317af192b9cd389cf60147e9b348705ab7b"
 
   on_macos do
     arch arm: "arm64", intel: "x64"
@@ -35,11 +35,6 @@ cask "winc" do
       app_image "Winc-#{version}-linux-x64.AppImage", target: "winc.AppImage"
     end
 
-    livecheck do
-      url "https://github.com/DEEIX-AI/Winc"
-      strategy :github_latest
-    end
-
     zap trash: [
       "~/.cache/winc",
       "~/.config/winc",
@@ -49,6 +44,12 @@ cask "winc" do
   name "Winc"
   desc "Code editor"
   homepage "https://winc.si/"
+
+  livecheck do
+    url "https://github.com/DEEIX-AI/Winc"
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+    strategy :github_latest
+  end
 
   auto_updates true
 end

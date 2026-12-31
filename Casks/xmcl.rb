@@ -10,6 +10,8 @@ cask "xmcl" do
 
     url "https://github.com/Voxelum/x-minecraft-launcher/releases/download/v#{version}/xmcl-#{version}-#{arch}.dmg"
 
+    depends_on macos: :monterey
+
     app "XMCL.app"
 
     uninstall quit: "xmcl"

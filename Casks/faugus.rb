@@ -1,8 +1,8 @@
 cask "faugus" do
-  version "2.6.1-1"
-  sha256 x86_64_linux: "fafcb498f1d5559a82a0352f97e726f8d8ed1b1f396e2bb4f5788e881c9b788a"
+  version "2.7.4-1"
+  sha256 x86_64_linux: "87b56e3f8d277fc0be77ad0c3d6f49847e1504186766966f23d76df7651d5e8a"
 
-  url "https://github.com/Faugus/faugus-launcher/releases/download/2.6.1/Faugus-#{version}-x86_64.AppImage"
+  url "https://github.com/Faugus/faugus-launcher/releases/download/#{version.major_minor_patch}/Faugus-#{version}-x86_64.AppImage"
   name "Faugus"
   desc "Simple and lightweight app for running Windows games using UMU-Launcher"
   homepage "https://github.com/Faugus/faugus-launcher"

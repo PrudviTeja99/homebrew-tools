@@ -1,9 +1,9 @@
 cask "spotube" do
-  version "6.1.0"
-  sha256 arm:          "35b76ac272845cbcbbde7a5e4416b1c209d3eeed5479289d765a7a3b406ddba7",
-         intel:        "da6cdb0312c7f39b9535248d8387eb7477f8c595b825f791ab8cb8c1bf84b98c",
-         arm64_linux:  "3c2ad31d8b32fba2edf1cd387160728269e657e2a5fb37f6de0a648163c40162",
-         x86_64_linux: "59be7b7181e22d51966bada914441f13c8634dd76f99aa93a6d68dc5c6fe30f8"
+  version "6.3.0"
+  sha256 arm:          "e74716cd9936ef6ca4e5775ed9a0ab80fd32f27634bf608897d7805d250eac14",
+         intel:        "ade9a09ab3ae59f9b654c511e3188846c15c308dcf4d68b534c42f9bdb5f1bfd",
+         arm64_linux:  "b1a997b82a508aaf5b122b161415c86a3ed57229835fc6ed0f212d9b6a19eb49",
+         x86_64_linux: "83729d21ee9d8f8e80f083d43f7f05431cf68a8fad20a7d4f1cac846a3be3caf"
 
   on_macos do
     arch arm: "apple-silicon", intel: "intel"

@@ -1,9 +1,9 @@
 cask "darkline" do
-  version "1.9.13"
-  sha256 arm:          "98dabc42e6a708cd9f8e38e18eb2ed2a8159d674746bccd7423c40399a2edf91",
-         intel:        "98dabc42e6a708cd9f8e38e18eb2ed2a8159d674746bccd7423c40399a2edf91",
-         arm64_linux:  "42d3c848e67530e7e42ade627f3ea629f21637ec383e490ffebeab5d122d8a82",
-         x86_64_linux: "1d8aee46110b4263bb15cde343c9ca43793d66fb85a0b9d4760ea6c76da32aa7"
+  version "1.9.15"
+  sha256 arm:          "eba1ea89d81f0e39a403b3f075044318d4743556c14a1eed88903510388d11b3",
+         intel:        "eba1ea89d81f0e39a403b3f075044318d4743556c14a1eed88903510388d11b3",
+         arm64_linux:  "91dbcd8f1219117701b2fe2cacc27269c3ff1c39eba9d25a00e3190a932bb7e3",
+         x86_64_linux: "e5e9545987d592ab46b3e132e3894d8c2e88d0e3d4162bebad58ba6657370446"
 
   on_macos do
     url "https://github.com/anomalyco/darkline/releases/download/v#{version}/Darkline-#{version}-macos-universal.dmg"

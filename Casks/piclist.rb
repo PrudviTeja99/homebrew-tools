@@ -1,9 +1,9 @@
 cask "piclist" do
-  version "3.6.1"
-  sha256 arm:          "81bbcd1e3e332c255b57957308743860b7b233f429a4bebd97dbaa29af48c63b",
-         intel:        "91485fd9c97ce0da1ef212f7f744aa7aa2726339b32b30f17ed4fece636eadd6",
-         arm64_linux:  "607da8731064192730125e510fdc43a3556b73479fc90425dfcea429b09c5938",
-         x86_64_linux: "72f9e9f083e7d27a7195592a7e12d7764e7e81c14da268b5788764ba0135ef6a"
+  version "3.7.1"
+  sha256 arm:          "c791b77e37f1766b95dad15c8e1fd1f2518465fa44a4daf96602d7c7f1a7c7f1",
+         intel:        "9ece5b44712304bf934d00ea1795ac509cbd49022010d31eb2485dcb1b1c38e6",
+         arm64_linux:  "d952130352597a3516bfc0a0920db2fcaf02fc2388ad7aabbc47efb446dbefe2",
+         x86_64_linux: "988212b030184f170f7da97b680b90ab08beb86d6ec095da94b114de4b9dc2c6"
 
   on_macos do
     arch arm: "arm64", intel: "x64"

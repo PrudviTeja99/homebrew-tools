@@ -1,9 +1,9 @@
 cask "sdrmm-app" do
-  version "2.5.7"
-  sha256 arm:          "a05686e4b6e61dde42363eaeae5dedb376eb727259552e2fcc401be60a728f03",
-         intel:        "c9041f12f0797c97e4a73b2e3c43450db61f6f2f337b8ae6d510084735a41491",
-         arm64_linux:  "42b2a88c355d2491d3c721cf9cc8d6f95a66202e232baa971799cbbb2cc4eed0",
-         x86_64_linux: "2881d12bb4bc05299d5235d84081a06cc8dd0f527d719ce9a1f84cfd22630d26"
+  version "2.5.8"
+  sha256 arm:          "2219c35a5e707edaa6a91858dd7b043307c58608e23949832e719a2d5ae9f5c3",
+         intel:        "63e035ac108d39bc703e3687da71ca53a41cd2bae64962e38a97a185e4d59757",
+         arm64_linux:  "43843be94f07879a61bcc681a72d86b653df29bcc4f0b36b768b59fad499b0d2",
+         x86_64_linux: "a3c4977ceac302a7c4d6d9c5d902ba6a0ef291f3de193a9d78024745c02747b9"
 
   on_macos do
     arch arm: "aarch64", intel: "x64"

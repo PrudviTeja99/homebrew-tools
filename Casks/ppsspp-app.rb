@@ -8,6 +8,8 @@ cask "ppsspp-app" do
   on_macos do
     url "https://github.com/hrydgard/ppsspp/releases/download/v#{version}/PPSSPPSDL-macOS-v#{version}.zip"
 
+    depends_on macos: :monterey
+
     app "PPSSPPSDL.app"
 
     uninstall quit: "org.ppsspp.ppsspp"

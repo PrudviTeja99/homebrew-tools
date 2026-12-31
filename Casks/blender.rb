@@ -3,8 +3,8 @@ cask "blender" do
 
   on_macos do
     on_arm do
-      version "5.3.0"
-      sha256 "2d802b54766741e612cead50b03ebbc8eb64dadc71eda932573d256b8a784720"
+      version "5.3.1"
+      sha256 "06033f8b57a87dc29cd93ad0046cb9b8aabfdcc7f03414bf31d652670da7288f"
 
       livecheck do
         url "https://download.blender.org/release/"
@@ -28,8 +28,8 @@ cask "blender" do
     end
 
     on_intel do
-      version "4.5.17"
-      sha256 "52aacbe2adcde47d49634e48ae8097eab740a5522fb2c5ab76721753cb92cbba"
+      version "4.5.18"
+      sha256 "3a63826aa6611f00cfbd1dd6d5861af3c59559a45a7c233c53777b10924dee35"
 
       livecheck do
         url "https://download.blender.org/release/Blender4.5/"
@@ -58,8 +58,8 @@ cask "blender" do
     ]
   end
   on_linux do
-    version "5.3.0"
-    sha256 "dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05"
+    version "5.3.1"
+    sha256 "32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe"
 
     url "https://download.blender.org/release/Blender#{version.major_minor}/blender-#{version}-linux-x64.tar.xz"
 

@@ -10,6 +10,8 @@ cask "spotube" do
 
     url "https://github.com/KRTirtho/spotube/releases/download/v#{version}/Spotube-macos-#{arch}.dmg"
 
+    depends_on macos: :monterey
+
     app "Spotube.app"
 
     uninstall quit: "org.spotube.spotube"

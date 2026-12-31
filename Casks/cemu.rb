@@ -1,13 +1,14 @@
 cask "cemu" do
-  version "2.0"
-  sha256 arm:          "e554ca753f263b2ebba75d36c1e724b5a31b35a24c19bd004c70c59b8135abc8",
-         intel:        "ab903065536cd393f7c8c118be929753be542d4ab9314d91c3258daa87b6290a",
-         x86_64_linux: "88a310e58683a58b4d856325957704736dccc65c9607b275af97d8148c119d3d"
+  version "3.1"
+  sha256 arm:          "19fbb7b7b62e272d2f5c2a5e0e83d8a213ae79f62dd5ac5665e7a7b505db2906",
+         intel:        "08b258cf1ad7d9f9a6a454a76fdf397116dfc812ebf2020aae6951764b02b49e",
+         arm64_linux:  "4a566bdd3b55aaab556cc09e743d3029b5cf971c18f5e5f2ff534c2e271ab6b4",
+         x86_64_linux: "975a921fdaa5a9119f9809ca402b259adbf23bbbd148399e51f76b12726f7ba8"
 
   on_macos do
     arch arm: "arm", intel: "intel"
 
-    url "https://github.com/CE-Programming/CEmu/releases/download/v#{version}/CEmu-v#{version}_macOS_Qt6_#{arch}.dmg"
+    url "https://github.com/CE-Programming/CEmu/releases/download/v#{version}/CEmu-v#{version}_mac_#{arch}.dmg"
 
     app "CEmu.app"
 
@@ -17,11 +18,13 @@ cask "cemu" do
     ]
   end
   on_linux do
-    url "https://github.com/CE-Programming/CEmu/releases/download/v#{version}/CEmu-v#{version}_linux_Qt6-static.zip"
+    arch arm: "linux-arm64", intel: "linux64"
 
-    depends_on arch: :x86_64
+    url "https://github.com/CE-Programming/CEmu/releases/download/v#{version}/CEmu-v#{version}_#{arch}_static"
 
-    binary "CEmu", target: "cemu"
+    container type: :naked
+
+    binary "CEmu-v#{version}_#{arch}_static", target: "cemu"
 
     postflight_steps do
       mkdir_p ".local/share/applications", base: :home

@@ -9,6 +9,8 @@ cask "windsurf" do
 
     url "https://windsurf-stable.codeiumdata.com/darwin-#{arch}/stable/#{version.csv.second}/Devin-darwin-#{arch}-#{version.csv.first}.zip"
 
+    depends_on macos: :monterey
+
     app "Devin.app"
     binary "#{appdir}/Devin.app/Contents/Resources/app/bin/devin-desktop"
 

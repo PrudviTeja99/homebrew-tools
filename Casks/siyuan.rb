@@ -10,7 +10,7 @@ cask "siyuan" do
 
     url "https://github.com/siyuan-note/siyuan/releases/download/v#{version}/siyuan-#{version}-mac#{arch}.dmg"
 
-    depends_on macos: :monterey
+    depends_on macos: :ventura
 
     app "SiYuan.app"
     binary "#{appdir}/SiYuan.app/Contents/Resources/kernel/SiYuan-Kernel", target: "siyuan"

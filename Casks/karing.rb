@@ -7,7 +7,7 @@ cask "karing" do
   on_macos do
     url "https://github.com/KaringX/karing/releases/download/v#{version}/karing_#{version}_macos_universal.dmg"
 
-    depends_on macos: :monterey
+    depends_on macos: :ventura
 
     app "Karing.app"
 

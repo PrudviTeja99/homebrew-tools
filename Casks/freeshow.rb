@@ -10,6 +10,8 @@ cask "freeshow" do
 
     url "https://github.com/ChurchApps/FreeShow/releases/download/v#{version}/FreeShow-#{version}-#{arch}.zip"
 
+    depends_on macos: :ventura
+
     app "FreeShow.app"
 
     zap :not_required

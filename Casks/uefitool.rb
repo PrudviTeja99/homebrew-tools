@@ -1,18 +1,18 @@
 cask "uefitool" do
-  version "A78"
-  sha256 arm:          "1fd00876a1c9fac7216b7e10a79b915195b373639692612b2517904b527882b0",
-         intel:        "1fd00876a1c9fac7216b7e10a79b915195b373639692612b2517904b527882b0",
-         x86_64_linux: "f1a20eb1d399ee4b549afae48182db63df82c0af03725832678c1d77850c7ed4"
+  version "0.42.0"
+  sha256 arm:          "7c000622668d4bae5777a2e6d11b28fb8dda69db0785656f758c0250dd0e528d",
+         intel:        "7c000622668d4bae5777a2e6d11b28fb8dda69db0785656f758c0250dd0e528d",
+         x86_64_linux: "03ba337ca2986099c3401b0dccac3ef25a7f595ffd7c862c8c0983d6618708ad"
 
   on_macos do
-    url "https://github.com/LongSoft/UEFITool/releases/download/#{version}/UEFITool_NE_#{version}_universal_mac.dmg"
+    url "https://github.com/LongSoft/UEFITool/releases/download/v#{version}/UEFITool_#{version}_universal_mac.dmg"
 
     app "UEFITool.app"
 
     zap trash: "~/Library/Preferences/me.coderush.UEFITool.plist"
   end
   on_linux do
-    url "https://github.com/LongSoft/UEFITool/releases/download/#{version}/UEFITool_NE_#{version}_x64_linux.zip"
+    url "https://github.com/LongSoft/UEFITool/releases/download/v#{version}/UEFITool_#{version}_x64_linux.zip"
 
     depends_on arch: :x86_64
 
@@ -56,7 +56,6 @@ cask "uefitool" do
 
   livecheck do
     url "https://github.com/LongSoft/UEFITool"
-    regex(/^(A\d+)$/i)
     strategy :github_latest
   end
 end

@@ -1,13 +1,14 @@
 cask "seamly2d" do
-  version "2026.11.23.131"
-  sha256 arm:          "8f5b75d8a9784522323ab4d5d629b3a9fb60006ccadd02fa710c2c569a8d1bb2",
-         intel:        "8f5b75d8a9784522323ab4d5d629b3a9fb60006ccadd02fa710c2c569a8d1bb2",
-         x86_64_linux: "3f8671c7cb54545111b8ad79365a64b2f1ea2e8f8b788f06103e7e3fccd1aba3"
+  version "2026.12.28.131"
+  sha256 arm:          "49c98d7c5fbdedc942b24684f202d009c730ffb0eb842b4b4c6591c46137f124",
+         intel:        "49c98d7c5fbdedc942b24684f202d009c730ffb0eb842b4b4c6591c46137f124",
+         x86_64_linux: "ba2775926177b06304ee9f149df3520a7e47823f90d81d7d2c28e35bc9ab2820"
 
   on_macos do
     url "https://github.com/FashionFreedom/Seamly2D/releases/download/v#{version}/Seamly2D-macos.zip"
 
     depends_on macos: :ventura
+    container nested: "Seamly2D.dmg"
 
     app "Seamly2D.app"
 

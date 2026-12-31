@@ -1,9 +1,9 @@
 cask "ppsspp-app" do
-  version "1.20.4"
-  sha256 arm:          "fb32a215861a293c28f641bf47f3164766ba512214025f4457796c8d14242665",
-         intel:        "fb32a215861a293c28f641bf47f3164766ba512214025f4457796c8d14242665",
-         arm64_linux:  "18c1d515fd99b0b10ca5fa8cbab192f6d4c9d8a10381e16f5de8fb8f9d39bbe1",
-         x86_64_linux: "661c098e6b7f7610171a57b7c533ce8bba6f2312b71e76d61e850461973eba21"
+  version "2.0.2"
+  sha256 arm:          "c331e06f6560e897eab5b1bba860a6845f65df998df4e3e3a1acdbdb9912bba4",
+         intel:        "c331e06f6560e897eab5b1bba860a6845f65df998df4e3e3a1acdbdb9912bba4",
+         arm64_linux:  "c16bf0c39663395a30b84847a1e0dd001c0ca4241f436afb96fcd2828ab47202",
+         x86_64_linux: "39c8fbfa9f36794d92f674213e02c5c5ba3a3accab1cb72c6c7c1eb4f2887298"
 
   on_macos do
     url "https://github.com/hrydgard/ppsspp/releases/download/v#{version}/PPSSPPSDL-macOS-v#{version}.zip"

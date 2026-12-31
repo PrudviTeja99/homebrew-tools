@@ -1,8 +1,8 @@
 cask "token-monitor" do
-  version "0.117.0"
-  sha256 arm:          "b4f281af7b088fd43cd78ba975d7613f0817adfc3d0a506c8026ef76d3b5df2b",
-         intel:        "d97e52c294062c163de6f8a77810bcacd8718926ada45cbc19f8870fb346959b",
-         x86_64_linux: "2f4e88379f554ad6702513e7ea4354ac7bc61f433a7df4b0248c8e0b662872c9"
+  version "0.118.0"
+  sha256 arm:          "f519f8aff94847cb58711f1609002c4a08d485cc11873e7fd6169e24a4c8732b",
+         intel:        "4da694a99e66153c5d29662dfcc8b71fd3429544499353b6631ce40682b272e0",
+         x86_64_linux: "65c6f22fe1ac398efcd70ce152c06fa9ac4c0727f2033afb212a96f5190c4ef0"
 
   on_macos do
     arch arm: "arm64", intel: "x64"

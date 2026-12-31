@@ -1,9 +1,9 @@
 cask "siyuan" do
-  version "3.9.0"
-  sha256 arm:          "a3cb855432725b1cbec8a7fe74bb9c61b11fcffc62933f7f59a03154cea62817",
-         intel:        "86170dfa4d8b7f6d211613a3a2995383d9eb02cdd63fd6fa0e83fffd5303a918",
-         arm64_linux:  "42adeebe9e320f5ec496636415c6f35a1eed53a00611bde6da05d7982514d181",
-         x86_64_linux: "2c6848d0c22c3a1f0fe32eb6e0853616c3812bba2dcedba48768c69f3425d82c"
+  version "3.9.1"
+  sha256 arm:          "6945c3aa89147ba2cc01785dede496058b1e134617bfd2d849e6dadd9be154f1",
+         intel:        "4759a984cf135e88fb95c9e25397cfee1c567615b4d773dac9049d1bd6a9f647",
+         arm64_linux:  "43fe6138eaeb76669f05ada4001b22f0218a72db5493533f2e898a1320554d95",
+         x86_64_linux: "e5b6a0cbdbc4330f094a38d93eeb565d29dd5ff196ac7adeaa557c8992dd2ae6"
 
   on_macos do
     arch arm: "-arm64"

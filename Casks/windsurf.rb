@@ -1,8 +1,8 @@
 cask "windsurf" do
-  version "3.16.16,37875ab7ce1e905092aec1eeb40198d22417fee3-7b0d0aa80610ce183564bd66dae8cdc3"
-  sha256 arm:          "fab90c60696c5d6a9b2359b817a2d9ea70d9dc305df470b5d3b35e4e900d1770",
-         intel:        "d76a1f195755c5ab17732c37dfba745255638d967416ce7bc3ac24da617f3ad3",
-         x86_64_linux: "93be2354678d65edafc7f21e4477e6b615bd2b2e0f638f01c981dffc8f5ec383"
+  version "3.18.13,ff4183aacc5a3ecc18c8e9f9a1e94136878b822a-960dfbb97cdd712c2dc19fc0635548f3"
+  sha256 arm:          "dc6729c3248df9ac6f9f61bb671132e9b24437f18067ee7da5368ddfa60a7cbe",
+         intel:        "c70399c2e1dd72fe836939d6e3df8ba0cc27d5c56ac96e8124918cf95da1b614",
+         x86_64_linux: "8a15acfd0e92d156363262cac0df7b34354f573604e533612acd67f59a46ecb9"
 
   on_macos do
     arch arm: "arm64", intel: "x64"

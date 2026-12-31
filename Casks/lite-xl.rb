@@ -1,8 +1,8 @@
 cask "lite-xl" do
-  version "2.1.8"
-  sha256 arm:          "141b6fe53ffce081e38a9759702a5e7ae4269d199fb5466761314e0f502ff03a",
-         intel:        "e6eb763cd2ac31e42c7488b93b4c8946bc4904e8799fc46aede23afedd88fb9d",
-         x86_64_linux: "3f44bdd1270a9ffc8cb4ae572a1e54952e34e8ea0e7afb07c27d07e506adb295"
+  version "2.1.9"
+  sha256 arm:          "0e8f58a005b0ef82c6e853261cd96f0a1bdf30a923aec87b0314caf17f67f9d0",
+         intel:        "7498683722a08f31a7d33e0af95233663e9347194a090fdb02e2ea13efb557da",
+         x86_64_linux: "3fea3ea04747c46ac07a1da05b97dbd94cb2ff7febe288be250e949661db52ae"
 
   on_macos do
     arch arm: "arm64", intel: "x86_64"

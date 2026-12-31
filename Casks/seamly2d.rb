@@ -8,7 +8,6 @@ cask "seamly2d" do
     url "https://github.com/FashionFreedom/Seamly2D/releases/download/v#{version}/Seamly2D-macos.zip"
 
     depends_on macos: :ventura
-
     container nested: "Seamly2D.dmg"
 
     app "Seamly2D.app"

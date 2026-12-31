@@ -1,9 +1,9 @@
 cask "trilium-notes" do
-  version "0.109.0"
-  sha256 arm:          "5e5bb8cdef6b8f129f2c444d4545983ee071fe95c7c0d20054636a3dc8202e39",
-         intel:        "edc79309e009b636937f79578a26634e97fe5b8414e0995573005ad14836ac9c",
-         arm64_linux:  "8297001ad48fbfee7d0887a432392418e57ab86f9f8fee9bbe106ab768af344b",
-         x86_64_linux: "3714481cfbaf441ed8c1f1c5f40c2a5db4bc8fc0df791a9e8576d675657b9764"
+  version "0.109.1"
+  sha256 arm:          "a364168b77f30e8f6a6a8e6178f3258bad96fba2d76e1414464ac145a2fcd3c9",
+         intel:        "2756e109c07f15ce750f4b6dda2198598adae4496c5cd9296b5a18057f8746df",
+         arm64_linux:  "59587b28763d95725a67213c74b18fecd212642de9af33567b8f5f3b86d0dc82",
+         x86_64_linux: "6405408a657c2fa341f060c9cc66a8f7d573fb56b8095f19f5a7e5f164457918"
 
   on_macos do
     arch arm: "arm64", intel: "x64"

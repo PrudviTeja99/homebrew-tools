@@ -1,9 +1,9 @@
 cask "gdevelop" do
-  version "5.6.287"
-  sha256 arm:          "1560d94a01caaa44f145ace7eb0c3a32428fa8edc8bc9e41e6394d3a9203b75c",
-         intel:        "1560d94a01caaa44f145ace7eb0c3a32428fa8edc8bc9e41e6394d3a9203b75c",
-         arm64_linux:  "4fa7251835b9d581af415a27358a1420f71e7258a5d085980dfce27ab58ce2ca",
-         x86_64_linux: "a22cbaf1ee27b082724f16f40220ebda816c4e660442edc96c2836d5b66f8d22"
+  version "5.7.290"
+  sha256 arm:          "1dad6c9b7dae4cf5b5f33d87cd35ab6701f1579d63408a13a3c7dfd87c10408e",
+         intel:        "1dad6c9b7dae4cf5b5f33d87cd35ab6701f1579d63408a13a3c7dfd87c10408e",
+         arm64_linux:  "b5bcd4c19522671d4288e46fd4a392dde0d62b2008fd97b360588bcf2ce0a965",
+         x86_64_linux: "7169172017f9183e8895336086ac4fdfab9f73f40283ac4b22f0cf79568011b5"
 
   on_macos do
     url "https://github.com/4ian/GDevelop/releases/download/v#{version}/GDevelop-#{version.major}-#{version}-universal.dmg"

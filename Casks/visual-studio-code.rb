@@ -17,6 +17,8 @@ cask "visual-studio-code" do
       end
     end
 
+    depends_on macos: :monterey
+
     app "Visual Studio Code.app"
     binary "#{appdir}/Visual Studio Code.app/Contents/Resources/app/bin/code"
     binary "#{appdir}/Visual Studio Code.app/Contents/Resources/app/bin/code-tunnel"

@@ -8,6 +8,8 @@ cask "gdevelop" do
   on_macos do
     url "https://github.com/4ian/GDevelop/releases/download/v#{version}/GDevelop-#{version.major}-#{version}-universal.dmg"
 
+    depends_on macos: :ventura
+
     app "GDevelop #{version.major}.app"
 
     zap :not_required

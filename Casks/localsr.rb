@@ -1,8 +1,8 @@
 cask "localsr" do
-  version "0.6.4-beta"
-  sha256 arm:          "5929b887aa56b4189ef0083d816627fe86db21f4eb361585c759b4d152dc367e",
-         intel:        "5929b887aa56b4189ef0083d816627fe86db21f4eb361585c759b4d152dc367e",
-         x86_64_linux: "39562e799cae046a3748c26e2f666bdb436530e850ed9572aa5aaa8d6a6564de"
+  version "0.8.3-beta"
+  sha256 arm:          "13084f6d4d6a77bc553925337b4f4f1fbf15b245203958e2b93e87a67303c0ee",
+         intel:        "13084f6d4d6a77bc553925337b4f4f1fbf15b245203958e2b93e87a67303c0ee",
+         x86_64_linux: "31d482b99208bf01108c85ddb77978a54ff93dd90a36de4d6065007918d939b3"
 
   on_macos do
     url "https://github.com/HerRei/local-upscale/releases/download/v#{version}/LocalSR-v#{version}-macOS-arm64.dmg"
@@ -33,6 +33,7 @@ cask "localsr" do
 
   livecheck do
     url "https://github.com/HerRei/local-upscale"
+    regex(/^v?(\d+(?:\.\d+)+(?:-[a-z0-9.]+)?)$/i)
     strategy :github_latest
   end
 

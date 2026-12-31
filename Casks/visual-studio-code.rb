@@ -1,9 +1,9 @@
 cask "visual-studio-code" do
-  version "1.148.0"
-  sha256 arm:          "5a6d11ecf8bed45860f81379bc55d1551e561c37076cb4ab8e2c562b3017e183",
-         intel:        "6fbb0b8ef92530b28c8eb944fc47f129e40305b1913987af2b0e1553ca14ad6b",
-         arm64_linux:  "fb3dddbe4eae3561c50c8ac13b5e99b85815b8a3e53c7212d1c8c116d0e4e97e",
-         x86_64_linux: "7acdaf01a1d7a27c55828156ec3fdbe75b8e0809070fecd10de022c4982a0f16"
+  version "1.151.1"
+  sha256 arm:          "c802ae7f615d363eb5c1b7e69618b8abf5d7423be6cf513966054431a018e643",
+         intel:        "fefeda8bc56185c816290a444ec71713c9e3f4d1c32c609ba05a5dd73f57d1af",
+         arm64_linux:  "29b3a13fb1e730602330c96406a97a3afb57f95c9ec5d20e9fb59acd4b639404",
+         x86_64_linux: "c1deb877948ed2fc6245ed022871e965c75111387ca7a379006008d5386e8255"
 
   on_macos do
     arch arm: "darwin-arm64", intel: "darwin"

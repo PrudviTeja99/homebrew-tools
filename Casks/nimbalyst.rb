@@ -1,8 +1,8 @@
 cask "nimbalyst" do
-  version "0.87.2"
-  sha256 arm:          "fca47c36bb9059c27e1716278421e3b084b3fd64a95e30c8402b144fadd016ba",
-         intel:        "d976ac41067589b31dc0688fa4e7bbb5daa1d7c96b7e7d797563473a36902159",
-         x86_64_linux: "94e4dd6b36850a3f2915925e895c86f9431a04aa86145c385f8d960f18284160"
+  version "0.88.1"
+  sha256 arm:          "a44338cbc023eafdd98289482e612bb1b67441bcb1d272c2abf8e903643432ae",
+         intel:        "34311fc6d03814ac6ee40438a5500d4075b580fd83d95c1b33f20b701c0c8569",
+         x86_64_linux: "842a41bf53aebd6ca1e96b612ce71f37c4da5650b2b5b46c0f56003999e175fe"
 
   on_macos do
     arch arm: "arm64", intel: "x64"

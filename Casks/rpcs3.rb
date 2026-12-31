@@ -1,10 +1,10 @@
 cask "rpcs3" do
-  version "0.0.44,20696,22cd02d67cdbf9ad204a6b89f90e83d2dd4d0594"
+  version "0.0.44,20816,726ef09504caf7c6f39311bfaccc845e7862b69b"
   short_commit = version.csv.third[0, 8]
-  sha256 arm:          "276c0fdf61b90c56f62e5a8840001c8086ed1c88cb9e4454787762df4c437312",
-         intel:        "1c733d18f02ac9c579273e722b8b5590dfb1c40082deda59fd485ee9a505ee97",
-         arm64_linux:  "55bbadf19383b98de0ecfdf6cfa1baca9f40b0d2f920afb425e08beace87ed70",
-         x86_64_linux: "bcc1b67d2420bafcfdb8c5800c68f192c10a7c733cba25513b0a277f5f0d76a0"
+  sha256 arm:          "b6c65f3909768f375541371e701cf2222f1dec7ce7fb5cf94891548c0c1d28fc",
+         intel:        "4121e7de833db19f38d2dd6c91156668827d34e2d764302a84dfa711f58d502a",
+         arm64_linux:  "3c993f67041396807e25bb8684b751e6db99ea5a064bbe946b526da7da1464e2",
+         x86_64_linux: "80b9ca267adb17f07c9462c6bfabbeba345f188804faef06827b76afff32c785"
 
   on_macos do
     on_arm do

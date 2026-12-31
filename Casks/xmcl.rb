@@ -1,9 +1,9 @@
 cask "xmcl" do
-  version "0.75.0"
-  sha256 arm:          "2475d39d4f686f5995512d3c12ed377ddc16f021a4f0067b34f35a2905837a3d",
-         intel:        "04da15888f529d6c27b5c7a6bbdc28e7ccdde893144b2cd870422287ad0c3a69",
-         arm64_linux:  "c4770610af5253284496943915f95ce03842629006944a953ff9a10c5fcbaca8",
-         x86_64_linux: "d8c18ac6112ab3df8f271a21b4dfbcf0db36a5501fe38460257e902579db6e38"
+  version "0.77.3"
+  sha256 arm:          "2aa110483bf6ede0345a40724e0db28129b4f9baad1f9cf6363469918e2ea8cc",
+         intel:        "f33780e8cdb5086365f443c9c760a7007d683179b5b0b44c88e58dda6a745464",
+         arm64_linux:  "329c0e175549a17fc08b78e7be6484460675c44d638c0a867d02b46f497abb52",
+         x86_64_linux: "2f7755bce4ccf8c191a484d0c7de8cd917a0ba2de8560ae35ca9c41a2b1d59dc"
 
   on_macos do
     arch arm: "arm64", intel: "x64"

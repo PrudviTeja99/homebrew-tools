@@ -1,9 +1,9 @@
 cask "freeshow" do
-  version "1.6.7"
-  sha256 arm:          "4bee5ba1a9b63d082159672b53dce82b1baf9b442ce4942e5da0b3f32a0a8ddf",
-         intel:        "4378f418aa047900e9cf0ccca880ee7770408fe6893870b04ce09e4d1e9fa93f",
-         arm64_linux:  "fec44b4701c05c103be55eb0452396a5b2115163c23a487a42d78d473d0f457d",
-         x86_64_linux: "bc6a20b6ff0975d4753215f30a4a3f305cd27473bdb0e6f02a56a631064c35ef"
+  version "1.6.8"
+  sha256 arm:          "5851c6c6d7f24d15b869e6d3dffc4f7bc750a5b805c6f4818f866a1782955065",
+         intel:        "542dbe3e152fc1922097cdc6daa17a357865ca9caa5ae7bd20207981b7ffa602",
+         arm64_linux:  "8b676cdda88ebbd89ec0643d94db7f68996013e2d46e5150da774affe8a1d79c",
+         x86_64_linux: "7f828069cb1b563af79b796a74fe4a69ce56bf43f700becc2bc1b7ae4ae9cade"
 
   on_macos do
     arch arm: "arm64", intel: "x64"

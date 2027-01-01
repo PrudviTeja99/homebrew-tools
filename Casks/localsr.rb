@@ -1,8 +1,8 @@
 cask "localsr" do
-  version "0.8.3-beta"
-  sha256 arm:          "13084f6d4d6a77bc553925337b4f4f1fbf15b245203958e2b93e87a67303c0ee",
-         intel:        "13084f6d4d6a77bc553925337b4f4f1fbf15b245203958e2b93e87a67303c0ee",
-         x86_64_linux: "31d482b99208bf01108c85ddb77978a54ff93dd90a36de4d6065007918d939b3"
+  version "0.8.4-beta"
+  sha256 arm:          "9e0ae40cecc1ec4dd60a9e3f2b9f0963ad600d765b5914d7ece993ee36eeee3c",
+         intel:        "9e0ae40cecc1ec4dd60a9e3f2b9f0963ad600d765b5914d7ece993ee36eeee3c",
+         x86_64_linux: "2ccbffa0ce2ed9211d824432fb9f5ed3b0a48bae2c8078faf49a84aa85e8ff9f"
 
   on_macos do
     url "https://github.com/HerRei/local-upscale/releases/download/v#{version}/LocalSR-v#{version}-macOS-arm64.dmg"

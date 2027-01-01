@@ -1,9 +1,9 @@
 cask "winc" do
-  version "0.4.0"
-  sha256 arm:          "2d034bec7fb9b2d186405eba2094951dbef5a4366c9d8721bf5aafadaa7d5885",
-         intel:        "f850dc4611394b562cbfa059549c512dc2bdebbf5eea2d36b28c29dd01e35271",
-         arm64_linux:  "5af3e23c426dbd44bde1bf64adc88d4b060e55a289156b5795537cd3e38d0efe",
-         x86_64_linux: "d76c073bae63500d02591909922ad317af192b9cd389cf60147e9b348705ab7b"
+  version "0.4.408"
+  sha256 arm:          "eeb1573028e5b614ccd7f6af0cda6f28f2b029cf62aa1a465f3eb9f5e5c63180",
+         intel:        "a108930eb1c012f81fba6d3183fc7388d966cfd12f914ebcc0dff331869e10a2",
+         arm64_linux:  "361d8974ee4c4d26df299fdfbcb0f98ee0750c1109f142c50766ffe8fb8dfe00",
+         x86_64_linux: "1abe348114635b7f4eb240c50d4221debb66d7466c1ccfe0fef7b4162f5a567e"
 
   on_macos do
     arch arm: "arm64", intel: "x64"

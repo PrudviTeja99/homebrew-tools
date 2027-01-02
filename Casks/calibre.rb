@@ -1,6 +1,6 @@
 cask "calibre" do
   on_macos do
-    on_ventura :or_older do
+    on_sonoma :or_older do
       on_big_sur :or_older do
         version "6.29.0"
         sha256 "2f76428ae19617875c5725cd892751a80eb2acdda76e06cd19c2f21a63966998"
@@ -13,15 +13,19 @@ cask "calibre" do
         version "9.6.0"
         sha256 "1e20b1a9859eae7411f4ff4fd7f7c64524ca16339d969aeb828b791673d03d4c"
       end
+      on_sonoma do
+        version "9.20.0"
+        sha256 "f8537b8c34f9694eecead09343683ba6f0cebee029926d376ea18c510f998faf"
+      end
 
       livecheck do
         skip "Legacy version"
       end
     end
 
-    on_sonoma :or_newer do
-      version "9.21.0"
-      sha256 "43e5f3991a8800ad390463b479c3162334d1ccb895ae9276fe92d2f2b715c59e"
+    on_sequoia :or_newer do
+      version "9.22.0"
+      sha256 "093d662bdd2994c54da9f2ab85af65110e3832ea08de025ec179d74d49ef7693"
 
       livecheck do
         url "https://calibre-ebook.com/dist/osx"
@@ -69,9 +73,9 @@ cask "calibre" do
   on_linux do
     arch arm: "arm64", intel: "x86_64"
 
-    version "9.21.0"
-    sha256 arm64_linux:  "903d7b97ae6eadb3a052139f12aac5747a2f20a28a0cf5a4c1eb106a1a46c4ba",
-           x86_64_linux: "170e9d92f522a9fa0f9d4f66598d0431ebf5fed81c4874131117d132f2d470de"
+    version "9.22.0"
+    sha256 arm64_linux:  "4aaa4bc5c3c3950e60305fecc9c71651c5c01f37f0bc81e3ab1dcb126cd07e53",
+           x86_64_linux: "b8476b70f8aa4128e838d733b88d1fc1ee803cedcb1c0ad1d439c9cd8432630f"
 
     url "https://download.calibre-ebook.com/#{version}/calibre-#{version}-#{arch}.txz"
 

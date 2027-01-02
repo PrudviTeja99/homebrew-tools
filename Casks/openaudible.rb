@@ -30,7 +30,8 @@ cask "openaudible" do
   homepage "https://openaudible.org/"
 
   livecheck do
-    url "https://github.com/openaudible/openaudible"
-    strategy :github_latest
+    skip "Discontinued"
   end
+
+  disable! date: "2027-01-02", because: :discontinued
 end

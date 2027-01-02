@@ -1,7 +1,7 @@
 cask "proxybridge" do
   on_macos do
-    version "4.3.0,4.3.0_Macos"
-    sha256 "acc5c06c8a06ebe8d7ef99d3472bc0dbc2e15e7651c7a1191de81af668e457d2"
+    version "4.4.0,4.4.0_Macos"
+    sha256 "53c6996c6e86bfc94ef892ac6f72061cb49453d1a6e20ca988695b6ea16efc6b"
 
     release_version = version.csv.second || version.csv.first
     url "https://github.com/InterceptSuite/ProxyBridge/releases/download/v#{release_version}/ProxyBridge-v#{version.csv.first}-Universal-Installer.pkg"
@@ -20,7 +20,7 @@ cask "proxybridge" do
       end
     end
 
-    depends_on macos: :ventura
+    depends_on macos: :sequoia
 
     pkg "ProxyBridge-v#{version.csv.first}-Universal-Installer.pkg"
 
@@ -38,9 +38,9 @@ cask "proxybridge" do
   on_linux do
     arch arm: "arm64", intel: "x64"
 
-    version "4.2.0,4.2.0_Linux"
-    sha256 arm64_linux:  "df40fb79790a54d32905ebaa27808134d038d9a5faffcd0d093226b5fec147e5",
-           x86_64_linux: "9c626e48cbff17f4ba68fa98af4f340ddae48bd2541745d1c9c02acb915e191d"
+    version "4.2.1,4.2.1_Linux"
+    sha256 arm64_linux:  "cb4f0d22fef5b4df047115db4a67964973f95a273dcb23b79031d2fe2ba4384f",
+           x86_64_linux: "d90f72c2e0a9a52cd6fd9a7759f0c6a8069e57c40b84fb4e452b62d388813662"
 
     release_version = version.csv.second || version.csv.first
     url "https://github.com/InterceptSuite/ProxyBridge/releases/download/v#{release_version}/ProxyBridge-Linux-#{arch}-v#{release_version}.tar.gz"

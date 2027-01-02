@@ -1,7 +1,7 @@
 cask "quiet-md" do
   on_macos do
-    version "0.2.20"
-    sha256 "7297dd69ab9df954b6e2ad36822cdce66c8d9b10c442b16f526ce817c565470d"
+    version "0.2.21"
+    sha256 "44de929bd5a3085b7e762e4e9ecc3b7f94d1cfc64d52cb0d9843d351ba0baa15"
 
     url "https://github.com/s1dashu/quiet-md/releases/download/v#{version}/quiet-md-#{version}-macos-arm64.dmg"
 
@@ -26,13 +26,14 @@ cask "quiet-md" do
     ]
   end
   on_linux do
-    version "0.2.17"
-    sha256 "c0ffd37ebc1bd1ec5e0335636331f7cf2fb0587af3f9f7d9a1d336c22f998d2e"
+    version "0.2.21"
+    sha256 "d89ba7fd8fce538f2278ee78c133b089d184d1ec392ca668d36118a504737e7b"
 
     url "https://github.com/s1dashu/quiet-md/releases/download/v#{version}/quiet-md-#{version}-x86_64.AppImage"
 
     livecheck do
-      skip "Linux builds discontinued after 0.2.17"
+      url "https://github.com/s1dashu/quiet-md"
+      strategy :github_latest
     end
 
     depends_on arch: :x86_64

@@ -1,10 +1,10 @@
 cask "rpcs3" do
-  version "0.0.44,20816,726ef09504caf7c6f39311bfaccc845e7862b69b"
+  version "0.0.44,20821,b14e9594b1de845b1e6aa3f944da60d43c299305"
   short_commit = version.csv.third[0, 8]
-  sha256 arm:          "b6c65f3909768f375541371e701cf2222f1dec7ce7fb5cf94891548c0c1d28fc",
-         intel:        "4121e7de833db19f38d2dd6c91156668827d34e2d764302a84dfa711f58d502a",
-         arm64_linux:  "3c993f67041396807e25bb8684b751e6db99ea5a064bbe946b526da7da1464e2",
-         x86_64_linux: "80b9ca267adb17f07c9462c6bfabbeba345f188804faef06827b76afff32c785"
+  sha256 arm:          "d2da130796ef2c72f58d31ef087041cde79a203895ffb10a8b664dd3446fb099",
+         intel:        "ff2d66725dc24c408b9052c1db5b8441486eb2257b0d57c2bb8341cc3006935c",
+         arm64_linux:  "a45f9101e207aab4dffb3ef663b8a031bd4d3e99285b0bc45fa8a46f1b09500d",
+         x86_64_linux: "de828d0b1dfcf729939a0b6376e10504a18a5af883af3610dce55fd8a6e79707"
 
   on_macos do
     on_arm do
@@ -13,6 +13,8 @@ cask "rpcs3" do
     on_intel do
       url "https://github.com/RPCS3/rpcs3-binaries-mac/releases/download/build-#{version.csv.third}/rpcs3-v#{version.csv.first}-#{version.csv.second}-#{short_commit}_macos.7z"
     end
+
+    depends_on macos: :sequoia
 
     app "RPCS3.app"
 
